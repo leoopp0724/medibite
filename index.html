@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藥食守門員 MediBite｜藥袋建檔 × 藥食交互作用提醒</title>
+<meta name="description" content="拍藥袋自動整理大字用藥表，再拍食品成分或外文菜單，比對已知藥食交互作用。僅供資料整理與風險提醒，無法取代醫師與藥師。">
+<meta property="og:title" content="藥食守門員 MediBite">
+<meta property="og:description" content="長輩藥袋整理建檔 × 食品成分／外文菜單藥食掃雷，四道安全防線守護用藥安全。">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+/* =========================================================
+   一、視覺風格：無印暖心醫護風
+   ========================================================= */
+:root{
+  --bg:#F7F6F2;        /* 溫潤暖米白底 */
+  --card:#FFFFFF;      /* 純白卡片 */
+  --line:#DEDCD4;      /* 淡石色細邊框 */
+  --ink:#2A2E2B;       /* 深炭灰文字 */
+  --ink2:#5E625F;      /* 次要文字 */
+  --green:#3B7A57;     /* 鼠尾草綠主色 */
+  --green-bg:#EAF2EC;
+  --amber:#D97706;     /* 警語琥珀黃 */
+  --amber-bg:#FDF3E3;
+  --red:#C0392B;       /* 高風險紅 */
+  --red-bg:#FBECEA;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:18px;line-height:1.65}
+a{color:var(--green)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 頁首 */
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px}
+.brand b{font-size:21px;letter-spacing:.5px}
+.brand small{display:block;font-size:13px;color:var(--ink2);line-height:1.2}
+.top .sp{flex:1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:#999}
+.badge.server .dot{background:var(--green)} .badge.key .dot{background:#2F6FA8} .badge.demo .dot{background:var(--amber)}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px}
+.iconbtn:hover{border-color:var(--green);color:var(--green)}
+
+/* 醫療定位邊界聲明 */
+.notice{background:var(--amber-bg);border-bottom:1px solid #F0DDBE;color:#7A4A05;font-size:15.5px}
+.notice .wrap{display:flex;gap:10px;align-items:flex-start;padding-top:10px;padding-bottom:10px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:34px 0 10px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 10px}
+.hero p{color:var(--ink2);margin:0 0 16px}
+.hero img{width:100%;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lines div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.lines b{color:var(--green)}
+
+/* 分頁 */
+.tabs{display:flex;gap:8px;margin:22px 0 16px;flex-wrap:wrap}
+.tab{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);cursor:pointer;font-size:18px;font-weight:600;color:var(--ink2)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tab .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:14px}
+.panel{display:none}.panel.on{display:block}
+
+/* 卡片與按鈕 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card h2{font-size:23px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card h2 .tag{font-size:13px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:99px;padding:2px 10px}
+.card .sub{color:var(--ink2);margin:0 0 16px;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;font-weight:600}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn.danger{background:var(--card);border-color:var(--red);color:var(--red)}
+.btn.danger.solid{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+input[type=file]{display:none}
+.hint{font-size:15px;color:var(--ink2)}
+
+/* 遮罩畫布 */
+.canvasbox{margin-top:16px;display:none}
+.canvasbox.on{display:block}
+.cv-wrap{border:1px dashed var(--line);border-radius:12px;overflow:hidden;background:#EEEDE8;text-align:center}
+#maskCanvas{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:none;cursor:crosshair}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.toolbar label{display:flex;align-items:center;gap:8px;font-size:16px}
+input[type=range]{accent-color:var(--green);width:150px}
+.privacy-tip{background:var(--green-bg);border-radius:10px;padding:10px 14px;font-size:16px;display:flex;gap:10px}
+
+/* 人工核對 */
+.review{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+.review.on{display:grid}
+.review .imgside img{width:100%;border-radius:12px;border:1px solid var(--line);position:sticky;top:90px}
+.med{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#FCFCFA}
+.med.ok{border-color:var(--green);background:#F5FAF6}
+.med .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.conf{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px}
+.conf.high{background:var(--green-bg);color:var(--green)}
+.conf.medium{background:var(--amber-bg);color:var(--amber)}
+.conf.low{background:var(--red-bg);color:var(--red)}
+.warnline{background:var(--amber-bg);color:#7A4A05;border-radius:8px;padding:8px 10px;font-size:15px;margin-bottom:8px;display:flex;gap:8px}
+.field{display:block;margin-bottom:8px}
+.field span{display:block;font-size:14px;color:var(--ink2)}
+.field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:17px}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times label{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:15px;cursor:pointer;background:#fff;user-select:none}
+.times input{display:none}
+.times label:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
+.verify{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;font-weight:600}
+.verify input{width:22px;height:22px;accent-color:var(--green)}
+
+/* 大字藥表 */
+.sched{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.slot{border:1px solid var(--line);border-radius:14px;padding:14px;background:#FCFCFA;min-height:150px}
+.slot h3{margin:0 0 8px;font-size:26px;display:flex;align-items:center;gap:8px}
+.slot .pill{font-size:20px;font-weight:700;line-height:1.4;padding:6px 0;border-top:1px dashed var(--line)}
+.slot .pill small{display:block;font-size:15px;font-weight:400;color:var(--ink2)}
+.slot .none{color:#A3A69F;font-size:18px}
+.medlist .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;color:var(--ink2);padding:24px}
+
+/* 飲食掃雷 */
+.conds{display:flex;flex-wrap:wrap;gap:8px}
+.conds label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:#fff;cursor:pointer}
+.conds input{width:20px;height:20px;accent-color:var(--green)}
+.foodprev{max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--line);display:none;margin-top:14px}
+.foodprev.on{display:block}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.item-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#FCFCFA;font-size:16px}
+.item-card b{font-size:18px}
+.item-card .orig{color:var(--ink2);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;background:#fff}
+.chip.hid{border-style:dashed;color:#7A4A05;background:var(--amber-bg)}
+.risk{border-radius:14px;padding:16px 18px;margin-bottom:12px;border:1px solid}
+.risk.red{background:var(--red-bg);border-color:#EBC3BE}
+.risk.yellow{background:var(--amber-bg);border-color:#F0DDBE}
+.risk.green{background:var(--green-bg);border-color:#C6DCCB}
+.risk.info{background:#fff;border-color:var(--line)}
+.risk h3{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:10px}
+.light{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.light.red{background:var(--red)}.light.yellow{background:var(--amber)}.light.green{background:var(--green)}.light.info{background:#8C9089}
+.risk .meta{font-size:15px;color:var(--ink2)}
+.risk .adv{font-weight:600;margin-top:6px}
+.red-banner{background:var(--red);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;font-weight:700;font-size:18px;display:flex;gap:10px}
+.qsheet{border:2px solid var(--ink);border-radius:14px;padding:18px;background:#fff;margin-top:8px}
+.qsheet h3{margin:0 0 8px}
+.qsheet ol{margin:0 0 12px;padding-left:24px}
+.qsheet li{margin-bottom:6px}
+
+/* 載入中 */
+.loading{display:none;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--green-bg);margin-top:14px}
+.loading.on{display:flex}
+.spin{width:24px;height:24px;border-radius:50%;border:3px solid #C6DCCB;border-top-color:var(--green);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:var(--red-bg);color:var(--red);border-radius:10px;padding:10px 14px;margin-top:12px;display:none}
+.err.on{display:block}
+
+/* 對話框 */
+.modal{position:fixed;inset:0;background:rgba(42,46,43,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.dialog{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+.dialog h3{margin:0 0 10px;font-size:21px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.opt input{margin-top:6px;accent-color:var(--green)}
+.opt small{display:block;color:var(--ink2);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+
+footer{border-top:1px solid var(--line);background:var(--card);margin-top:30px;padding:20px 0;font-size:15px;color:var(--ink2)}
+footer b{color:var(--ink)}
+
+/* 手機版 */
+@media (max-width:820px){
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr;padding-top:20px}
+  .hero h1{font-size:27px}
+  .review.on{grid-template-columns:1fr}
+  .review .imgside img{position:static;max-height:300px;object-fit:contain}
+  .sched{grid-template-columns:1fr 1fr}
+  .brand small,.badge .txt{display:none}
+  .tab{min-width:0;font-size:16px;padding:12px 6px}
+}
+@media (max-width:420px){.sched{grid-template-columns:1fr}.lines{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ================= SVG 線條圖示庫 ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18 3l3 3-9.5 9.5-3-3z"/><path d="M8.5 12.5C6 12.5 4 14.5 4 17c0 1.5-1 2.5-1 2.5s5 1 7-1c1.4-1.4 1.5-3.5.5-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+</svg>
+
+<!-- ================= 頁首 ================= -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="藥食守門員 MediBite 首頁">
+      <img src="assets/logo.png" alt="">
+      <div><b>藥食守門員 MediBite</b><small>長輩藥袋建檔 × 藥食交互作用提醒</small></div>
+    </a>
+    <div class="sp"></div>
+    <span id="modeBadge" class="badge" title="目前 AI 連線模式"><span class="dot"></span><span class="txt">偵測中…</span></span>
+    <button class="iconbtn" id="btnSettings" aria-label="開發測試設定"><svg class="i"><use href="#i-gear"/></svg><span class="txt">開發測試設定</span></button>
+  </div>
+</header>
+
+<!-- 醫療定位邊界（頁首） -->
+<div class="notice" role="note">
+  <div class="wrap"><svg class="i"><use href="#i-alert"/></svg>
+    <span><b>醫療定位聲明：</b>本系統僅供藥袋資料整理與已知藥食風險提醒，無法取代醫師診斷與藥師諮詢；切勿自行停藥。</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div>
+      <h1>拍一下藥袋，<br>全家吃飯更安心</h1>
+      <p>把長輩的藥袋整理成大字用藥表；外出吃飯、買飲料前，拍一下成分或外文菜單，就能比對已知的藥物與食物交互作用。</p>
+      <div class="lines">
+        <div><b>防線 1</b>｜個資先塗黑才送出</div>
+        <div><b>防線 2</b>｜AI 結果須人工逐筆核對</div>
+        <div><b>防線 3</b>｜AI 只讀字，不判安全</div>
+        <div><b>防線 4</b>｜規則庫確定性比對亮燈</div>
+      </div>
+    </div>
+    <img src="assets/hero.jpg" alt="一家人圍坐餐桌，桌上有藥盒、白開水與蔬果">
+  </section>
+
+  <!-- ================= 分頁 ================= -->
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="meds" aria-selected="true"><span class="n">1</span>藥袋建檔</button>
+    <button class="tab" role="tab" data-tab="sched" aria-selected="false"><span class="n">2</span>我的大字藥表</button>
+    <button class="tab" role="tab" data-tab="food" aria-selected="false"><span class="n">3</span>飲食掃雷</button>
+  </nav>
+
+  <!-- ============ 分頁 1：藥袋建檔（防線 1 + 防線 2） ============ -->
+  <section class="panel on" id="p-meds">
+    <div class="card">
+      <h2><svg class="i"><use href="#i-shield"/></svg>步驟 1｜拍藥袋，先把個資塗黑 <span class="tag">防線 1</span></h2>
+      <p class="sub">照片不會立刻送給 AI。請先用手指或滑鼠把「姓名、身分證字號、病歷號」塗黑，再按送出。</p>
+      <div class="row">
+        <label class="btn pri" for="medFile"><svg class="i"><use href="#i-upload"/></svg>上傳／拍攝藥袋</label>
+        <input type="file" id="medFile" accept="image/*" capture="environment">
+        <button class="btn" id="btnDemoMed"><svg class="i"><use href="#i-image"/></svg>載入範例藥袋</button>
+      </div>
+
+      <div class="canvasbox" id="maskBox">
+        <div class="privacy-tip"><svg class="i"><use href="#i-brush"/></svg><span>直接在圖上刷過要遮住的地方（範例藥袋請塗掉「姓名」與「病歷號」那一行）。</span></div>
+        <div class="toolbar">
+          <label>筆刷大小 <input type="range" id="brush" min="10" max="140" value="50"></label>
+          <button class="btn sm" id="btnUndo"><svg class="i"><use href="#i-undo"/></svg>復原</button>
+          <button class="btn sm" id="btnClearMask"><svg class="i"><use href="#i-trash"/></svg>清除遮罩</button>
+          <span class="hint" id="strokeCount">尚未塗抹</span>
+        </div>
+        <div class="cv-wrap"><canvas id="maskCanvas"></canvas></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn pri" id="btnSendMed"><svg class="i"><use href="#i-check"/></svg>確認已去識別化，送出辨識</button>
+        </div>
+        <div class="loading" id="medLoading"><div class="spin"></div><span>AI 正在讀取藥袋文字…<span class="wait"></span></span></div>
+        <div class="err" id="medErr"></div>
+      </div>
+    </div>
+
+    <div class="card" id="reviewCard" style="display:none">
+      <h2><svg class="i"><use href="#i-check"/></svg>步驟 2｜逐筆核對 AI 讀到的藥 <span class="tag">防線 2</span></h2>
+      <p class="sub">左邊是你送出的藥袋圖（個資已塗黑），請對照右邊每一筆，有錯直接改，全部打勾才能儲存。</p>
+      <div class="review" id="review">
+        <div class="imgside"><img id="reviewImg" alt="已塗抹個資的藥袋圖"></div>
+        <div>
+          <div id="medForms"></div>
+          <div class="row">
+            <button class="btn sm" id="btnAddMed"><svg class="i"><use href="#i-plus"/></svg>手動新增一筆</button>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn pri" id="btnSaveMeds" disabled><svg class="i"><use href="#i-check"/></svg>全部核對完畢，存到這台裝置</button>
+            <span class="hint" id="verifyCount"></span>
+          </div>
+          <p class="hint">資料只存在這個瀏覽器（localStorage），不會上傳到雲端。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 分頁 2：大字藥表 ============ -->
+  <section class="panel" id="p-sched">
+    <div class="card">
+      <h2><svg class="i"><use href="#i-cal"/></svg>每日用藥時間表</h2>
+      <p class="sub">可以下載成圖卡貼在冰箱，或請手機唸給長輩聽。</p>
+      <div class="sched" id="sched"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn pri" id="btnPng"><svg class="i"><use href="#i-download"/></svg>下載大字冰箱用藥圖卡（PNG）</button>
+        <button class="btn" id="btnSpeak"><svg class="i"><use href="#i-sound"/></svg>語音唸給長輩聽</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2><svg class="i"><use href="#i-pill"/></svg>已建檔藥物</h2>
+      <div class="medlist" id="medList"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn danger solid" id="btnWipe"><svg class="i"><use href="#i-trash"/></svg>一鍵清空所有個人資料</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 分頁 3：飲食掃雷（防線 3 + 防線 4） ============ -->
+  <section class="panel" id="p-food">
+    <div class="card">
+      <h2><svg class="i"><use href="#i-bowl"/></svg>步驟 3｜拍成分表或外文菜單 <span class="tag">防線 3＋4</span></h2>
+      <p class="sub">AI 只負責「讀字、翻譯、列出可能隱藏的食材」；紅黃綠燈由內建規則庫以程式比對，不由 AI 決定。</p>
+
+      <p style="margin:0 0 6px;font-weight:600">額外體質禁忌（可複選）</p>
+      <div class="conds" id="conds">
+        <label><input type="checkbox" value="gout">高尿酸／痛風</label>
+        <label><input type="checkbox" value="shellfish">蝦蟹過敏</label>
+        <label><input type="checkbox" value="lowsugar">嚴格限糖控鈉</label>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <label class="btn pri" for="foodFile"><svg class="i"><use href="#i-upload"/></svg>上傳／拍攝食品</label>
+        <input type="file" id="foodFile" accept="image/*" capture="environment">
+        <button class="btn" data-sample="tea"><svg class="i"><use href="#i-image"/></svg>範例：葡萄柚綠茶標籤</button>
+        <button class="btn" data-sample="menu"><svg class="i"><use href="#i-image"/></svg>範例：日式菜單</button>
+      </div>
+      <img class="foodprev" id="foodPrev" alt="待掃描的食品圖片">
+      <div class="row" style="margin-top:14px">
+        <button class="btn pri" id="btnScan" disabled><svg class="i"><use href="#i-scan"/></svg>開始掃雷</button>
+        <span class="hint" id="foodHint"></span>
+      </div>
+      <div class="loading" id="foodLoading"><div class="spin"></div><span>AI 正在讀取成分並翻譯…<span class="wait"></span></span></div>
+      <div class="err" id="foodErr"></div>
+    </div>
+
+    <div class="card" id="foodResult" style="display:none">
+      <h2><svg class="i"><use href="#i-scan"/></svg>掃雷結果</h2>
+      <p class="sub" id="matchBasis"></p>
+      <div id="riskList"></div>
+      <h3 style="margin:18px 0 8px">AI 讀到的內容</h3>
+      <div class="items" id="itemList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 醫療定位邊界（頁尾） -->
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>本系統僅供藥袋資料整理與已知藥食風險提醒，無法取代醫師診斷與藥師諮詢；切勿自行停藥。</b></p>
+    <p style="margin:0 0 6px">規則依據衛生福利部食品藥物管理署（TFDA）公開衛教資訊整理；未列入規則庫的組合不代表沒有風險。用藥疑問請撥打藥袋上的藥局電話或洽詢醫師、藥師。</p>
+    <p style="margin:0">© 藥食守門員 MediBite · 課程專題作品</p>
+  </div>
+</footer>
+
+<!-- 開發測試設定 -->
+<div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="dialog">
+    <h3 id="setTitle">開發測試設定</h3>
+    <p class="hint" style="margin-top:0">一般使用者不需要動這裡。上台 Demo 怕網路或額度出問題，可切到「模擬展示模式」。</p>
+    <label class="opt"><input type="radio" name="mode" value="auto"><span><b>自動判斷（建議）</b><small>部署在 Vercel 時走雲端後端；否則有本機 Key 用 Key，都沒有就用模擬模式。</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="server"><span><b>雲端後端 /api/analyze</b><small>API Key 藏在 Vercel 環境變數，不會出現在網頁原始碼。</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="key"><span><b>本機暫存 Gemini Key</b><small>Key 只存在這台裝置的瀏覽器，僅限自己測試，勿在公用電腦使用。</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="demo"><span><b>內建模擬展示模式</b><small>免 Key、免網路，用預設資料跑完整流程。</small></span></label>
+    <label class="field"><span>Gemini API Key（本機模式才需要）</span><input type="password" id="keyInput" placeholder="AIza…" autocomplete="off"></label>
+    <label class="field"><span>主要模型（失敗時自動改用另一個）</span>
+      <select id="modelSel">
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen（主模型）</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash（備援）</option>
+      </select></label>
+    <p class="hint" id="setStatus"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" id="btnForgetKey">刪除本機 Key</button>
+      <button class="btn pri" id="btnSaveSet">儲存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用確認框（不使用瀏覽器 alert/confirm，避免嵌入預覽時被擋） -->
+<div class="modal" id="ask" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h3 id="askTitle"></h3>
+    <p id="askMsg" style="margin-top:0"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" id="askNo">取消</button>
+      <button class="btn pri" id="askYes">確定</button>
+    </div>
+  </div>
+</div>
+<!-- 圖卡預覽（下載被擋時可長按另存） -->
+<div class="modal" id="cardModal" role="dialog" aria-modal="true">
+  <div class="dialog" style="text-align:center">
+    <h3>大字用藥圖卡</h3>
+    <p class="hint" style="margin-top:0">若沒有自動下載，請在圖片上長按（手機）或按右鍵（電腦）另存圖片。</p>
+    <img id="cardImg" alt="大字用藥圖卡" style="width:100%;border:1px solid var(--line);border-radius:10px">
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" id="cardClose">關閉</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =============================================================
+   0. 共用工具
+   ============================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = id => `<svg class="i"><use href="#i-${id}"/></svg>`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// localStorage 包一層 try，避免無痕模式或預覽環境報錯
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch{ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+// 自製確認框（回傳 Promise<boolean>）
+function ask(title, msg, yes = '確定', danger = false){
+  return new Promise(res => {
+    $('#askTitle').textContent = title; $('#askMsg').textContent = msg;
+    const y = $('#askYes'); y.textContent = yes; y.className = 'btn ' + (danger ? 'danger solid' : 'pri');
+    $('#ask').classList.add('on');
+    const done = v => { $('#ask').classList.remove('on'); y.onclick = $('#askNo').onclick = null; res(v); };
+    y.onclick = () => done(true); $('#askNo').onclick = () => done(false);
+  });
+}
+
+/* =============================================================
+   1. 常數：分類、時段
+   ============================================================= */
+const CATS = {
+  CCB:'降血壓藥（鈣離子阻斷劑 CCB）', STATIN:'降血脂藥（Statin）', WARFARIN:'抗凝血劑（Warfarin）',
+  IRON:'鐵劑', TETRA:'四環黴素類抗生素', BISPHOS:'骨鬆藥（雙磷酸鹽類）', DIABETES:'降血糖藥（Metformin 等）',
+  K_SPARING:'保鉀利尿劑／部分心血管藥（ACEI、ARB）', URATE:'降尿酸／痛風藥', OTHER:'其他／無法判斷'
+};
+const TIMES = ['早飯前','早飯後','午飯後','晚飯後','睡前'];
+// 四格大字藥表：時段 → 格子
+const SLOTS = [
+  {key:'morning', label:'早上', icon:'sun', times:['早飯前','早飯後']},
+  {key:'noon',    label:'中午', icon:'sun', times:['午飯後']},
+  {key:'evening', label:'晚上', icon:'moon', times:['晚飯後']},
+  {key:'bed',     label:'睡前', icon:'moon', times:['睡前']}
+];
+const CONDS = { gout:'高尿酸／痛風體質', shellfish:'蝦蟹過敏', lowsugar:'嚴格限糖控鈉' };
+const TFDA_LINK = 'https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27490';
+
+/* =============================================================
+   2. TFDA_RULES：衛福部食藥署公開衛教資訊整理的確定性規則庫
+   -------------------------------------------------------------
+   drugs：觸發的藥物分類；conds：觸發的個人體質；
+   keywords：食物關鍵字（中／日／英）；exclude：比對前先移除的字串，
+   避免誤判（例：「柚子胡椒」的日本柚子不等於葡萄柚類）。
+   ※ AI 不參與亮燈，亮燈完全由下列程式碼決定。
+   ============================================================= */
+const TFDA_RULES = [
+  { id:'grapefruit', level:'red', drugs:['CCB','STATIN','WARFARIN'],
+    keywords:['葡萄柚','西柚','グレープフルーツ','grapefruit','文旦','柚子','柚汁','pomelo','苦橙','酸橙','塞維亞橙','bitter orange'],
+    exclude:['柚子胡椒','柚子こしょう','日本柚子','ゆず','yuzu'],
+    title:'葡萄柚／柚子類 × 降血壓藥（CCB）／降血脂藥（Statin）／抗凝血劑（Warfarin）',
+    reason:'葡萄柚、柚子、文旦、苦橙中的呋喃香豆素會抑制肝臟與腸道代謝酵素 CYP3A4，可能讓降血壓／降血脂藥物濃度升高（造成血壓過低或藥效過強），或增強抗凝血劑（Warfarin）藥效、提高出血風險。這種影響可持續一天以上，錯開幾小時服用仍無法避免。',
+    q:'這顆藥會受葡萄柚或柚子類影響嗎？如果會，要完全避開，還是偶爾少量可以？' },
+  { id:'yuzu', level:'yellow', drugs:['CCB','STATIN'],
+    keywords:['柚子胡椒','柚子こしょう','日本柚子','ゆず','yuzu'],
+    title:'日本柚子（柚子胡椒）× 降血壓藥／降血脂藥',
+    reason:'日本柚子與葡萄柚同屬柑橘類，是否會影響藥物代謝的研究證據有限；柚子胡椒用量通常很少。保守起見，建議少量並詢問藥師。',
+    q:'日本柚子或柚子胡椒這類調味料，跟我的降血壓／降血脂藥需要避開嗎？' },
+  { id:'warfarin', level:'red', drugs:['WARFARIN'],
+    keywords:['納豆','natto','なっとう','紅麴','紅麹','銀杏','ginkgo','魚油','fish oil','大蒜精','蒜頭精','大蒜萃取'],
+    title:'抗凝血劑（Warfarin）× 納豆／紅麴／銀杏／魚油／大蒜精',
+    reason:'納豆含大量維生素 K，會拮抗 Warfarin 讓藥效下降、增加血栓風險；銀杏、高濃縮魚油、大蒜精等可能增加出血傾向，讓凝血指數（INR）波動。',
+    q:'吃 Warfarin 期間，納豆、紅麴、魚油這類食物或保健品要完全避開嗎？需要多驗一次 INR 嗎？' },
+  { id:'warfarin-veg', level:'yellow', drugs:['WARFARIN'],
+    keywords:['深綠','菠菜','羽衣甘藍','芥藍','青花菜','綠花椰','地瓜葉','抹茶','海苔','青汁'],
+    title:'抗凝血劑（Warfarin）× 深綠色蔬菜（維生素 K）',
+    reason:'深綠色蔬菜含維生素 K。不必刻意不吃，重點是每天份量「保持穩定」，避免某一餐突然吃很多，讓 INR 忽高忽低。',
+    q:'我平常的深綠色蔬菜份量大概這樣，需要調整或固定嗎？' },
+  { id:'warfarin-garlic', level:'yellow', drugs:['WARFARIN'],
+    keywords:['大蒜','蒜','ガーリック','にんにく','garlic'], exclude:['大蒜精','蒜頭精','大蒜萃取'],
+    title:'抗凝血劑（Warfarin）× 大蒜料理',
+    reason:'一般料理用量的大蒜通常影響不大；大量食用或大蒜保健品可能增加出血傾向，請留意是否有不明瘀青或牙齦出血。',
+    q:'吃 Warfarin 時，大蒜料理大概吃多少要注意？' },
+  { id:'iron', level:'yellow', drugs:['IRON'],
+    keywords:['茶','tea','お茶','咖啡','coffee','コーヒー','抹茶'],
+    title:'鐵劑 × 茶／咖啡',
+    reason:'茶與咖啡中的單寧酸、多酚會降低鐵質吸收，建議與鐵劑間隔約 2 小時。',
+    q:'鐵劑跟茶、咖啡要間隔多久？可以改在哪個時段吃藥？' },
+  { id:'calcium', level:'yellow', drugs:['TETRA','BISPHOS'],
+    keywords:['牛奶','鮮奶','乳製品','乳酪','起司','起士','優格','優酪乳','奶粉','鈣','ミルク','チーズ','milk','cheese','yogurt'],
+    title:'四環黴素類抗生素／骨鬆雙磷酸鹽 × 牛奶、乳製品、鈣片',
+    reason:'鈣離子會和藥物結合（螯合），讓藥物吸收變差、效果降低。雙磷酸鹽通常需空腹以白開水服用，並依藥袋指示間隔進食。',
+    q:'這顆藥跟牛奶、鈣片要間隔多久？' },
+  { id:'diabetes-alcohol', level:'red', drugs:['DIABETES'],
+    keywords:['酒','啤酒','清酒','燒酎','ビール','beer','wine','sake','酒精'],
+    title:'降血糖藥 × 酒精',
+    reason:'酒精可能造成低血糖，且症狀容易被醉意掩蓋；服用 Metformin 者大量飲酒也會增加乳酸中毒風險。',
+    q:'吃降血糖藥期間可以喝酒嗎？如果有應酬，要怎麼調整？' },
+  { id:'diabetes-sugar', level:'yellow', drugs:['DIABETES'],
+    keywords:['蔗糖','砂糖','果糖','糖漿','含糖','手搖','煉乳','sugar','syrup'],
+    title:'降血糖藥 × 含糖飲料',
+    reason:'含糖飲料會讓血糖快速上升又下降，造成血糖波動，影響血糖控制。',
+    q:'我平常喝的含糖飲料，對血糖控制影響有多大？' },
+  { id:'potassium', level:'yellow', drugs:['K_SPARING'],
+    keywords:['香蕉','低鈉鹽','代鹽','薄鹽','氯化鉀','蔬果汁','濃縮果汁','椰子水','奇異果'],
+    title:'保鉀利尿劑／部分心血管藥 × 高鉀食物',
+    reason:'這類藥物可能讓血鉀升高；再大量吃高鉀食物（香蕉、低鈉鹽、濃縮蔬果汁）可能造成血鉀過高，嚴重時影響心律。',
+    q:'我的藥會讓血鉀升高嗎？低鈉鹽、香蕉需要限制嗎？' },
+  { id:'gout', level:'red', drugs:['URATE'], conds:['gout'],
+    keywords:['海鮮','高湯','湯底','火鍋','痛風','豚骨','內臟','動物肝','腸','魚卵','啤酒','ビール','beer','沙丁魚','干貝','蛤','牡蠣','蝦','蟹','海鮮鍋'],
+    title:'痛風體質／降尿酸藥 × 高普林食物',
+    reason:'海鮮、濃湯底、火鍋湯、動物內臟與啤酒普林含量高，可能誘發急性痛風發作。',
+    q:'我的尿酸控制情況，吃火鍋、海鮮要怎麼調整？' },
+  { id:'shellfish', level:'red', conds:['shellfish'],
+    keywords:['蝦','蟹','龍蝦','甲殼','えび','エビ','海老','かに','カニ','蟹','shrimp','crab','lobster'],
+    title:'蝦蟹過敏 × 含甲殼類食物',
+    reason:'這道料理可能含蝦、蟹或甲殼類高湯，對過敏者可能引起皮膚紅疹、嘴唇腫脹甚至呼吸困難。',
+    q:'我對蝦蟹過敏，外食時要怎麼確認高湯或醬料有沒有甲殼類？需要隨身帶藥嗎？' },
+  { id:'sugar-salt', level:'yellow', conds:['lowsugar'],
+    keywords:['蔗糖','砂糖','果糖','糖漿','含糖','醬油','味噌','鹽','醃','高湯','sugar','salt'],
+    title:'限糖控鈉 × 含糖或重鹹成分',
+    reason:'含有糖或高鈉的調味（醬油、味噌、鹽、湯底），長期攝取會影響血糖與血壓控制。',
+    q:'我每天的糖和鈉大概要控制在多少？' }
+];
+
+/* =============================================================
+   3. 設定與模式自動判斷
+   ============================================================= */
+let settings = Object.assign({ mode:'auto', model:'gemini-4-hydrogen' }, store.get('medibite-settings', {}));
+let localKey = store.get('medibite-key', '');
+let effMode = 'demo';          // 實際使用中的模式：server / key / demo
+let serverOK = false;
+
+async function detectServer(){
+  try{
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 3500);
+    const r = await fetch('api/analyze', { signal: ctrl.signal, cache:'no-store' });
+    const j = await r.json();
+    serverOK = !!(j && j.ok && j.hasKey);
+  }catch{ serverOK = false; }
+}
+function decideMode(){
+  if (settings.mode === 'server') effMode = 'server';
+  else if (settings.mode === 'key') effMode = 'key';
+  else if (settings.mode === 'demo') effMode = 'demo';
+  else effMode = serverOK ? 'server' : (localKey ? 'key' : 'demo');
+  const b = $('#modeBadge');
+  b.className = 'badge ' + effMode;
+  b.querySelector('.txt').textContent = { server:'雲端 AI', key:'本機 Key', demo:'模擬展示模式' }[effMode];
+}
+
+/* =============================================================
+   4. AI 抽取（只抽資料，不判安全）
+   ============================================================= */
+const PROMPTS = {
+  meds: `你是藥袋資料抽取器，只負責「讀出」藥袋上的文字並結構化，不做任何醫療判斷或安全建議。
+圖片中黑色塗抹區塊是使用者遮蔽的個資，請忽略，不要猜測或輸出任何姓名、身分證字號、病歷號。
+請只輸出 JSON，格式如下：
+{"meds":[{"name":"中文商品名＋英文學名與劑量","generic":"英文學名(小寫)","category":"分類代碼","timing":["早飯後"],"dose":"顆數與外觀特徵","confidence":"high|medium|low"}]}
+category 只能是下列代碼之一：
+CCB(鈣離子阻斷劑降血壓藥)、STATIN(降血脂史他汀)、WARFARIN(抗凝血劑Warfarin)、IRON(鐵劑)、TETRA(四環黴素類抗生素)、BISPHOS(骨鬆雙磷酸鹽)、DIABETES(降血糖藥)、K_SPARING(保鉀利尿劑/ACEI/ARB等可能升高血鉀的心血管藥)、URATE(降尿酸/痛風藥)、OTHER(其他或無法判斷)。
+timing 只能從 ["早飯前","早飯後","午飯後","晚飯後","睡前"] 中選，可多選。
+字跡模糊、反光或推測得來的欄位，confidence 請標 medium 或 low。看不到藥品就回 {"meds":[]}。`,
+  food: `你是食品成分與菜單抽取器，只負責「讀出並翻譯」圖片中的成分或菜名，不做任何安全判斷。
+外文（日、韓、英等）請翻成繁體中文。對每一項料理或商品，列出成分，以及「可能隱藏的食材」（例如：柚子胡椒含日本柚子皮、痛風鍋通常含海鮮與濃湯底、納豆含高量維生素K、照燒醬含糖與醬油）。
+請只輸出 JSON，格式如下：
+{"items":[{"name":"繁體中文名稱","original":"原文","ingredients":["成分1"],"hidden":["可能隱藏食材1"],"allergens":["過敏原"],"nutrition":"若圖片有營養標示，簡述糖與鈉；沒有則空字串"}]}
+不要輸出任何「安全」「可以吃」「不建議」等判斷字眼。看不到食物資訊就回 {"items":[]}。`
+};
+
+// 模擬展示模式的固定資料（對應三張範例圖）
+const DEMO = {
+  meds: { meds:[
+    { name:'脈優錠 Norvasc（Amlodipine 5mg）', generic:'amlodipine', category:'CCB', timing:['早飯後'], dose:'每次 1 錠', confidence:'high' },
+    { name:'可邁丁錠 Cofarin（Warfarin 5mg）', generic:'warfarin', category:'WARFARIN', timing:['晚飯後'], dose:'每次 1 錠', confidence:'medium' }
+  ]},
+  tea: { items:[
+    { name:'陽光鮮萃 葡萄柚綠茶', original:'', ingredients:['水','蔗糖','濃縮葡萄柚原汁','綠茶茶葉','香料','維生素C'], hidden:[], allergens:[], nutrition:'每份 300 毫升：糖 26 公克、鈉 18 毫克' }
+  ]},
+  menu: { items:[
+    { name:'特製納豆山藥月見碗', original:'特製納豆とろろ丼', ingredients:['納豆','山藥泥','生蛋黃','白飯','醬油'], hidden:['納豆含高量維生素K'], allergens:['蛋','大豆'], nutrition:'' },
+    { name:'香蒜炙燒骰子牛排', original:'ガーリックステーキ', ingredients:['牛肉','大蒜','奶油','醬油'], hidden:['奶油（乳製品）'], allergens:['乳'], nutrition:'' },
+    { name:'濃厚豚骨海鮮痛風鍋', original:'濃厚海鮮鍋', ingredients:['豚骨高湯','蝦','蟹','蛤蜊','魚卵'], hidden:['濃厚火鍋湯底','海鮮高湯'], allergens:['蝦','蟹','貝類'], nutrition:'' },
+    { name:'柚子胡椒鹽烤雞肉串', original:'ゆず胡椒焼き鳥', ingredients:['雞肉','鹽','柚子胡椒'], hidden:['日本柚子皮','青辣椒'], allergens:[], nutrition:'' }
+  ]}
+};
+
+// 安全擷取最外層 JSON
+function extractJSON(t){
+  const trimmed = String(t || '').trim();
+  try { return JSON.parse(trimmed); } catch {}
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
+  if (fenced) { try { return JSON.parse(fenced[1].trim()); } catch {} }
+  const s = trimmed.indexOf('{'), e = trimmed.lastIndexOf('}');
+  if (s < 0 || e <= s) throw new Error('AI 回傳格式不完整，請再試一次');
+  return JSON.parse(trimmed.slice(s, e + 1));
+}
+
+// 本機 Key 模式：瀏覽器直接呼叫 Gemini（不傳 temperature/topP/topK）
+async function callGeminiDirect(task, dataURL){
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataURL || '');
+  if (!m) throw new Error('圖片格式不正確');
+  const order = [settings.model, ...['gemini-4-hydrogen','gemini-3.8-flash'].filter(x => x !== settings.model)];
+  let last;
+  for (const model of order){
+    try{
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key': localKey },
+        body: JSON.stringify({
+          systemInstruction:{ parts:[{ text: PROMPTS[task] }] },
+          contents:[{ role:'user', parts:[ { inlineData:{ mimeType:m[1], data:m[2] } }, { text: task === 'meds' ? '請抽取這張藥袋的藥品資料。' : '請抽取這張圖片中的食品成分或菜單。' } ] }],
+          generationConfig:{ responseMimeType:'application/json' }
+        })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok){ const e = new Error(j?.error?.message || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+      const rawParts = j?.candidates?.[0]?.content?.parts || [];
+      const ansParts = rawParts.filter(p => !p.thought);
+      return extractJSON((ansParts.length ? ansParts : rawParts).map(p => p.text || '').join(''));
+    }catch(e){ last = e; if (e.status === 400) break; }
+  }
+  throw new Error(last?.status === 429 ? '這把 Key 今天的免費額度用完了，可改用模擬展示模式' : 'AI 呼叫失敗：' + (last?.message || '未知錯誤'));
+}
+
+// 統一入口：依模式取得抽取結果
+async function analyze(task, dataURL, demoKey){
+  if (effMode === 'demo'){
+    await sleep(1200);
+    return JSON.parse(JSON.stringify(task === 'meds' ? DEMO.meds : DEMO[demoKey || 'menu']));
+  }
+  if (effMode === 'key'){
+    if (!localKey) throw new Error('尚未輸入 Gemini Key，請到「開發測試設定」輸入，或改用模擬模式');
+    return callGeminiDirect(task, dataURL);
+  }
+  const r = await fetch('api/analyze', { method:'POST', headers:{ 'Content-Type':'application/json' },
+    body: JSON.stringify({ task, image: dataURL, model: settings.model }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || '連不上雲端 AI，可到設定改用模擬展示模式');
+  return j.data;
+}
+
+// 等待計時
+function startWait(box){
+  const el = box.querySelector('.wait'); let s = 0; el.textContent = '';
+  box.classList.add('on');
+  const t = setInterval(() => { s++; el.textContent = `（已等待 ${s} 秒）`; }, 1000);
+  return () => { clearInterval(t); box.classList.remove('on'); };
+}
+
+// 讀圖並縮到最長邊 maxSide
+function loadImage(src){
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('圖片讀取失敗')); im.src = src; });
+}
+function imgToDataURL(im, maxSide = 1600){
+  const k = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.86);
+}
+
+/* =============================================================
+   5. 分頁切換
+   ============================================================= */
+function showTab(name){
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + name));
+  if (name === 'sched') renderSchedule();
+}
+$$('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));
+
+/* =============================================================
+   6. 防線 1：Canvas 個資塗抹畫筆
+   ============================================================= */
+const cv = $('#maskCanvas'), ctx = cv.getContext('2d');
+let baseImg = null, strokes = [], drawing = null, medDemo = false;
+
+function redraw(){
+  if (!baseImg) return;
+  ctx.drawImage(baseImg, 0, 0, cv.width, cv.height);
+  ctx.strokeStyle = '#000'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const s of strokes){
+    ctx.lineWidth = s.size; ctx.beginPath();
+    s.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + .1, s.pts[0][1]);
+    ctx.stroke();
+  }
+  $('#strokeCount').textContent = strokes.length ? `已塗抹 ${strokes.length} 筆` : '尚未塗抹';
+}
+async function openMask(src, isDemo){
+  try{
+    const im = await loadImage(src);
+    const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+    cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    baseImg = im; strokes = []; medDemo = isDemo;
+    $('#brush').value = Math.round(cv.width * 0.04);
+    $('#maskBox').classList.add('on'); $('#medErr').classList.remove('on');
+    $('#reviewCard').style.display = 'none';
+    redraw();
+    $('#maskBox').scrollIntoView({ behavior:'smooth', block:'start' });
+  }catch(e){ showErr('#medErr', e.message); }
+}
+// 將螢幕座標換算成畫布座標
+function cvPos(e){ const r = cv.getBoundingClientRect(); return [ (e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height ]; }
+cv.addEventListener('pointerdown', e => {
+  if (!baseImg) return;
+  cv.setPointerCapture(e.pointerId);
+  drawing = { size: +$('#brush').value * 1, pts:[cvPos(e)] }; strokes.push(drawing); redraw();
+});
+cv.addEventListener('pointermove', e => { if (drawing){ drawing.pts.push(cvPos(e)); redraw(); } });
+['pointerup','pointercancel','pointerleave'].forEach(t => cv.addEventListener(t, () => drawing = null));
+$('#btnUndo').onclick = () => { strokes.pop(); redraw(); };
+$('#btnClearMask').onclick = () => { strokes = []; redraw(); };
+
+$('#medFile').onchange = e => { const f = e.target.files[0]; if (f) openMask(URL.createObjectURL(f), false); e.target.value = ''; };
+// 範例藥袋：先載入 assets/demo-meds.jpg，失敗則用 Canvas 自動畫一張備案
+$('#btnDemoMed').onclick = async () => {
+  try{ await loadImage('assets/demo-meds.jpg'); openMask('assets/demo-meds.jpg', true); }
+  catch{ openMask(drawFallbackBag(), true); }
+};
+function drawFallbackBag(){
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 1200, 900);
+  g.fillStyle = '#222'; g.textBaseline = 'top';
+  g.font = 'bold 64px "Noto Sans TC","Microsoft JhengHei",sans-serif'; g.fillText('康安聯合診所 處方藥袋', 230, 50);
+  g.font = 'bold 34px sans-serif'; g.fillText('模擬樣張・僅供測試', 440, 140);
+  g.fillRect(60, 210, 1080, 4);
+  g.font = 'bold 40px sans-serif'; g.fillText('姓名：王小明　　病歷號：00123456', 80, 240);
+  g.fillRect(60, 310, 1080, 4);
+  g.fillText('1. 脈優錠 Norvasc (Amlodipine 5mg)', 80, 340);
+  g.font = '34px sans-serif'; g.fillText('用法：每日一次，早飯後服用 1 錠', 120, 400); g.fillText('適應症：高血壓控制', 120, 450);
+  g.fillRect(60, 520, 1080, 4);
+  g.font = 'bold 40px sans-serif'; g.fillText('2. 可邁丁錠 Cofarin (Warfarin 5mg)', 80, 550);
+  g.font = '34px sans-serif'; g.fillText('用法：每日一次，晚飯後服用 1 錠', 120, 610); g.fillText('適應症：抗凝血劑', 120, 660);
+  g.fillText('（注意事項：避免大量深綠蔬菜與納豆）', 100, 740);
+  return c.toDataURL('image/png');
+}
+
+let maskedURL = '';
+$('#btnSendMed').onclick = async () => {
+  if (!strokes.length){
+    const ok = await ask('還沒有塗抹任何地方', '藥袋上通常有姓名、病歷號等個資。確定這張圖上沒有需要遮住的資料嗎？', '確定沒有，直接送出');
+    if (!ok) return;
+  }
+  maskedURL = cv.toDataURL('image/jpeg', 0.86);   // 塗黑後的圖才會送出
+  $('#medErr').classList.remove('on');
+  const stop = startWait($('#medLoading')); $('#btnSendMed').disabled = true;
+  try{
+    const data = await analyze('meds', maskedURL);
+    const meds = normalizeMeds(data);
+    openReview(meds);
+  }catch(e){ showErr('#medErr', e.message); }
+  finally{ stop(); $('#btnSendMed').disabled = false; }
+};
+function showErr(sel, msg){ const el = $(sel); el.textContent = msg; el.classList.add('on'); }
+
+/* =============================================================
+   7. 防線 2：強制人工核對閘門
+   ============================================================= */
+function normalizeMeds(d){
+  const arr = Array.isArray(d?.meds) ? d.meds : Array.isArray(d) ? d : [];
+  return arr.map(m => ({
+    name: String(m.name || m.generic || '').trim(),
+    generic: String(m.generic || '').toLowerCase(),
+    category: CATS[m.category] ? m.category : 'OTHER',
+    timing: (Array.isArray(m.timing) ? m.timing : [m.timing]).filter(t => TIMES.includes(t)),
+    dose: String(m.dose || ''),
+    confidence: ['high','medium','low'].includes(m.confidence) ? m.confidence : 'low',
+    verified: false
+  }));
+}
+let draft = [];
+function openReview(meds){
+  draft = meds.length ? meds : [{ name:'', generic:'', category:'OTHER', timing:[], dose:'', confidence:'low', verified:false }];
+  $('#reviewImg').src = maskedURL;
+  $('#reviewCard').style.display = 'block'; $('#review').classList.add('on');
+  if (effMode === 'demo') toast(medDemo ? '模擬模式：顯示範例藥袋的辨識結果' : '目前為模擬模式（未設定 Key），僅顯示內建範例資料');
+  else if (medDemo) toast('辨識完成，請逐筆核對');
+  renderDraft();
+  $('#reviewCard').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function renderDraft(){
+  const confTxt = { high:'信心高', medium:'信心中', low:'信心低' };
+  $('#medForms').innerHTML = draft.map((m, i) => `
+    <div class="med ${m.verified ? 'ok' : ''}" data-i="${i}">
+      <div class="head"><b>第 ${i + 1} 筆</b>
+        <span class="row"><span class="conf ${m.confidence}"><span class="light ${ {high:'green',medium:'yellow',low:'red'}[m.confidence] }" style="width:10px;height:10px"></span>${confTxt[m.confidence]}</span>
+        <button class="btn sm" data-del="${i}" aria-label="刪除這筆">${icon('trash')}</button></span></div>
+      ${m.confidence !== 'high' ? `<div class="warnline">${icon('alert')}<span>字跡可能反光模糊，請核對藥袋實物後修改。</span></div>` : ''}
+      <label class="field"><span>藥品名稱</span><input data-k="name" value="${esc(m.name)}" placeholder="例：脈優錠 Amlodipine 5mg"></label>
+      <label class="field"><span>藥理分類（比對用）</span><select data-k="category">
+        ${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === m.category ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <div class="field"><span>吃藥時段</span><div class="times">
+        ${TIMES.map(t => `<label><input type="checkbox" data-t="${t}" ${m.timing.includes(t) ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
+      <label class="field"><span>顆數與外觀特徵</span><input data-k="dose" value="${esc(m.dose)}" placeholder="例：每次 1 錠，白色圓形"></label>
+      <label class="verify"><input type="checkbox" data-v ${m.verified ? 'checked' : ''}>已核對與藥袋實物相符</label>
+    </div>`).join('');
+  updateVerify();
+}
+// 任何欄位一修改，就取消該筆「已核對」，避免改完沒再看一次
+$('#medForms').addEventListener('input', e => {
+  const box = e.target.closest('.med'); if (!box) return;
+  const m = draft[+box.dataset.i];
+  if (e.target.dataset.k) m[e.target.dataset.k] = e.target.value;
+  if (e.target.dataset.t){ const t = e.target.dataset.t; m.timing = e.target.checked ? [...new Set([...m.timing, t])] : m.timing.filter(x => x !== t); }
+  if ('v' in e.target.dataset){
+    if (e.target.checked && !m.name.trim()){ e.target.checked = false; toast('請先填寫藥品名稱'); return; }
+    if (e.target.checked && !m.timing.length){ e.target.checked = false; toast('請至少勾選一個吃藥時段'); return; }
+    m.verified = e.target.checked;
+  } else if (m.verified){ m.verified = false; box.querySelector('[data-v]').checked = false; }
+  box.classList.toggle('ok', m.verified);
+  updateVerify();
+});
+$('#medForms').addEventListener('change', e => { if (e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles:true })); });
+$('#medForms').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  draft.splice(+b.dataset.del, 1); renderDraft();
+});
+$('#btnAddMed').onclick = () => { draft.push({ name:'', generic:'', category:'OTHER', timing:[], dose:'', confidence:'high', verified:false }); renderDraft(); };
+function updateVerify(){
+  const n = draft.filter(m => m.verified).length;
+  $('#btnSaveMeds').disabled = !draft.length || n !== draft.length;
+  $('#verifyCount').textContent = `已核對 ${n} / ${draft.length} 筆`;
+}
+$('#btnSaveMeds').onclick = () => {
+  const saved = store.get('medibite-meds', []);
+  draft.forEach(m => { delete m.verified; const i = saved.findIndex(s => s.name === m.name); i >= 0 ? saved[i] = m : saved.push(m); });
+  if (!store.set('medibite-meds', saved)){ toast('瀏覽器無法儲存資料（可能是無痕模式）'); return; }
+  draft = []; $('#reviewCard').style.display = 'none'; $('#maskBox').classList.remove('on');
+  toast('已存到這台裝置');
+  showTab('sched');
+};
+
+/* =============================================================
+   8. 大字藥表、PNG 圖卡、語音朗讀
+   ============================================================= */
+const shortName = n => String(n).split(/[（(]/)[0].trim() || n;
+function getMeds(){ return store.get('medibite-meds', []); }
+function slotMeds(slot, meds){ return meds.filter(m => m.timing.some(t => slot.times.includes(t))); }
+
+function renderSchedule(){
+  const meds = getMeds();
+  $('#sched').innerHTML = SLOTS.map(s => {
+    const list = slotMeds(s, meds);
+    return `<div class="slot"><h3>${icon(s.icon)}${s.label}</h3>${
+      list.length ? list.map(m => `<div class="pill">${esc(shortName(m.name))}<small>${esc(m.timing.filter(t => s.times.includes(t)).join('、'))}｜${esc(m.dose || '依藥袋指示')}</small></div>`).join('')
+                  : '<div class="none">這個時段沒有藥</div>'}</div>`;
+  }).join('');
+  $('#medList').innerHTML = meds.length
+    ? meds.map((m, i) => `<div class="item"><div><b>${esc(m.name)}</b><div class="hint">${esc(CATS[m.category])}｜${esc(m.timing.join('、'))}</div></div><button class="btn sm" data-rm="${i}">${icon('trash')}刪除</button></div>`).join('')
+    : '<div class="empty">還沒有建檔的藥。請到「藥袋建檔」拍藥袋，或載入範例試試看。</div>';
+  $('#btnPng').disabled = $('#btnSpeak').disabled = !meds.length;
+}
+$('#medList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  const meds = getMeds();
+  if (!await ask('刪除這筆藥？', meds[+b.dataset.rm].name, '刪除', true)) return;
+  meds.splice(+b.dataset.rm, 1); store.set('medibite-meds', meds); renderSchedule();
+});
+$('#btnWipe').onclick = async () => {
+  if (!await ask('一鍵清空所有個人資料', '會刪除這台裝置上所有藥物紀錄、體質設定與本機 Key，無法復原。', '全部清空', true)) return;
+  ['medibite-meds','medibite-conds','medibite-key'].forEach(k => store.del(k));
+  localKey = ''; $$('#conds input').forEach(c => c.checked = false);
+  decideMode(); renderSchedule(); toast('已清空所有個人資料');
+};
+
+// 下載大字冰箱圖卡（1080×1440）
+$('#btnPng').onclick = async () => {
+  const meds = getMeds(); const W = 1080, H = 1440;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const F = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  g.fillStyle = '#F7F6F2'; g.fillRect(0, 0, W, H);
+  try{ const logo = await loadImage('assets/logo.png'); g.drawImage(logo, 60, 50, 90, 90); }catch{}
+  g.fillStyle = '#2A2E2B'; g.font = `bold 64px ${F}`; g.textBaseline = 'middle'; g.fillText('每日吃藥時間表', 170, 98);
+  const colors = ['#3B7A57', '#3B7A57', '#2F5A72', '#4B4470'];
+  const boxH = 270; let y = 180;
+  SLOTS.forEach((s, i) => {
+    g.fillStyle = '#fff'; g.strokeStyle = '#DEDCD4'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(60, y, W - 120, boxH, 24); g.fill(); g.stroke();
+    g.fillStyle = colors[i]; g.beginPath(); g.roundRect(60, y, 200, boxH, [24, 0, 0, 24]); g.fill();
+    g.fillStyle = '#fff'; g.font = `bold 72px ${F}`; g.textAlign = 'center'; g.fillText(s.label, 160, y + boxH / 2); g.textAlign = 'left';
+    const list = slotMeds(s, meds);
+    g.fillStyle = '#2A2E2B';
+    if (!list.length){ g.fillStyle = '#A3A69F'; g.font = `48px ${F}`; g.fillText('不用吃藥', 300, y + boxH / 2); }
+    list.slice(0, 3).forEach((m, k) => {
+      const ty = y + boxH / 2 + (k - (Math.min(list.length, 3) - 1) / 2) * 78;
+      g.fillStyle = '#2A2E2B'; g.font = `bold 54px ${F}`; g.fillText(shortName(m.name).slice(0, 10), 300, ty - 8);
+      g.fillStyle = '#5E625F'; g.font = `32px ${F}`; g.fillText((m.dose || '依藥袋指示').slice(0, 20), 300, ty + 32);
+    });
+    y += boxH + 22;
+  });
+  g.fillStyle = '#7A4A05'; g.font = `28px ${F}`;
+  g.fillText('請配溫開水服藥。本表僅供整理提醒，以醫師處方與藥袋為準，切勿自行停藥。', 60, H - 60);
+  const url = c.toDataURL('image/png');
+  const a = document.createElement('a'); a.download = '大字用藥圖卡.png'; a.href = url; a.click();
+  // 備案：預覽環境或部分手機會擋下載，另外顯示圖卡讓使用者長按／右鍵另存
+  $('#cardImg').src = url; $('#cardModal').classList.add('on');
+};
+$('#cardClose').onclick = () => $('#cardModal').classList.remove('on');
+
+// 語音朗讀（zh-TW）
+$('#btnSpeak').onclick = () => {
+  if (!('speechSynthesis' in window)){ toast('這個瀏覽器不支援語音朗讀'); return; }
+  const meds = getMeds();
+  let text = '今天的吃藥提醒。';
+  SLOTS.forEach(s => {
+    const list = slotMeds(s, meds);
+    if (list.length) text += `${s.label}，` + list.map(m => `${m.timing.filter(t => s.times.includes(t)).join('或')}吃${shortName(m.name)}，${m.dose || '依藥袋指示'}`).join('；') + '。';
+  });
+  text += '記得配溫開水吃藥，不要自己停藥喔。';
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-TW'; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find(v => /zh[-_]TW/i.test(v.lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+};
+
+/* =============================================================
+   9. 防線 3＋4：飲食掃雷（AI 抽取 × TFDA_RULES 確定性比對）
+   ============================================================= */
+let foodURL = '', foodSample = '';
+const conds = store.get('medibite-conds', []);
+$$('#conds input').forEach(c => { c.checked = conds.includes(c.value); c.onchange = () => store.set('medibite-conds', $$('#conds input:checked').map(x => x.value)); });
+
+async function setFood(src, sample){
+  try{
+    const im = await loadImage(src);
+    foodURL = imgToDataURL(im); foodSample = sample;
+    const p = $('#foodPrev'); p.src = foodURL; p.classList.add('on');
+    $('#btnScan').disabled = false; $('#foodErr').classList.remove('on');
+    $('#foodHint').textContent = sample ? '已載入範例圖片' : '';
+  }catch(e){ showErr('#foodErr', e.message); }
+}
+$('#foodFile').onchange = e => { const f = e.target.files[0]; if (f) setFood(URL.createObjectURL(f), ''); e.target.value = ''; };
+$$('[data-sample]').forEach(b => b.onclick = () => setFood(b.dataset.sample === 'tea' ? 'assets/demo-tea.jpg' : 'assets/demo-menu.jpg', b.dataset.sample));
+
+$('#btnScan').onclick = async () => {
+  const stop = startWait($('#foodLoading')); $('#btnScan').disabled = true; $('#foodErr').classList.remove('on');
+  try{
+    const data = await analyze('food', foodURL, foodSample || 'menu');
+    const items = (Array.isArray(data?.items) ? data.items : []).map(it => ({
+      name: String(it.name || ''), original: String(it.original || ''),
+      ingredients: [].concat(it.ingredients || []).map(String), hidden: [].concat(it.hidden || []).map(String),
+      allergens: [].concat(it.allergens || []).map(String), nutrition: String(it.nutrition || '')
+    }));
+    renderFood(items);
+  }catch(e){ showErr('#foodErr', e.message); }
+  finally{ stop(); $('#btnScan').disabled = false; }
+};
+
+// 確定性比對：純程式邏輯，同樣輸入永遠得到同樣結果
+function runRules(items, meds, userConds){
+  const cats = new Set(meds.map(m => m.category));
+  const hits = [];
+  for (const rule of TFDA_RULES){
+    const byDrug = (rule.drugs || []).filter(c => cats.has(c));
+    const byCond = (rule.conds || []).filter(c => userConds.includes(c));
+    if (!byDrug.length && !byCond.length) continue;
+    const found = [];
+    for (const it of items){
+      const terms = [it.name, it.original, ...it.ingredients, ...it.hidden, ...it.allergens];
+      const joined = terms.join(' ').toLowerCase();
+      const isYuzuItem = rule.id === 'grapefruit' && ['柚子胡椒','柚子こしょう','日本柚子','ゆず','yuzu'].some(x => joined.includes(x));
+      const kws = new Set();
+      for (let t of terms){
+        t = String(t).toLowerCase();
+        (rule.exclude || []).forEach(x => t = t.split(x.toLowerCase()).join(' '));   // 先移除排除字串
+        if (isYuzuItem) ['柚子皮','柚子香','柚子鹽','柚子醬','柚子'].forEach(x => t = t.split(x).join(' '));
+        rule.keywords.forEach(k => { if (t.includes(k.toLowerCase())) kws.add(k); });
+      }
+      if (kws.size) found.push({ item: it.name || it.original, kws: [...kws] });
+    }
+    if (found.length) hits.push({ rule, found,
+      who: [...byDrug.flatMap(c => meds.filter(m => m.category === c).map(m => shortName(m.name))), ...byCond.map(c => CONDS[c])] });
+  }
+  const rank = { red:0, yellow:1 };
+  return hits.sort((a, b) => rank[a.rule.level] - rank[b.rule.level]);
+}
+
+function renderFood(items){
+  const meds = getMeds();
+  const userConds = $$('#conds input:checked').map(x => x.value);
+  const hits = runRules(items, meds, userConds);
+  const basis = [];
+  if (meds.length) basis.push('已建檔藥物：' + meds.map(m => shortName(m.name)).join('、'));
+  if (userConds.length) basis.push('體質禁忌：' + userConds.map(c => CONDS[c]).join('、'));
+  $('#matchBasis').innerHTML = basis.length ? '比對依據｜' + esc(basis.join('；'))
+    : '<span style="color:#7A4A05">尚未建檔任何藥物或勾選體質，因此只能列出成分，無法比對交互作用。請先到「藥袋建檔」。</span>';
+
+  let html = '';
+  const reds = hits.filter(h => h.rule.level === 'red');
+  if (reds.length){
+    html += `<div class="red-banner">${icon('alert')}<span>潛在交互作用提醒：建議先暫緩食用該食品，並將下方【門診提問確認單】帶給醫師或藥師評估（切勿自行停藥）！</span></div>`;
+  }
+  hits.forEach(h => {
+    html += `<div class="risk ${h.rule.level}">
+      <h3><span class="light ${h.rule.level}"></span>${h.rule.level === 'red' ? '紅燈' : '黃燈'}｜${esc(h.rule.title)}</h3>
+      <div class="meta">相關：${esc(h.who.join('、'))}　｜　在「${esc(h.found.map(f => f.item).join('、'))}」中找到：${esc([...new Set(h.found.flatMap(f => f.kws))].join('、'))}</div>
+      <div>${esc(h.rule.reason)}</div>
+      <div class="adv">${h.rule.level === 'red' ? '建議先暫緩食用，詢問醫師或藥師後再決定；請勿自行停藥或改變劑量。' : '可留意份量與時間間隔，有疑問請詢問藥師。'}</div>
+    </div>`;
+  });
+  if (!hits.length && (meds.length || userConds.length)){
+    html += `<div class="risk green"><h3><span class="light green"></span>綠燈</h3>
+      <div>✓ 未檢出已知常見藥食衝突（實際仍請依藥袋警語與個人醫囑為準）</div>
+      <div class="meta">僅代表不在本站規則庫中，不等於絕對沒有交互作用。</div></div>`;
+  }
+  // 一般用藥原則（永遠顯示）
+  html += `<div class="risk info"><h3><span class="light info"></span>一般用藥原則</h3><div>吃藥一律搭配溫白開水，不要用茶、咖啡、果汁、牛奶或酒配藥。</div></div>`;
+
+  // 門診提問確認單（有紅燈才產生）
+  if (reds.length){
+    const qs = buildQuestions(reds);
+    html += `<div class="qsheet" id="qsheet"><h3>門診提問確認單</h3>
+      <ol>${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+      <div class="row">
+        <button class="btn sm" id="btnCopyQ">${icon('copy')}一鍵複製文字</button>
+        <a class="btn sm" href="${TFDA_LINK}" target="_blank" rel="noopener">${icon('link')}衛福部食藥署衛教文章</a>
+      </div></div>`;
+    window._qs = qs;
+  }
+  $('#riskList').innerHTML = html;
+  $('#itemList').innerHTML = items.length ? items.map(it => `
+    <div class="item-card"><b>${esc(it.name)}</b>${it.original ? `<div class="orig">${esc(it.original)}</div>` : ''}
+      <div class="chips">${it.ingredients.map(x => `<span class="chip">${esc(x)}</span>`).join('')}${it.hidden.map(x => `<span class="chip hid">隱藏：${esc(x)}</span>`).join('')}</div>
+      ${it.allergens.length ? `<div class="hint" style="margin-top:6px">過敏原：${esc(it.allergens.join('、'))}</div>` : ''}
+      ${it.nutrition ? `<div class="hint">${esc(it.nutrition)}</div>` : ''}
+    </div>`).join('') : '<div class="empty">AI 沒有讀到食品資訊，請換一張更清楚的照片。</div>';
+  $('#foodResult').style.display = 'block';
+  if (effMode === 'demo') toast(foodSample ? '模擬模式：顯示範例圖片的辨識結果' : '目前為模擬模式（未設定 Key），僅顯示內建範例資料');
+  $('#foodResult').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// 依紅燈規則自動產生 3 條專屬問診問題
+function buildQuestions(reds){
+  const pairs = reds.map(h => `${h.who.join('、')} 與「${[...new Set(h.found.map(f => f.item))].join('、')}」`);
+  return [
+    `我目前的狀況是：${pairs.join('；')}，這些組合會互相影響嗎？需要完全避開，還是可以調整份量或時間？`,
+    reds[0].rule.q,
+    '如果不小心已經吃了，我需要注意哪些身體變化？出現什麼情況要立刻回診或就醫？'
+  ];
+}
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#btnCopyQ')) return;
+  const text = '【門診提問確認單】\n' + window._qs.map((q, i) => `${i + 1}. ${q}`).join('\n') + '\n（由藥食守門員 MediBite 整理，僅供就醫溝通參考）';
+  try{ await navigator.clipboard.writeText(text); }
+  catch{ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast('已複製，可貼到 LINE 或記事本');
+});
+
+/* =============================================================
+   10. 開發測試設定
+   ============================================================= */
+function openSettings(){
+  $$('input[name=mode]').forEach(r => r.checked = r.value === settings.mode);
+  $('#keyInput').value = localKey; $('#modelSel').value = settings.model;
+  $('#setStatus').textContent = `雲端後端：${serverOK ? '可用' : '未偵測到（在 Claude 預覽或本機開檔時是正常的）'}｜目前使用：${{server:'雲端 AI', key:'本機 Key', demo:'模擬展示模式'}[effMode]}`;
+  $('#settings').classList.add('on');
+}
+$('#btnSettings').onclick = openSettings;
+$('#settings').onclick = e => { if (e.target.id === 'settings') $('#settings').classList.remove('on'); };
+$('#btnSaveSet').onclick = () => {
+  settings.mode = ($$('input[name=mode]').find(r => r.checked) || {}).value || 'auto';
+  settings.model = $('#modelSel').value;
+  localKey = $('#keyInput').value.trim();
+  store.set('medibite-settings', settings);
+  localKey ? store.set('medibite-key', localKey) : store.del('medibite-key');
+  decideMode(); $('#settings').classList.remove('on'); toast('設定已儲存');
+};
+$('#btnForgetKey').onclick = () => { localKey = ''; $('#keyInput').value = ''; store.del('medibite-key'); decideMode(); toast('已刪除本機 Key'); };
+
+/* =============================================================
+   11. 啟動
+   ============================================================= */
+(async () => {
+  renderSchedule();
+  decideMode();
+  await detectServer();
+  decideMode();
+})();
+</script>
+</body>
+</html>
