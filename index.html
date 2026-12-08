@@ -115,9 +115,9 @@ input[type=range]{accent-color:var(--green);width:150px}
 .field span{display:block;font-size:14px;color:var(--ink2)}
 .field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:17px}
 .times{display:flex;flex-wrap:wrap;gap:6px}
-.times label{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:15px;cursor:pointer;background:#fff;user-select:none}
+.times label{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:15px;cursor:pointer;background:#fff;user-select:none;-webkit-user-select:none}
 .times input{display:none}
-.times label:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
+.times label.on,.times label:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
 .verify{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;font-weight:600}
 .verify input{width:22px;height:22px;accent-color:var(--green)}
 
@@ -207,6 +207,12 @@ footer b{color:var(--ink)}
   #btnSettings .txt{display:none}
   .sched{grid-template-columns:1fr}
   .lines{grid-template-columns:1fr}
+  .target-bar select{width:100%;font-size:16px}
+}
+@media (max-width:360px){
+  .brand b{font-size:15px}
+  .top .wrap{gap:4px}
+  .iconbtn{padding:6px 8px;font-size:12.5px}
 }
 
 /* =========================================================
@@ -226,7 +232,7 @@ body.demo-active .demo-bar{display:block}
 .demo-bar .drow{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .demo-bar .btn{min-height:38px;padding:6px 12px;font-size:14px;border-radius:10px;background:#2C503C;color:#fff;border-color:#538468}
 .demo-bar .btn.active{background:#F7F6F2;color:#1F3A2B;border-color:#F7F6F2}
-.demo-bar select{background:#2C503C;color:#fff;border:1px solid #538468;border-radius:8px;padding:6px 10px;font-size:14px}
+.demo-bar select{background:#2C503C;color:#fff;border:1px solid #538468;border-radius:8px;padding:6px 10px;font-size:16px}
 
 .split-wrap{width:100%}
 body.demo-split header.top,
@@ -237,6 +243,9 @@ body.demo-split #elderShell{display:block;background:#fff;border:3px solid #2A2E
 body.demo-split #caregiverShell{display:block;max-width:none;margin:0;padding:0}
 body.demo-split .hero{display:none}
 @media (max-width:980px){
+  .demo-bar{position:static;padding:8px 12px}
+  .demo-bar .drow{gap:8px}
+  .demo-bar .btn{min-height:36px;padding:5px 10px;font-size:13.5px}
   body.demo-split .split-wrap{grid-template-columns:1fr;padding:10px}
   body.demo-split #elderShell{position:static;max-height:none;padding:12px}
 }
@@ -306,7 +315,7 @@ body.demo-split .hero{display:none}
 .e-switch-wrap{margin-top:22px;padding-top:14px;border-top:2px dashed #A3A69F}
 .e-hold-btn{position:relative;overflow:hidden;width:100%;min-height:74px;padding:12px;border-radius:16px;border:2px solid #5E625F;background:#F1EFE8;color:#2A2E2B;font-size:24px;font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .e-hold-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#3B7A57;opacity:.28;pointer-events:none}
-.e-hold-txt{position:relative;z-index:1}
+.e-hold-txt{position:relative;z-index:1;pointer-events:none;user-select:none;-webkit-user-select:none}
 
 /* 一般／照顧者模式擴充樣式 */
 .target-bar{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:10px 14px;margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -478,7 +487,7 @@ body.demo-split .hero{display:none}
       <p class="sub">照片不會立刻送給 AI。請先用手指或滑鼠把「姓名、身分證字號、病歷號」塗黑，再按送出。</p>
       <div class="row">
         <label class="btn pri" for="medFile"><svg class="i"><use href="#i-upload"/></svg>上傳／拍攝藥袋</label>
-        <input type="file" id="medFile" accept="image/*" capture="environment">
+        <input type="file" id="medFile" accept="image/*">
         <button class="btn" id="btnDemoMed"><svg class="i"><use href="#i-image"/></svg>載入範例藥袋</button>
       </div>
 
@@ -571,7 +580,7 @@ body.demo-split .hero{display:none}
 
       <div class="row" style="margin-top:16px">
         <label class="btn pri" for="foodFile"><svg class="i"><use href="#i-upload"/></svg>上傳／拍攝食品</label>
-        <input type="file" id="foodFile" accept="image/*" capture="environment">
+        <input type="file" id="foodFile" accept="image/*">
         <button class="btn" data-sample="tea"><svg class="i"><use href="#i-image"/></svg>範例：葡萄柚綠茶標籤</button>
         <button class="btn" data-sample="menu"><svg class="i"><use href="#i-image"/></svg>範例：日式菜單</button>
       </div>
@@ -652,7 +661,7 @@ body.demo-split .hero{display:none}
 
 <!-- 開發測試設定 -->
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
-  <div class="dialog" style="max-height:90vh;overflow-y:auto">
+  <div class="dialog">
     <h3 id="setTitle">開發測試設定</h3>
     <p class="hint" style="margin-top:0">一般使用者不需要動這裡。上台 Demo 怕網路或額度出問題，可切到「模擬展示模式」或開啟「示範家庭」。</p>
 
@@ -731,6 +740,18 @@ body.demo-split .hero{display:none}
     </div>
   </div>
 </div>
+<!-- 自製重設 4 位數密碼框（不使用 prompt()，避免 LINE／Android WebView 被擋） -->
+<div class="modal" id="pinResetModal" role="dialog" aria-modal="true" aria-labelledby="pinResetTitle">
+  <div class="dialog">
+    <h3 id="pinResetTitle">重設長輩端 4 位數切換密碼</h3>
+    <p id="pinResetMsg" class="hint" style="margin-top:0"></p>
+    <label class="field"><span>新 4 位數密碼</span><input id="pinResetInput" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="請輸入 4 個數字，例如 1234"></label>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn" id="pinResetNo">取消</button>
+      <button class="btn pri" id="pinResetYes">確定更新</button>
+    </div>
+  </div>
+</div>
 <!-- 圖卡預覽（下載被擋時可長按另存） -->
 <div class="modal" id="cardModal" role="dialog" aria-modal="true">
   <div class="dialog" style="text-align:center">
@@ -766,6 +787,25 @@ function ask(title, msg, yes = '確定', danger = false){
     $('#ask').classList.add('on');
     const done = v => { $('#ask').classList.remove('on'); y.onclick = $('#askNo').onclick = null; res(v); };
     y.onclick = () => done(true); $('#askNo').onclick = () => done(false);
+  });
+}
+function askPin4(msg){
+  return new Promise(res => {
+    $('#pinResetMsg').textContent = msg;
+    const inp = $('#pinResetInput'); inp.value = '';
+    $('#pinResetModal').classList.add('on');
+    setTimeout(() => { try{ inp.focus(); }catch{} }, 60);
+    const done = v => {
+      $('#pinResetModal').classList.remove('on');
+      $('#pinResetYes').onclick = $('#pinResetNo').onclick = null;
+      res(v);
+    };
+    $('#pinResetYes').onclick = () => {
+      const val = inp.value.trim();
+      if (!/^\d{4}$/.test(val)){ toast('密碼必須是 4 個數字'); return; }
+      done(val);
+    };
+    $('#pinResetNo').onclick = () => done(null);
   });
 }
 
@@ -1030,9 +1070,12 @@ function redraw(){
   }
   $('#strokeCount').textContent = strokes.length ? `已塗抹 ${strokes.length} 筆` : '尚未塗抹';
 }
+let lastMaskBlobUrl = '';
 async function openMask(src, isDemo){
   try{
     const im = await loadImage(src);
+    if (lastMaskBlobUrl && lastMaskBlobUrl !== src){ try{ URL.revokeObjectURL(lastMaskBlobUrl); }catch{} }
+    lastMaskBlobUrl = String(src).startsWith('blob:') ? src : '';
     const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
     cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
     baseImg = im; strokes = []; medDemo = isDemo;
@@ -1041,7 +1084,10 @@ async function openMask(src, isDemo){
     $('#reviewCard').style.display = 'none';
     redraw();
     $('#maskBox').scrollIntoView({ behavior:'smooth', block:'start' });
-  }catch(e){ showErr('#medErr', e.message); }
+  }catch(e){
+    if (String(src).startsWith('blob:')){ try{ URL.revokeObjectURL(src); }catch{} }
+    showErr('#medErr', e.message);
+  }
 }
 // 將螢幕座標換算成畫布座標
 function cvPos(e){ const r = cv.getBoundingClientRect(); return [ (e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height ]; }
@@ -1135,7 +1181,7 @@ function renderDraft(){
       <label class="field"><span>藥理分類（比對用）</span><select data-k="category">
         ${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === m.category ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
       <div class="field"><span>吃藥時段</span><div class="times">
-        ${TIMES.map(t => `<label><input type="checkbox" data-t="${t}" ${m.timing.includes(t) ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
+        ${TIMES.map(t => `<label class="${m.timing.includes(t) ? 'on' : ''}"><input type="checkbox" data-t="${t}" ${m.timing.includes(t) ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
       <label class="field"><span>顆數與外觀特徵</span><input data-k="dose" value="${esc(m.dose)}" placeholder="例：每次 1 錠，白色圓形"></label>
       <label class="verify"><input type="checkbox" data-v ${m.verified ? 'checked' : ''}>已核對與藥袋實物相符</label>
     </div>`).join('');
@@ -1146,7 +1192,11 @@ $('#medForms').addEventListener('input', e => {
   const box = e.target.closest('.med'); if (!box) return;
   const m = draft[+box.dataset.i];
   if (e.target.dataset.k) m[e.target.dataset.k] = e.target.value;
-  if (e.target.dataset.t){ const t = e.target.dataset.t; m.timing = e.target.checked ? [...new Set([...m.timing, t])] : m.timing.filter(x => x !== t); }
+  if (e.target.dataset.t){
+    const t = e.target.dataset.t;
+    m.timing = e.target.checked ? [...new Set([...m.timing, t])] : m.timing.filter(x => x !== t);
+    e.target.closest('label')?.classList.toggle('on', e.target.checked);
+  }
   if ('v' in e.target.dataset){
     if (e.target.checked && !m.name.trim()){ e.target.checked = false; toast('請先填寫藥品名稱'); return; }
     if (e.target.checked && !m.timing.length){ e.target.checked = false; toast('請至少勾選一個吃藥時段'); return; }
@@ -1214,6 +1264,16 @@ $('#btnWipe').onclick = async () => {
 };
 
 // 下載大字冰箱圖卡（1080×1440）
+function rRect(g, x, y, w, h, r){
+  if (typeof g.roundRect === 'function'){ g.roundRect(x, y, w, h, r); return; }
+  const [tl, tr, br, bl] = Array.isArray(r) ? r : [r, r, r, r];
+  g.moveTo(x + tl, y);
+  g.lineTo(x + w - tr, y); g.quadraticCurveTo(x + w, y, x + w, y + tr);
+  g.lineTo(x + w, y + h - br); g.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+  g.lineTo(x + bl, y + h); g.quadraticCurveTo(x, y + h, x, y + h - bl);
+  g.lineTo(x, y + tl); g.quadraticCurveTo(x, y, x + tl, y);
+  g.closePath();
+}
 $('#btnPng').onclick = async () => {
   const meds = getMeds(); const W = 1080, H = 1440;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -1225,8 +1285,8 @@ $('#btnPng').onclick = async () => {
   const boxH = 270; let y = 180;
   SLOTS.forEach((s, i) => {
     g.fillStyle = '#fff'; g.strokeStyle = '#DEDCD4'; g.lineWidth = 3;
-    g.beginPath(); g.roundRect(60, y, W - 120, boxH, 24); g.fill(); g.stroke();
-    g.fillStyle = colors[i]; g.beginPath(); g.roundRect(60, y, 200, boxH, [24, 0, 0, 24]); g.fill();
+    g.beginPath(); rRect(g, 60, y, W - 120, boxH, 24); g.fill(); g.stroke();
+    g.fillStyle = colors[i]; g.beginPath(); rRect(g, 60, y, 200, boxH, [24, 0, 0, 24]); g.fill();
     g.fillStyle = '#fff'; g.font = `bold 72px ${F}`; g.textAlign = 'center'; g.fillText(s.label, 160, y + boxH / 2); g.textAlign = 'left';
     const list = slotMeds(s, meds);
     g.fillStyle = '#2A2E2B';
@@ -1247,8 +1307,20 @@ $('#btnPng').onclick = async () => {
 };
 $('#cardClose').onclick = () => $('#cardModal').classList.remove('on');
 
-// 語音朗讀（zh-TW，針對 iOS Safari 解鎖音訊與防 GC／cancel 吞音優化）
-let _audioUnlocked = false;
+// 語音朗讀（zh-TW，針對 iOS Safari / Android Chrome / Firefox 跨系統優化）
+let _audioUnlocked = false, _voicesCache = [];
+function refreshVoices(){
+  try{
+    if ('speechSynthesis' in window && speechSynthesis.getVoices){
+      const v = speechSynthesis.getVoices();
+      if (v && v.length) _voicesCache = v;
+    }
+  }catch{}
+}
+if ('speechSynthesis' in window){
+  refreshVoices();
+  try{ speechSynthesis.addEventListener?.('voiceschanged', refreshVoices); }catch{}
+}
 function unlockIOSAudio(){
   if (_audioUnlocked) return;
   _audioUnlocked = true;
@@ -1265,31 +1337,48 @@ function unlockIOSAudio(){
 function speakZhTW(text, btn){
   if (!('speechSynthesis' in window)){ toast('這個瀏覽器不支援語音朗讀'); return; }
   unlockIOSAudio();
+  refreshVoices();
+  let hadActive = false;
   try{
     if (speechSynthesis.paused) speechSynthesis.resume();
-    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    hadActive = !!(speechSynthesis.speaking || speechSynthesis.pending);
+    if (hadActive) speechSynthesis.cancel();
   }catch{}
+  if (window.__mbSpeakPrev?.btn && window.__mbSpeakPrev.btn !== btn){
+    try{ window.__mbSpeakPrev.btn.innerHTML = window.__mbSpeakPrev.origHtml; }catch{}
+  }
+  const origHtml = (window.__mbSpeakPrev?.btn === btn && window.__mbSpeakPrev.origHtml) || (btn ? btn.innerHTML : '');
+  window.__mbSpeakPrev = btn ? { btn, origHtml } : null;
+
   const u = new SpeechSynthesisUtterance(text);
-  window.__mbUtterance = u; // 保留參照避免 iOS/Chrome GC 中途回收導致沒聲音
+  window.__mbUtterance = u; // 保留參照避免 iOS/Android/Chrome GC 中途回收導致沒聲音
   u.lang = 'zh-TW'; u.rate = 0.85; u.volume = 1; u.pitch = 1;
-  const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-  const localTw = voices.find(v => /zh[-_]TW/i.test(v.lang) && v.localService) || voices.find(v => /zh[-_]TW/i.test(v.lang));
+  const voices = _voicesCache.length ? _voicesCache : (speechSynthesis.getVoices ? speechSynthesis.getVoices() : []);
+  const zhRe = /^(zh[-_](TW|Hant)|cmn[-_]Hant[-_]TW)/i;
+  const localTw = voices.find(v => zhRe.test(v.lang) && v.localService) || voices.find(v => zhRe.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
   if (localTw) u.voice = localTw;
 
-  const origHtml = btn ? btn.innerHTML : '';
+  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let started = false;
   u.onstart = () => {
+    if (window.__mbUtterance !== u) return;
     started = true;
     if (btn) btn.textContent = '🔊 正在唸給您聽…';
   };
   u.onend = () => {
+    if (window.__mbUtterance !== u) return;
     if (btn && origHtml) btn.innerHTML = origHtml;
+    window.__mbSpeakPrev = null;
   };
-  u.onerror = () => {
+  u.onerror = ev => {
+    const code = ev?.error || '';
+    if (code === 'interrupted' || code === 'canceled' || window.__mbUtterance !== u) return;
     if (btn && origHtml) btn.innerHTML = origHtml;
-    toast('語音播放受阻，請關閉手機靜音開關並調大媒體音量');
+    window.__mbSpeakPrev = null;
+    toast(isIOS
+      ? '語音播放受阻，請關閉左側「靜音開關」並調高媒體音量'
+      : '無法播放語音，請確認手機未靜音且已調高「媒體音量」');
   };
-  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS){
     setTimeout(() => {
       if (!started && window.__mbUtterance === u){
@@ -1297,7 +1386,11 @@ function speakZhTW(text, btn){
       }
     }, 950);
   }
-  speechSynthesis.speak(u);
+  if (hadActive){
+    setTimeout(() => { if (window.__mbUtterance === u) speechSynthesis.speak(u); }, 45);
+  }else{
+    speechSynthesis.speak(u);
+  }
 }
 $('#btnSpeak').onclick = () => {
   const meds = getMeds();
@@ -1325,6 +1418,7 @@ async function setFood(src, sample){
     $('#btnScan').disabled = false; $('#foodErr').classList.remove('on');
     $('#foodHint').textContent = sample ? '已載入範例圖片' : '';
   }catch(e){ showErr('#foodErr', e.message); }
+  finally{ if (String(src).startsWith('blob:')){ try{ URL.revokeObjectURL(src); }catch{} } }
 }
 $('#foodFile').onchange = e => { const f = e.target.files[0]; if (f) setFood(URL.createObjectURL(f), ''); e.target.value = ''; };
 $$('[data-sample]').forEach(b => b.onclick = () => setFood(b.dataset.sample === 'tea' ? 'assets/demo-tea.jpg' : 'assets/demo-menu.jpg', b.dataset.sample));
@@ -1958,6 +2052,8 @@ window.CareEngine = (() => {
     }catch(e){
       state.elderFoodState = { level: 'amber', foodName: '無法辨識的照片', ruleTitle: '', medNames: [], plainMsg: '照片看不清楚，請換個光線再拍一次，或直接問家人。', shared: false };
       renderElderShell();
+    }finally{
+      if (String(src).startsWith('blob:')){ try{ URL.revokeObjectURL(src); }catch{} }
     }
   }
 
@@ -2364,9 +2460,8 @@ window.CareEngine = (() => {
   }
 
   async function resetElderPin(elderId, elderName){
-    const val = prompt(`請輸入要給「${elderName}」長輩版切回用的新 4 位數密碼（4 個數字）：`);
+    const val = await askPin4(`請輸入要給「${elderName}」長輩版切回用的新 4 位數密碼（4 個數字）：`);
     if (val === null) return;
-    if (!/^\d{4}$/.test(val.trim())){ toast('密碼必須是 4 個數字'); return; }
     const pinHash = await sha256Hex(val.trim());
     if (isDemoFamily()){
       const ds = getDemoState();
@@ -2521,7 +2616,7 @@ window.CareEngine = (() => {
           <h2>拍食物或菜單問問看</h2>
           <p style="margin:0 0 14px">拍一下飲料瓶、食品成分或餐廳菜單，只會出現紅黃綠燈和一句白話，照片永遠不會傳出去。</p>
           <label class="e-btn pri" for="eFoodFile" style="justify-content:center">📷 拍照／選食品照片</label>
-          <input type="file" id="eFoodFile" accept="image/*" capture="environment" style="display:none">
+          <input type="file" id="eFoodFile" accept="image/*" style="display:none">
           ${effMode === 'demo' ? `<button class="e-btn" id="eFoodDemoSample" style="margin-top:12px;justify-content:center">試看範例：葡萄柚綠茶</button>` : ''}
         </div>
         ${resHtml}
@@ -2918,6 +3013,9 @@ window.CareEngine = (() => {
           if (user) attachCloudListeners();
           refreshAllViews();
         });
+        fbAuth.getRedirectResult?.(auth).catch(err => {
+          if (err?.code && err.code !== 'auth/no-current-user') console.warn('Redirect auth:', err.code);
+        });
       }catch(e){
         console.warn('Firebase 載入略過：', e?.message);
         state.fb = null;
@@ -2999,6 +3097,12 @@ window.CareEngine = (() => {
   }
 
   async function signInGoogle(){
+    const ua = navigator.userAgent || '';
+    if (/(Line\/|FBAN|FBAV|Instagram|MicroMessenger|;\s*wv\))/i.test(ua)){
+      if ($('#fbStatusText')) $('#fbStatusText').innerHTML = `<span style="color:var(--amber);font-weight:700">偵測到 LINE／內建瀏覽器，Google 登入會被安全機制阻擋；請改用 Chrome／Safari 開啟，或直接按「快速匿名登入」立即使用。</span>`;
+      toast('請改用 Chrome／Safari 開啟，或直接點「快速匿名登入」');
+      return;
+    }
     if (!state.fb) await initFirebase();
     if (!state.fb){ toast('請先於 firebase-config.js 填入專案設定'); return; }
     const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = state.fb.authFns;
