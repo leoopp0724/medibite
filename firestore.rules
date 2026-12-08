@@ -1,0 +1,226 @@
+rules_version = '2';
+
+// ============================================================================
+// 藥食守門員 MediBite — Cloud Firestore 安全性規則 (Security Rules)
+// 適用方案：Firebase Spark 免費方案
+// 安全原則：
+// 1. 全域預設拒絕所有未明確授權的讀寫。
+// 2. 禁止任何人列舉 linkCodes 與 elders 集合（防止代碼暴力試探或長輩清單外洩）。
+// 3. linkCodes 代碼 10 分鐘（容許少許時差最多 15 分鐘）後過期、單次使用（used == false），
+//    照顧者領取代碼後進入「待確認」狀態，此時仍無權讀取長輩資料，必須等長輩按下「同意」
+//    將照顧者 UID 寫入 elders/{elderId}.caregivers 才生效。
+// 4. 嚴禁於 shares 與 elders 上傳任何照片或 Base64 影像欄位。
+// 5. 長輩與照顧者皆可隨時解除綁定；照顧者僅能移除自己，不可擅自新增其他照顧者。
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- 基礎輔助函式 ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // 確認目前使用者是否為該長輩已同意（已寫入 caregivers 陣列）的照顧者
+    function isConsentedCaregiver(elderId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/elders/$(elderId))
+        && get(/databases/$(database)/documents/elders/$(elderId)).data.caregivers is list
+        && request.auth.uid in get(/databases/$(database)/documents/elders/$(elderId)).data.caregivers;
+    }
+
+    // 禁止夾帶任何藥袋原圖、食物照片或影像字串
+    function hasNoImageFields(data) {
+      return !data.keys().hasAny([
+        'photo', 'image', 'imageBase64', 'bagImage', 'foodImage', 'dataUrl', 'img', 'file'
+      ]);
+    }
+
+    // 驗證長輩文件結構與欄位型別
+    function validElderDoc(data) {
+      return hasNoImageFields(data)
+        && data.keys().hasAll(['displayName', 'meds', 'emergencyCard', 'caregivers'])
+        && data.keys().hasOnly([
+          'displayName', 'meds', 'emergencyCard', 'caregivers',
+          'caregiverProfiles', 'pinHash', 'conds', 'updatedAt'
+        ])
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 40
+        && data.meds is list
+        && data.meds.size() <= 40
+        && data.emergencyCard is map
+        && data.caregivers is list
+        && data.caregivers.size() <= 20
+        && (!data.keys().hasAny(['pinHash']) || (data.pinHash is string && (data.pinHash == '' || data.pinHash.size() == 64)));
+    }
+
+    // 驗證長輩主動分享的掃雷結果（僅含燈號與文字，不含照片）
+    function validShareDoc(data) {
+      return hasNoImageFields(data)
+        && data.keys().hasAll(['level', 'foodName', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['level', 'foodName', 'ruleTitle', 'summary', 'medNames', 'createdAt'])
+        && data.level in ['green', 'amber', 'red']
+        && data.foodName is string
+        && data.foodName.size() > 0
+        && data.foodName.size() <= 100
+        && data.summary is string
+        && data.summary.size() > 0
+        && data.summary.size() <= 400;
+    }
+
+    // ---- 1. 使用者設定檔 users/{uid} ----
+    // 僅本人可讀寫自己的身分與所照顧的長輩 UID 清單
+    match /users/{uid} {
+      allow get, delete: if isOwner(uid);
+      allow list: if false;
+      allow create, update: if isOwner(uid)
+        && hasNoImageFields(request.resource.data)
+        && request.resource.data.keys().hasOnly(['role', 'displayName', 'eldersICareFor', 'updatedAt'])
+        && (!request.resource.data.keys().hasAny(['eldersICareFor']) || (
+          request.resource.data.eldersICareFor is list
+          && request.resource.data.eldersICareFor.size() <= 50
+        ));
+    }
+
+    // ---- 2. 長輩資料主文件 elders/{elderId} ----
+    match /elders/{elderId} {
+      // 嚴禁列舉全站長輩集合
+      allow list: if false;
+
+      // 僅長輩本人，或已存在 caregivers 名單內的照顧者可單筆讀取
+      allow get: if isOwner(elderId)
+        || (resource != null && resource.data.caregivers is list && request.auth.uid in resource.data.caregivers);
+
+      // 建立與刪除僅限長輩本人（含「一鍵清空所有個人資料」）
+      allow create: if isOwner(elderId) && validElderDoc(request.resource.data);
+      allow delete: if isOwner(elderId);
+
+      // 更新權限分三種安全情境：
+      // A. 長輩本人更新（包含同意新照顧者加入、調整清單或解除綁定）
+      // B. 已綁定照顧者替長輩更新用藥表、緊急醫療卡、顯示名稱或 PIN（不可竄改 caregivers 名單）
+      // C. 已綁定照顧者主動退出照顧（僅能從 caregivers 移除自己的 UID）
+      allow update: if validElderDoc(request.resource.data) && (
+        isOwner(elderId)
+        || (
+          resource.data.caregivers is list
+          && request.auth.uid in resource.data.caregivers
+          && request.resource.data.caregivers == resource.data.caregivers
+          && (!resource.data.keys().hasAny(['caregiverProfiles'])
+              ? !request.resource.data.keys().hasAny(['caregiverProfiles'])
+              : request.resource.data.caregiverProfiles == resource.data.caregiverProfiles)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'displayName', 'meds', 'emergencyCard', 'pinHash', 'conds', 'updatedAt'
+          ])
+        )
+        || (
+          resource.data.caregivers is list
+          && request.auth.uid in resource.data.caregivers
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['caregivers', 'updatedAt'])
+          && request.resource.data.caregivers == resource.data.caregivers.removeAll([request.auth.uid])
+        )
+      );
+
+      // ---- 2a. 每日各時段打卡紀錄 checkins/{date} ----
+      match /checkins/{date} {
+        allow list: if isOwner(elderId) || isConsentedCaregiver(elderId);
+        allow get: if date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && (isOwner(elderId) || isConsentedCaregiver(elderId));
+        // 長輩本人可打卡與刪除紀錄
+        allow create, update: if isOwner(elderId)
+          && date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && hasNoImageFields(request.resource.data)
+          && request.resource.data.keys().hasOnly(['morning', 'noon', 'evening', 'bed', 'updatedAt']);
+        allow delete: if isOwner(elderId);
+      }
+
+      // ---- 2b. 長輩分享給家人的飲食掃雷紀錄 shares/{shareId} ----
+      match /shares/{shareId} {
+        allow read: if isOwner(elderId) || isConsentedCaregiver(elderId);
+        allow create: if isOwner(elderId) && validShareDoc(request.resource.data);
+        allow delete: if isOwner(elderId);
+        allow update: if false;
+      }
+    }
+
+    // ---- 3. 一次性的 6 位數綁定代碼 linkCodes/{code} ----
+    match /linkCodes/{code} {
+      // 嚴禁任何使用者列舉代碼集合
+      allow list: if false;
+
+      // 單筆讀取僅允許：不存在的文件、長輩本人、待確認的照顧者、或尚在有效期限且未使用的代碼
+      allow get: if isSignedIn()
+        && code.matches('^[0-9]{6}$')
+        && (
+          resource == null
+          || resource.data.elderId == request.auth.uid
+          || resource.data.pendingCaregiverUid == request.auth.uid
+          || (
+            !resource.data.used
+            && resource.data.pendingCaregiverUid == null
+            && resource.data.expiresAt > request.time
+          )
+        );
+
+      // 僅長輩本人可產生 6 位數綁定代碼，有效時間不超過 15 分鐘
+      allow create: if isSignedIn()
+        && code.matches('^[0-9]{6}$')
+        && request.resource.data.keys().hasAll([
+          'elderId', 'elderName', 'createdAt', 'expiresAt', 'used', 'pendingCaregiverUid'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'elderId', 'elderName', 'createdAt', 'expiresAt', 'used', 'pendingCaregiverUid'
+        ])
+        && request.resource.data.elderId == request.auth.uid
+        && request.resource.data.elderName is string
+        && request.resource.data.elderName.size() > 0
+        && request.resource.data.elderName.size() <= 40
+        && request.resource.data.used == false
+        && request.resource.data.pendingCaregiverUid == null
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(15, 'm');
+
+      // 更新權限分兩種：
+      // A. 照顧者輸入正確代碼發起綁定申請（代碼未過期、未使用、尚未被認領）
+      // B. 長輩按「同意」或「拒絕」作廢該代碼（使 used = true，確保單次使用）
+      allow update: if code.matches('^[0-9]{6}$') && (
+        (
+          isSignedIn()
+          && !resource.data.used
+          && resource.data.expiresAt > request.time
+          && resource.data.pendingCaregiverUid == null
+          && request.auth.uid != resource.data.elderId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'pendingCaregiverUid', 'pendingCaregiverName', 'pinHash', 'requestedAt'
+          ])
+          && request.resource.data.pendingCaregiverUid == request.auth.uid
+          && request.resource.data.pendingCaregiverName is string
+          && request.resource.data.pendingCaregiverName.size() > 0
+          && request.resource.data.pendingCaregiverName.size() <= 40
+          && request.resource.data.pinHash is string
+          && request.resource.data.pinHash.size() == 64
+        )
+        || (
+          isOwner(resource.data.elderId)
+          && !resource.data.used
+          && resource.data.expiresAt > request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'rejected', 'resolvedAt'])
+          && request.resource.data.used == true
+        )
+      );
+
+      // 長輩清空資料或更換代碼時可刪除自己的代碼文件
+      allow delete: if isSignedIn() && resource.data.elderId == request.auth.uid;
+    }
+
+    // ---- 預設拒絕所有其他路徑 ----
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
