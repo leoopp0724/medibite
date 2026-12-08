@@ -197,11 +197,10 @@ footer b{color:var(--ink)}
   .top .wrap{gap:6px;min-height:60px;flex-wrap:nowrap}
   .brand{min-width:0;gap:6px}
   .brand img{width:30px;height:30px;flex:none}
-  .brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand small,.badge .txt{display:none}
-  .badge{padding:4px 7px;flex:none}
+  .badge{padding:4px 6px;flex:none}
   .iconbtn{padding:6px 8px;font-size:13px;white-space:nowrap;flex:none}
-  #btnPwaGuide .txt{display:none}
   .hero{grid-template-columns:1fr;padding-top:16px;gap:16px}
   .hero h1{font-size:26px}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px}
@@ -212,18 +211,21 @@ footer b{color:var(--ink)}
   .review .imgside img{position:static;max-height:300px;object-fit:contain}
   .sched{grid-template-columns:1fr 1fr}
 }
-@media (max-width:480px){
-  .top .wrap{padding:0 10px;gap:5px;min-height:58px}
+@media (max-width:520px){
+  .top .wrap{padding:0 8px;gap:4px;min-height:58px}
   .brand b{font-size:14.5px}
+  .brand .subbrand{display:none}
   #btnSettings .txt{display:none}
+  #btnPwaGuide{padding:5px 7px;font-size:12.5px}
+  #btnSwitchToElder{padding:5px 7px;font-size:12.5px}
   .sched{grid-template-columns:1fr}
   .lines{grid-template-columns:1fr}
   .target-bar select{width:100%;font-size:16px}
 }
 @media (max-width:360px){
   .brand b{font-size:13.5px}
-  .top .wrap{gap:4px}
-  .iconbtn{padding:5px 7px;font-size:12.5px}
+  .top .wrap{gap:3px}
+  .iconbtn{padding:5px 6px;font-size:12px}
 }
 
 /* =========================================================
@@ -284,7 +286,7 @@ body.demo-split .hero{display:none}
 /* 長輩模式介面（高對比、全繁中、字體 >= 24px、按鈕 >= 72px） */
 .elder-shell{display:none;font-size:24px;line-height:1.5;color:#111613;overflow-x:hidden}
 .elder-shell *, .elder-shell button, .elder-shell a{font-size:max(24px, 1em);overflow-wrap:anywhere}
-.e-top{background:#FFFFFF;border:2px solid #1E5638;border-radius:18px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.e-top{background:#FFFFFF;border:2px solid #1E5638;border-radius:18px;padding:12px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .e-title{font-size:28px;font-weight:900;color:#141815;line-height:1.25}
 .e-title small{display:block;font-size:24px;font-weight:600;color:#2E4A39}
 .e-speak-top{min-height:72px;padding:12px 20px;border-radius:16px;border:2px solid #1E5638;background:#EAF2EC;color:#143F28;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
@@ -293,10 +295,14 @@ body.demo-split .hero{display:none}
   .e-speak-top{width:100%}
   .e-btn{padding:14px 14px;font-size:24px}
 }
-.e-notice{background:#FFF8E7;border:2px solid #9A4D00;border-radius:16px;padding:14px 16px;margin-bottom:18px;color:#4A2500;font-weight:700;font-size:24px}
+.e-notice{background:#FFF8E7;border:2px solid #9A4D00;border-radius:16px;padding:12px 16px;margin-bottom:14px;color:#4A2500;font-weight:700;font-size:24px}
 
-.e-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px}
-.e-btn{width:100%;min-height:84px;padding:18px 20px;border-radius:18px;border:3px solid #141815;background:#FFFFFF;color:#111613;font-weight:900;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;text-decoration:none}
+.e-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+.e-aux-row{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;margin-bottom:12px}
+@media (min-width:680px){
+  .e-grid{grid-template-columns:repeat(2, 1fr)}
+}
+.e-btn{width:100%;min-height:76px;padding:14px 18px;border-radius:18px;border:3px solid #141815;background:#FFFFFF;color:#111613;font-weight:900;font-size:25px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;text-decoration:none}
 .e-btn.pri{background:#1E5638;border-color:#133B26;color:#FFFFFF}
 .e-btn.amber{background:#FFF4E0;border-color:#9A4D00;color:#5C2D00}
 .e-btn.red{background:#991B1B;border-color:#691010;color:#FFFFFF}
@@ -323,7 +329,7 @@ body.demo-split .hero{display:none}
 .e-code-num{font-size:clamp(30px, 8.5vw, 44px) !important;font-weight:900;letter-spacing:4px;margin:6px 0}
 .e-consent-pop{background:#FFF7ED;border:4px solid #9A4D00;border-radius:20px;padding:18px;margin-bottom:16px}
 
-.e-switch-wrap{margin-top:22px;padding-top:14px;border-top:2px dashed #A3A69F}
+.e-switch-wrap{margin-top:16px;padding-top:12px;border-top:2px dashed #A3A69F}
 .e-hold-btn{position:relative;overflow:hidden;width:100%;min-height:74px;padding:12px;border-radius:16px;border:2px solid #5E625F;background:#F1EFE8;color:#2A2E2B;font-size:24px;font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .e-hold-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#3B7A57;opacity:.28;pointer-events:none}
 .e-hold-txt{position:relative;z-index:1;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -381,6 +387,19 @@ body.demo-split .hero{display:none}
 .e-nudge-banner{background:#FFF4DB;border:4px solid #9A4D00;border-radius:20px;padding:18px;margin-bottom:18px;color:#4A2500}
 .e-nudge-title{font-size:28px;font-weight:900;color:#7A3200;margin-bottom:6px}
 .e-nudge-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.cat-tab{border:1px solid var(--line);background:#FCFCFA;border-radius:99px;padding:6px 14px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.cat-tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.cat-badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.cat-badge.west{background:#E8F1F8;color:#1D4E75}
+.cat-badge.tcm{background:#EEF5E8;color:#2E5E24}
+.cat-badge.supp{background:#FEF2E4;color:#8D4B06}
+.target-bar.is-self{border-color:#A9CBB5;background:#F5FAF6}
+.target-bar.is-elder{border-color:#D97706;background:#FDF3E3}
+.target-mode-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.extra-rem-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.extra-rem-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.cross-warn{background:var(--red-bg);border:2px solid #D98C84;border-radius:12px;padding:12px 14px;margin-top:12px;color:#741810;font-size:15.5px}
 </style>
 </head>
 <body>
@@ -469,12 +488,12 @@ body.demo-split .hero{display:none}
   <div class="wrap">
     <a class="brand" href="#" aria-label="藥食守門員 MediBite 首頁">
       <img src="assets/logo.png" alt="">
-      <div><b>藥食守門員 MediBite</b><small>長輩藥袋建檔 × 藥食交互作用提醒</small></div>
+      <div><b>藥食守門員<span class="subbrand"> MediBite</span></b><small>長輩藥袋建檔 × 藥食交互作用提醒</small></div>
     </a>
     <div class="sp"></div>
     <span id="cloudBadge" class="badge" title="資料同步狀態"><span class="dot" style="background:var(--ink2)"></span><span class="txt">訪客／本機</span></span>
     <span id="modeBadge" class="badge" title="目前 AI 連線模式"><span class="dot"></span><span class="txt">偵測中…</span></span>
-    <button class="iconbtn" id="btnPwaGuide" title="加到手機桌面主畫面" style="border-color:#C6DCCB">📲 <span class="txt">加到主畫面</span></button>
+    <button class="iconbtn" id="btnPwaGuide" title="自動加到手機主畫面" style="border-color:#1E5638;color:#1E5638;background:#F5FAF6">📲 <span class="txt">加主畫面</span></button>
     <button class="iconbtn" id="btnSwitchToElder" title="預覽／切換長輩簡單版" style="border-color:#A9CBB5;color:#1E5638">長輩版</button>
     <button class="iconbtn" id="btnSettings" aria-label="開發測試設定"><svg class="i"><use href="#i-gear"/></svg><span class="txt">開發測試設定</span></button>
   </div>
@@ -498,10 +517,10 @@ body.demo-split .hero{display:none}
   <section class="hero">
     <div>
       <h1>拍一下藥袋，<br>全家吃飯更安心</h1>
-      <p>把長輩的藥袋整理成大字用藥表；外出吃飯、買飲料前，拍一下成分或外文菜單，就能比對已知的藥物與食物交互作用。</p>
+      <p>把長輩與自己的西藥、中藥、保健食品分別建檔成大字用藥表；外出吃飯、買飲料前，拍一下成分或菜單，立即比對藥食風險。</p>
       <div class="lines">
         <div><b>防線 1</b>｜個資先塗黑才送出</div>
-        <div><b>防線 2</b>｜AI 結果須人工逐筆核對</div>
+        <div><b>防線 2</b>｜AI 自動判斷分類與注意事項</div>
         <div><b>防線 3</b>｜AI 只讀字，不判安全</div>
         <div><b>防線 4</b>｜規則庫確定性比對亮燈</div>
       </div>
@@ -509,21 +528,24 @@ body.demo-split .hero{display:none}
     <img src="assets/hero.jpg" alt="一家人圍坐餐桌，桌上有藥盒、白開水與蔬果">
   </section>
 
-  <!-- ================= 目前操作對象提示（自己 / 已綁定長輩） ================= -->
-  <div class="target-bar" id="targetBanner">
-    <div>
-      <b>目前編輯與檢視對象：</b>
-      <select id="activeTargetSel" aria-label="選擇藥袋建檔與檢視對象">
-        <option value="self">我自己（本機個人資料）</option>
-      </select>
+  <!-- ================= 目前操作對象分離切換（我的用藥 vs 長輩用藥） ================= -->
+  <div class="target-bar is-self" id="targetBanner">
+    <div class="target-mode-btns">
+      <button type="button" class="btn sm pri" id="btnTargetSelf">👤 我自己的藥表＆提醒</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <b style="font-size:15px">切換管理對象：</b>
+        <select id="activeTargetSel" aria-label="選擇藥袋建檔與檢視對象（本人與長輩分開儲存與提醒）">
+          <option value="self">我自己（個人獨立藥表與提醒）</option>
+        </select>
+      </div>
     </div>
-    <span class="hint" id="targetSyncNote" style="margin:0">未綁定家人時只存在本機，藥袋與食物照片絕不上傳。</span>
+    <span class="hint" id="targetSyncNote" style="margin:0">目前編修「我自己」的西藥、中藥與保健品；與長輩的用藥清單、提醒時間完全分開！</span>
   </div>
 
   <!-- ================= 分頁 ================= -->
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="meds" aria-selected="true"><span class="n">1</span>藥袋建檔</button>
-    <button class="tab" role="tab" data-tab="sched" aria-selected="false"><span class="n">2</span>我的大字藥表</button>
+    <button class="tab" role="tab" data-tab="meds" aria-selected="true"><span class="n">1</span>藥袋／保健品建檔</button>
+    <button class="tab" role="tab" data-tab="sched" aria-selected="false"><span class="n">2</span><span id="schedTabLabel">我的大字藥表</span></button>
     <button class="tab" role="tab" data-tab="food" aria-selected="false"><span class="n">3</span>飲食掃雷</button>
     <button class="tab" role="tab" data-tab="family" aria-selected="false"><span class="n">4</span>我照顧的家人<span class="f-badge" id="familyAlertCount" style="display:none"></span></button>
   </nav>
@@ -531,13 +553,13 @@ body.demo-split .hero{display:none}
   <!-- ============ 分頁 1：藥袋建檔（防線 1 + 防線 2） ============ -->
   <section class="panel on" id="p-meds">
     <div class="card">
-      <h2><svg class="i"><use href="#i-shield"/></svg>步驟 1｜拍藥袋，先把個資塗黑 <span class="tag">防線 1</span></h2>
-      <p class="sub">支援<b>西藥藥袋</b>與<b>中藥／科學中藥／水藥藥包</b>。照片不會立刻送出，請先用手指把「姓名、身分證字號、病歷號」塗黑。</p>
+      <h2><svg class="i"><use href="#i-shield"/></svg>步驟 1｜拍藥袋／保健品，先把個資塗黑 <span class="tag">防線 1</span></h2>
+      <p class="sub">支援<b>西藥藥袋</b>、<b>中藥／科學中藥／水藥藥包</b>與<b>保健食品（魚油／納豆／紅麴／鈣片／維他命包裝）</b>。照片不會立刻送出，請先遮蔽個資，AI 將自動判斷藥理／中藥／保健分類與服藥注意事項。</p>
       <div class="row">
-        <label class="btn pri" for="medFile"><svg class="i"><use href="#i-upload"/></svg>上傳／拍攝藥袋（西藥／中藥）</label>
+        <label class="btn pri" for="medFile"><svg class="i"><use href="#i-upload"/></svg>拍攝藥袋／中藥／保健食品</label>
         <input type="file" id="medFile" accept="image/*">
         <button class="btn" id="btnDemoMed"><svg class="i"><use href="#i-image"/></svg>載入範例藥袋</button>
-        <button class="btn" id="btnJumpManualMed"><svg class="i"><use href="#i-plus"/></svg>直接手動新增（西藥／中藥＋備註）</button>
+        <button class="btn" id="btnJumpManualMed"><svg class="i"><use href="#i-plus"/></svg>手動新增（AI 自動判斷分類＆注意事項）</button>
       </div>
 
       <div class="canvasbox" id="maskBox">
@@ -591,55 +613,85 @@ body.demo-split .hero{display:none}
     </div>
 
     <div class="card">
-      <h2><svg class="i"><use href="#i-cal"/></svg>每日用藥時間表與服藥打卡</h2>
-      <p class="sub">可直接勾選每個時段是否已吃完藥物，也可以設定提醒時間、下載冰箱圖卡或語音朗讀。</p>
+      <h2><svg class="i"><use href="#i-cal"/></svg><span id="schedCardTitle">每日用藥時間表與服藥打卡</span></h2>
+      <p class="sub" id="schedCardSub">支援分類檢視（西藥／中藥／保健食品）、自己與長輩分開管理及服藥打卡。</p>
+      <div class="cat-tabs" id="medCatFilter" role="group" aria-label="依類別檢視藥物">
+        <button type="button" class="cat-tab active" data-cat-filter="all">全部顯示</button>
+        <button type="button" class="cat-tab" data-cat-filter="west">💊 西藥處方</button>
+        <button type="button" class="cat-tab" data-cat-filter="tcm">🌿 中藥調理</button>
+        <button type="button" class="cat-tab" data-cat-filter="supp">🧴 保健食品</button>
+      </div>
       <div class="sched" id="sched"></div>
+      <div id="medCrossWarn"></div>
       <div class="row" style="margin-top:16px">
         <button class="btn pri" id="btnPng"><svg class="i"><use href="#i-download"/></svg>下載大字冰箱用藥圖卡（PNG）</button>
         <button class="btn" id="btnSpeak"><svg class="i"><use href="#i-sound"/></svg>語音唸給長輩聽</button>
       </div>
 
+      <div class="rem-box" id="remoteRemNotice" style="display:none;background:#FDF3E3;border-color:#E8B874">
+        <b style="color:#7A4A05" id="remoteRemNoticeTitle">👴 您目前正在檢視長輩的藥物（已與個人提醒分開）</b>
+        <p class="hint" style="margin:6px 0 10px">長輩的吃藥時間（早、中、晚、睡前與其他自訂時段）與發送手機通知，皆由照顧端專用設定控制，不會混入您自己的提醒。</p>
+        <button type="button" class="btn sm pri" id="btnOpenElderRemFromTab2">⏰ 設定這位長輩的提醒與發送手機通知</button>
+      </div>
+
       <div class="rem-box" id="selfReminderBox">
         <div class="row" style="justify-content:space-between">
-          <b id="remBoxHeading">⏰ 用藥提醒時間設定（我的時間／長輩同步時間）</b>
+          <b id="remBoxHeading">⏰ 我自己的用藥提醒時間（僅提醒自己，與長輩分開）</b>
           <label class="verify" style="margin:0;padding:6px 10px;font-size:15px">
-            <input type="checkbox" id="remEnabledChk" style="width:18px;height:18px">啟用吃藥時間提醒
+            <input type="checkbox" id="remEnabledChk" style="width:18px;height:18px">啟用我的手機通知＋吃藥提醒
           </label>
         </div>
-        <div class="rem-grid">
+        <div class="rem-grid" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr))">
           <label class="rem-item"><b>早上時段</b><input type="time" id="remTimeMorning" value="09:00"></label>
           <label class="rem-item"><b>中午時段</b><input type="time" id="remTimeNoon" value="13:00"></label>
           <label class="rem-item"><b>晚上時段</b><input type="time" id="remTimeEvening" value="19:00"></label>
           <label class="rem-item"><b>睡前時段</b><input type="time" id="remTimeBed" value="22:00"></label>
+          <label class="rem-item"><b>其他時段</b><input type="time" id="remTimeOther" value="15:30"></label>
+        </div>
+        <div style="margin:8px 0">
+          <b style="font-size:14.5px">其他自訂提醒時間點（可自由增減，例如下午保健品、睡前中藥等）：</b>
+          <div class="extra-rem-list" id="selfExtraList"></div>
+          <div class="row" style="margin-top:6px">
+            <input id="selfExtraLabel" placeholder="時段名稱（如：下午點心後）" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;flex:1;min-width:140px;background:#fff">
+            <input id="selfExtraTime" type="time" value="15:30" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff">
+            <button type="button" class="btn sm" id="btnSelfAddExtra">＋ 新增其他時段</button>
+          </div>
         </div>
         <div class="row">
-          <button class="btn pri sm" id="btnSaveSelfReminders">儲存提醒時間</button>
-          <button class="btn sm" id="btnTestSelfReminder">試響提醒＋通知權限</button>
+          <button class="btn pri sm" id="btnSaveSelfReminders">儲存我的提醒時間</button>
+          <button class="btn sm" id="btnTestSelfReminder">🔔 測試手機通知＆提示音</button>
           <button class="btn sm" id="btnDownloadIcs">📅 匯入手機行事曆鬧鐘（.ics）</button>
         </div>
-        <p class="hint" id="remSaveHint" style="margin:8px 0 0">若幫綁定中的長輩調整時間，儲存後會同步更新長輩的逾時警示時間基準。</p>
+        <p class="hint" id="remSaveHint" style="margin:8px 0 0">儲存時會自動向瀏覽器申請手機／桌面通知權限；離線鎖屏時建議同時匯入 `.ics` 行事曆鬧鐘。</p>
       </div>
     </div>
 
     <div class="card">
-      <h2><svg class="i"><use href="#i-pill"/></svg>已建檔藥物</h2>
+      <h2><svg class="i"><use href="#i-pill"/></svg><span id="medListTitle">已建檔藥物與保健品</span></h2>
       <div class="medlist" id="medList"></div>
       <div class="row" style="margin-top:16px">
-        <button class="btn pri" id="btnDirectAddMed"><svg class="i"><use href="#i-plus"/></svg>新增藥物／中藥＋備註</button>
+        <button class="btn pri" id="btnDirectAddMed"><svg class="i"><use href="#i-plus"/></svg>新增藥物／中藥／保健品（含 AI 分析）</button>
         <button class="btn danger solid" id="btnWipe"><svg class="i"><use href="#i-trash"/></svg>一鍵清空所有個人資料</button>
       </div>
     </div>
 
     <div class="card" id="emergencyCardPanel">
       <h2><svg class="i"><use href="#i-shield"/></svg>緊急醫療卡資料（供長輩端全螢幕出示給醫護人員）</h2>
-      <p class="sub">填妥後可隨時從這裡或「我照顧的家人」卡片點進來修改，長輩端即可顯示並一鍵撥打緊急聯絡人電話。</p>
+      <p class="sub">除「姓名」為必要欄位外，其餘（藥物過敏、身高、體重、年齡、用藥補充、醫療狀況、附註）皆為選填；填寫出生年／年月日或年齡後，系統每年會自動隨時間遞增歲數。</p>
       <div class="lines" style="margin-top:0">
-        <label class="field"><span>姓名／長輩稱呼</span><input id="emName" placeholder="例：王奶奶"></label>
-        <label class="field"><span>血型／出生年（選填）</span><input id="emBlood" placeholder="例：O 型 · 民國 38 年生"></label>
-        <label class="field"><span>藥物／食物過敏史</span><input id="emAllergy" placeholder="例：對盤尼西林（Penicillin）、蝦蟹、花生過敏"></label>
-        <label class="field"><span>慢性病史與醫囑備註</span><input id="emNotes" placeholder="例：高血壓、心房顫動（服用抗凝血劑）"></label>
-        <label class="field"><span>緊急聯絡人（稱呼）</span><input id="emContactName" placeholder="例：王小明（兒子）"></label>
-        <label class="field"><span>緊急聯絡電話</span><input id="emContactPhone" type="tel" placeholder="例：0912-345-678"></label>
+        <label class="field"><span>姓名／長輩稱呼（必填）</span><input id="emName" placeholder="例：王奶奶"></label>
+        <label class="field"><span>血型（選填）</span><input id="emBlood" placeholder="例：O 型"></label>
+        <label class="field"><span>對什麼藥物過敏（選填）</span><input id="emDrugAllergy" placeholder="例：盤尼西林（Penicillin）、阿斯匹靈、磺胺藥"></label>
+        <label class="field"><span>食物／環境其他過敏（選填）</span><input id="emAllergy" placeholder="例：蝦蟹、花生、芒果"></label>
+        <label class="field"><span>身高 公分（選填）</span><input id="emHeight" type="number" inputmode="decimal" placeholder="例：156"></label>
+        <label class="field"><span>體重 公斤（選填）</span><input id="emWeight" type="number" inputmode="decimal" placeholder="例：52"></label>
+        <label class="field"><span>出生年月日或西元年（選填，可自動增加年齡）</span><input id="emBirthDate" placeholder="例：1949-05-12 或 1949"></label>
+        <label class="field"><span>年齡 歲（選填，若未填出生年也會逐年自動＋1歲）</span><input id="emAge" type="number" inputmode="numeric" placeholder="例：77"></label>
+        <label class="field"><span>用藥補充說明（選填，已建檔藥表會自動顯示）</span><input id="emExtraMeds" placeholder="例：外院自購止痛貼布、急救含片"></label>
+        <label class="field"><span>醫療狀況／慢性病史（選填）</span><input id="emCondition" placeholder="例：高血壓、心房顫動、第二型糖尿病"></label>
+        <label class="field"><span>醫囑與其他附註（選填）</span><input id="emNotes" placeholder="例：切勿自行停用抗凝血劑、手術前需停藥"></label>
+        <label class="field"><span>緊急聯絡人稱呼（選填）</span><input id="emContactName" placeholder="例：王小明（兒子）"></label>
+        <label class="field"><span>緊急聯絡電話（選填）</span><input id="emContactPhone" type="tel" placeholder="例：0912-345-678"></label>
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn pri" id="btnSaveEmergency"><svg class="i"><use href="#i-check"/></svg>儲存並同步緊急醫療卡</button>
@@ -864,12 +916,21 @@ body.demo-split .hero{display:none}
     <h3 id="emViewTitle">緊急醫療卡</h3>
     <div id="emViewBody"></div>
     <div id="emViewEdit" style="display:none">
-      <label class="field"><span>姓名／長輩稱呼</span><input id="emModName" placeholder="例：王奶奶"></label>
-      <label class="field"><span>血型／出生年（選填）</span><input id="emModBlood" placeholder="例：O 型 · 民國 38 年生"></label>
-      <label class="field"><span>藥物／食物過敏史</span><input id="emModAllergy" placeholder="例：對盤尼西林、蝦蟹、花生過敏"></label>
-      <label class="field"><span>慢性病史與醫囑備註</span><input id="emModNotes" placeholder="例：高血壓、心房顫動"></label>
-      <label class="field"><span>緊急聯絡人（稱呼）</span><input id="emModContactName" placeholder="例：王小明（兒子）"></label>
-      <label class="field"><span>緊急聯絡電話</span><input id="emModContactPhone" type="tel" placeholder="例：0912-345-678"></label>
+      <label class="field"><span>姓名／長輩稱呼（必填）</span><input id="emModName" placeholder="例：王奶奶"></label>
+      <div class="lines" style="margin-top:0">
+        <label class="field"><span>出生年月日或西元年（選填，可自動長大歲數）</span><input id="emModBirthDate" placeholder="例：1949-05-12 或 1949"></label>
+        <label class="field"><span>目前年齡 歲（選填，未填生日也會每年＋1歲）</span><input id="emModAge" type="number" inputmode="numeric" placeholder="例：77"></label>
+        <label class="field"><span>身高 公分（選填）</span><input id="emModHeight" type="number" inputmode="decimal" placeholder="例：156"></label>
+        <label class="field"><span>體重 公斤（選填）</span><input id="emModWeight" type="number" inputmode="decimal" placeholder="例：52"></label>
+      </div>
+      <label class="field"><span>血型（選填）</span><input id="emModBlood" placeholder="例：O 型"></label>
+      <label class="field"><span>對什麼藥物過敏（選填）</span><input id="emModDrugAllergy" placeholder="例：盤尼西林、阿斯匹靈"></label>
+      <label class="field"><span>食物／其他過敏（選填）</span><input id="emModAllergy" placeholder="例：蝦蟹、花生、芒果"></label>
+      <label class="field"><span>用藥補充說明（選填，建檔藥表會自動列出）</span><input id="emModExtraMeds" placeholder="例：急用舌下含片、外院自費藥膏"></label>
+      <label class="field"><span>醫療狀況／慢性病史（選填）</span><input id="emModCondition" placeholder="例：高血壓、心房顫動、糖尿病"></label>
+      <label class="field"><span>其他附註（選填）</span><input id="emModNotes" placeholder="例：切勿自行停用抗凝血劑"></label>
+      <label class="field"><span>緊急聯絡人稱呼（選填）</span><input id="emModContactName" placeholder="例：王小明（兒子）"></label>
+      <label class="field"><span>緊急聯絡電話（選填）</span><input id="emModContactPhone" type="tel" placeholder="例：0912-345-678"></label>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:14px">
       <button class="btn" id="emViewEditBtn">✏️ 編輯醫療卡</button>
@@ -879,15 +940,20 @@ body.demo-split .hero{display:none}
   </div>
 </div>
 
-<!-- 單筆藥物新增／編輯彈窗（支援西藥、中藥與備註） -->
+<!-- 單筆藥物新增／編輯彈窗（支援西藥、中藥、保健品與 AI 自動分類＋注意事項分析） -->
 <div class="modal" id="medEditModal" role="dialog" aria-modal="true">
   <div class="dialog">
-    <h3 id="medEditTitle">新增／編輯藥物（含備註與中藥）</h3>
-    <label class="field"><span>藥品／中藥處方名稱</span><input id="meName" placeholder="例：脈優錠 或 加味逍遙散／丹參當歸粉"></label>
-    <label class="field"><span>藥理或中藥分類</span><select id="meCat"></select></label>
+    <h3 id="medEditTitle">新增／編輯藥物（AI 自動判斷分類＆注意事項）</h3>
+    <label class="field"><span>藥品／中藥／保健食品名稱</span><input id="meName" placeholder="例：脈優錠 或 加味逍遙散／丹參 或 深海魚油膠囊"></label>
+    <div class="row" style="margin:4px 0 10px">
+      <button type="button" class="btn sm pri" id="btnAiAutoMed">✨ AI 自動判斷分類與吃法注意事項</button>
+      <span class="hint" id="meAiStatus" style="margin:0;font-size:13.5px"></span>
+    </div>
+    <label class="field"><span>規則庫分類（西藥／中藥／保健食品）</span><select id="meCat"></select></label>
+    <label class="field"><span>AI 判斷詳細分類名稱（選填，可自動填入或微調）</span><input id="meCatLabel" placeholder="例：活血化瘀類中藥、心血管保健品（魚油／紅麴）"></label>
     <div class="field"><span>吃藥時段</span><div class="times" id="meTimes"></div></div>
-    <label class="field"><span>用量／顆數／包數與外觀</span><input id="meDose" placeholder="例：每次 1 錠，或每次 1 包溫開水送服"></label>
-    <label class="field"><span>用藥備註（選填，會顯示於大字表與長輩端）</span><input id="meNote" placeholder="例：不可磨粉剝半、與西藥間隔兩小時、可能微暈"></label>
+    <label class="field"><span>用量／顆數／包數與外觀（選填）</span><input id="meDose" placeholder="例：每次 1 錠，或每次 1 包溫開水送服"></label>
+    <label class="field"><span>吃此藥物的注意事項（可由 AI 自動分析或手動修改）</span><input id="meNote" placeholder="例：不可磨粉剝半、與西藥間隔兩小時、可能微暈"></label>
     <div class="row" style="justify-content:flex-end;margin-top:14px">
       <button class="btn" id="meCancel">取消</button>
       <button class="btn pri" id="meSave">💾 儲存這筆藥物</button>
@@ -898,18 +964,28 @@ body.demo-split .hero{display:none}
 <!-- 家人設定長輩吃藥提醒時間與提示詞彈窗 -->
 <div class="modal" id="reminderModal" role="dialog" aria-modal="true">
   <div class="dialog">
-    <h3 id="remModalTitle">設定長輩用藥提醒</h3>
-    <p class="hint" id="remModalSub" style="margin-top:0">設定各時段預期服藥時間與暖心提示；超過設定時間 60 分鐘未打卡會自動紅燈置頂。</p>
-    <label class="verify" style="margin:0 0 10px"><input type="checkbox" id="rmEnabled" checked>啟用長輩用藥時間基準與即時提醒</label>
-    <div class="rem-grid" style="grid-template-columns:1fr 1fr">
+    <h3 id="remModalTitle">設定長輩用藥提醒（早中晚睡前＋其他時段）</h3>
+    <p class="hint" id="remModalSub" style="margin-top:0">設定各時段預期服藥時間與暖心提示；到點時長輩手機將收到系統通知與提示音，超過 60 分鐘未打卡會自動紅燈置頂。</p>
+    <label class="verify" style="margin:0 0 10px"><input type="checkbox" id="rmEnabled" checked>啟用長輩用藥時間基準與手機提醒通知</label>
+    <div class="rem-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
       <label class="rem-item"><b>早上時段</b><input type="time" id="rmMorning" value="09:00"></label>
       <label class="rem-item"><b>中午時段</b><input type="time" id="rmNoon" value="13:00"></label>
       <label class="rem-item"><b>晚上時段</b><input type="time" id="rmEvening" value="19:00"></label>
       <label class="rem-item"><b>睡前時段</b><input type="time" id="rmBed" value="22:00"></label>
+      <label class="rem-item"><b>其他時段</b><input type="time" id="rmOther" value="15:30"></label>
     </div>
-    <label class="field" style="margin-top:10px"><span>給長輩的提醒小語（發送提醒吃藥時附帶顯示）</span><input id="rmCustomMsg" placeholder="例：記得先吃點東西配溫開水再吃藥喔！"></label>
+    <div style="margin:8px 0">
+      <b style="font-size:14.5px">其他自訂時間點（例如下午、飯前、特殊用藥時間）：</b>
+      <div class="extra-rem-list" id="rmExtraList"></div>
+      <div class="row" style="margin-top:6px">
+        <input id="rmExtraLabel" placeholder="時段名稱（如：下午點心後）" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;flex:1;min-width:140px;background:#fff">
+        <input id="rmExtraTime" type="time" value="15:30" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff">
+        <button type="button" class="btn sm" id="btnRmAddExtra">＋ 新增時段</button>
+      </div>
+    </div>
+    <label class="field" style="margin-top:10px"><span>給長輩的提醒小語（發送手機通知時會顯示）</span><input id="rmCustomMsg" placeholder="例：記得先吃點東西配溫開水再吃藥喔！"></label>
     <div class="row" style="justify-content:space-between;margin-top:14px">
-      <button class="btn" id="rmSendNudgeNow" style="border-color:var(--amber);color:#7A4A05;background:var(--amber-bg)">🔔 立即發送一次提醒</button>
+      <button class="btn" id="rmSendNudgeNow" style="border-color:var(--amber);color:#7A4A05;background:var(--amber-bg)">🔔 立即發送手機提醒通知</button>
       <div class="row">
         <button class="btn" id="rmCancel">取消</button>
         <button class="btn pri" id="rmSave">儲存提醒設定</button>
@@ -921,30 +997,32 @@ body.demo-split .hero{display:none}
 <!-- 加到手機桌面／主畫面（長輩版與家人版獨立模式）彈窗 -->
 <div class="modal" id="pwaModal" role="dialog" aria-modal="true">
   <div class="dialog">
-    <h3>📲 新增至手機／電腦主畫面</h3>
-    <p class="hint" style="margin-top:0">為長輩手機建立「吃藥幫手」捷徑、為家人建立「照顧管理」捷徑；兩者皆支援訪客／匿名即開即用。</p>
+    <h3>📲 自動加入／建立手機主畫面捷徑</h3>
+    <p class="hint" id="pwaAutoStatus" style="margin-top:0">點擊下方按鈕將自動嘗試呼叫手機安裝視窗，將「吃藥幫手」或「家人照顧管理」獨立加到手機主畫面。</p>
+    <div style="margin-bottom:12px">
+      <button class="btn pri" id="btnNativePwaInstall" style="width:100%;justify-content:center">📲 自動加到目前裝置主畫面（單鍵安裝）</button>
+    </div>
     <div class="pwa-grid" style="grid-template-columns:1fr">
       <div class="pwa-card" style="border-color:#1E5638;background:#F5FAF6">
         <b>👴 長輩簡單版桌面捷徑（<code>?role=elder</code>）</b>
-        <div class="hint" id="pwaElderDesc">專屬入口讓長輩每次點桌面圖示都直接進超大字畫面，不混進設定介面。</div>
+        <div class="hint" id="pwaElderDesc">專屬入口讓長輩每次點桌面圖示都直接進超大字畫面，不混進設定介面，也支援手機吃藥提醒通知。</div>
         <div class="row">
-          <button class="btn sm pri" id="btnPwaSwitchElder">切到此入口並準備加入主畫面</button>
+          <button class="btn sm pri" id="btnPwaSwitchElder">切到長輩版並安裝／加入主畫面</button>
           <button class="btn sm" id="btnPwaCopyElder">複製長輩版網址</button>
         </div>
       </div>
       <div class="pwa-card">
         <b>👨‍👩‍👧 家人照顧版桌面捷徑（<code>?role=caregiver</code>）</b>
-        <div class="hint">打開即進入拍藥袋、飲食掃雷與家人遠端提醒儀表板。</div>
+        <div class="hint">打開即進入拍藥袋／保健品、飲食掃雷與家人遠端提醒儀表板。</div>
         <div class="row">
-          <button class="btn sm pri" id="btnPwaSwitchCg">切到此入口並準備加入主畫面</button>
+          <button class="btn sm pri" id="btnPwaSwitchCg">切到家人版並安裝／加入主畫面</button>
           <button class="btn sm" id="btnPwaCopyCg">複製家人版網址</button>
         </div>
       </div>
     </div>
     <div class="consent-box" id="pwaInstallSteps" style="margin-top:12px"></div>
-    <div class="row" style="justify-content:space-between;margin-top:12px">
-      <button class="btn pri" id="btnNativePwaInstall" style="display:none">⚡ 一鍵安裝到主畫面</button>
-      <button class="btn" id="pwaClose" style="margin-left:auto">關閉</button>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn" id="pwaClose">關閉</button>
     </div>
   </div>
 </div>
@@ -1039,16 +1117,31 @@ const CATS = {
   TCM_BLOOD:'中藥｜活血化瘀類（丹參、當歸、川芎、紅花、銀杏葉等）',
   TCM_TONIC:'中藥｜補氣／溫補調理類（人參、黃耆、四物、八珍、十全等）',
   TCM_GENERAL:'中藥｜一般科學中藥／水藥／調養處方',
-  OTHER:'其他／無法判斷'
+  SUPP_FISH_OIL:'保健食品｜魚油／納豆／紅麴／銀杏／大蒜精',
+  SUPP_MINERAL:'保健食品｜鈣片／鐵／鎂／鋅／綜合維他命',
+  SUPP_HERB:'保健食品｜人參／薑黃／Q10／蔓越莓／益生菌／葉黃素',
+  OTHER:'其他西藥／無法判斷'
 };
-const TIMES = ['早飯前','早飯後','午飯後','晚飯後','睡前'];
-// 四格大字藥表：時段 → 格子
+function getMedGroup(cat){
+  if (/^TCM_/.test(cat || '')) return 'tcm';
+  if (/^SUPP_/.test(cat || '')) return 'supp';
+  return 'west';
+}
+function getMedGroupMeta(cat){
+  const g = getMedGroup(cat);
+  if (g === 'tcm') return { key:'tcm', label:'🌿 中藥', cls:'tcm' };
+  if (g === 'supp') return { key:'supp', label:'🧴 保健品', cls:'supp' };
+  return { key:'west', label:'💊 西藥', cls:'west' };
+}
+const TIMES = ['早飯前','早飯後','午飯後','晚飯後','睡前','其他時段'];
+// 四大固定格＋自訂／其他時段
 const SLOTS = [
   {key:'morning', label:'早上', icon:'sun', times:['早飯前','早飯後']},
   {key:'noon',    label:'中午', icon:'sun', times:['午飯後']},
   {key:'evening', label:'晚上', icon:'moon', times:['晚飯後']},
   {key:'bed',     label:'睡前', icon:'moon', times:['睡前']}
 ];
+const OTHER_SLOT = { key:'other', label:'其他時段', icon:'pill', times:['其他時段'] };
 const CONDS = { gout:'高尿酸／痛風體質', shellfish:'蝦蟹過敏', lowsugar:'嚴格限糖控鈉' };
 const CUSTOM_ALLERGY_SYNONYMS = {
   '花生':['花生','落花生','peanut','peanuts','ピーナッツ'],
@@ -1202,15 +1295,16 @@ function decideMode(){
    4. AI 抽取（只抽資料，不判安全）
    ============================================================= */
 const PROMPTS = {
-  meds: `你是藥袋資料抽取器，同時支援「西藥藥袋」與「中藥／科學中藥藥粉／水藥煎劑／調劑單」，只負責「讀出」藥袋與處方上的文字並結構化，不做任何醫療診斷。
+  meds: `你是藥袋、處方箋與保健食品資料抽取與分析器，同時支援「西藥藥袋」、「中藥／科學中藥／水藥藥包」與「保健食品（魚油／納豆／紅麴／維他命／鈣片／益生菌等瓶罐包裝）」。
 圖片中黑色塗抹區塊是使用者遮蔽的個資，請忽略，不要猜測或輸出任何姓名、身分證字號、病歷號。
+請自行判斷每項藥品／中藥／保健食品的藥理／中藥／保健分類（輸出 category 代碼與簡明中文 categoryLabel），並主動分析吃此藥物的重要注意事項寫入 note。
 請只輸出 JSON，格式如下：
-{"meds":[{"name":"中文商品名/中藥方劑與成分＋劑量","generic":"英文學名或中藥組成關鍵字(小寫)","category":"分類代碼","timing":["早飯後"],"dose":"顆數/包數/匙數與外觀","note":"藥袋上的特殊叮嚀或注意事項(如飯前、與茶/牛奶隔開、與西藥間隔2小時、不可磨粉)，沒有則空字串","confidence":"high|medium|low"}]}
+{"meds":[{"name":"品名/方劑與劑量","generic":"英文學名或tcm/supplement","category":"分類代碼","categoryLabel":"AI判斷之中文藥理/中藥/保健分類（如：降血壓藥（CCB）、活血化瘀中藥、心血管保健品）","timing":["早飯後"],"dose":"顆數/包數與服法","note":"AI分析的服藥注意事項（如：餐後整顆吞服勿磨粉、不可配葡萄柚或茶、與西藥間隔兩小時、留意低血糖或頭暈）","confidence":"high|medium|low"}]}
 category 只能是下列代碼之一：
-CCB(鈣離子阻斷劑降血壓藥)、STATIN(降血脂史他汀)、WARFARIN(抗凝血劑Warfarin)、IRON(鐵劑)、TETRA(四環黴素類抗生素)、BISPHOS(骨鬆雙磷酸鹽)、DIABETES(降血糖藥)、K_SPARING(保鉀利尿劑/ACEI/ARB)、URATE(降尿酸/痛風藥)、TCM_BLOOD(含丹參/當歸/川芎/紅花/三七/銀杏葉等活血化瘀中藥)、TCM_TONIC(含人參/黃耆/四物/八珍/十全/桂枝/熟地等補氣補血中藥)、TCM_GENERAL(其他科學中藥/水藥/漢方調理處方)、OTHER(其他或無法判斷)。
-timing 只能從 ["早飯前","早飯後","午飯後","晚飯後","睡前"] 中選，可多選。
+CCB(鈣離子阻斷劑降血壓藥)、STATIN(降血脂史他汀)、WARFARIN(抗凝血劑Warfarin)、IRON(鐵劑)、TETRA(四環黴素類抗生素)、BISPHOS(骨鬆雙磷酸鹽)、DIABETES(降血糖藥)、K_SPARING(保鉀利尿劑/ACEI/ARB)、URATE(降尿酸/痛風藥)、TCM_BLOOD(丹參/當歸/川芎/紅花/三七等活血化瘀中藥)、TCM_TONIC(人參/黃耆/四物/八珍/十全等補氣溫補中藥)、TCM_GENERAL(其他科學中藥/水藥/漢方處方)、SUPP_FISH_OIL(保健食品｜魚油/納豆/紅麴/銀杏/大蒜精)、SUPP_MINERAL(保健食品｜鈣片/鐵/鎂/鋅/綜合維他命)、SUPP_HERB(保健食品｜人參/薑黃/Q10/蔓越莓/益生菌/葉黃素等其他保健品)、OTHER(其他或無法判斷之西藥/胃藥/止痛藥，請於 categoryLabel 寫出具體分類)。
+timing 只能從 ["早飯前","早飯後","午飯後","晚飯後","睡前","其他時段"] 中選，可多選。
 中藥「一日3次飯後服」請轉為 ["早飯後","午飯後","晚飯後"]；「早晚飯後」轉為 ["早飯後","晚飯後"]。
-字跡模糊、反光或推測得來的欄位，confidence 請標 medium 或 low。看不到藥品就回 {"meds":[]}。`,
+字跡模糊、反光或推測得來的欄位，confidence 請標 medium 或 low。看不到藥品或保健食品就回 {"meds":[]}。`,
   food: `你是食品、包裝成分表、外文菜單與保健食品（健康食品／維他命／膠囊／中藥食補）資料抽取器，只負責「讀出並翻譯」文字與成分，不做任何安全判斷。
 1. 外文（日、韓、英等）請翻譯成繁體中文，並在 original 保留原文。
 2. 面對「食品或保健食品包裝背面成分表／營養標示」時，務必逐項擷取活性成分與副成分，包括：魚油(EPA/DHA)、紅麴(Monacolin)、納豆激酶、銀杏葉、輔酶Q10、維生素K、鈣/鐵/鉀/鈉/糖、人參、薑黃、蔓越莓、葡萄糖胺、乳糖、大豆卵磷脂、明膠來源、甜味劑與「過敏原警語(如本產品含有花生/牛奶/蛋/甲殼類/大豆/芒果/堅果等)」，絕對不要漏讀密集小字！
@@ -1223,8 +1317,8 @@ timing 只能從 ["早飯前","早飯後","午飯後","晚飯後","睡前"] 中�
 // 模擬展示模式的固定資料（對應三張範例圖）
 const DEMO = {
   meds: { meds:[
-    { name:'脈優錠 Norvasc（Amlodipine 5mg）', generic:'amlodipine', category:'CCB', timing:['早飯後'], dose:'每次 1 錠', note:'配溫開水服用，勿飲用葡萄柚汁', confidence:'high' },
-    { name:'可邁丁錠 Cofarin（Warfarin 5mg）', generic:'warfarin', category:'WARFARIN', timing:['晚飯後'], dose:'每次 1 錠', note:'深綠色蔬菜每天維持固定份量', confidence:'medium' }
+    { name:'脈優錠 Norvasc（Amlodipine 5mg）', generic:'amlodipine', category:'CCB', categoryLabel:'降血壓藥（鈣離子阻斷劑）', timing:['早飯後'], dose:'每次 1 錠', note:'配溫開水服用，勿飲用葡萄柚汁；起身放慢避免姿態性低血壓', confidence:'high' },
+    { name:'可邁丁錠 Cofarin（Warfarin 5mg）', generic:'warfarin', category:'WARFARIN', categoryLabel:'抗凝血劑（維生素K拮抗劑）', timing:['晚飯後'], dose:'每次 1 錠', note:'深綠色蔬菜每天維持固定份量；避開納豆、紅麴、銀杏、高劑量魚油', confidence:'medium' }
   ]},
   tea: { items:[
     { name:'陽光鮮萃 葡萄柚綠茶', original:'', ingredients:['水','蔗糖','濃縮葡萄柚原汁','綠茶茶葉','香料','維生素C'], hidden:[], allergens:[], nutrition:'每份 300 毫升：糖 26 公克、鈉 18 毫克' }
@@ -1243,7 +1337,7 @@ function extractJSON(t){
   const tryParse = raw => {
     const p = JSON.parse(raw);
     if (Array.isArray(p)){
-      if (p[0] && ('timing' in p[0] || 'category' in p[0] || 'dose' in p[0])) return { meds: p };
+      if (p[0] && ('timing' in p[0] || 'category' in p[0] || 'dose' in p[0] || 'categoryLabel' in p[0])) return { meds: p };
       return { items: p };
     }
     return p;
@@ -1267,10 +1361,12 @@ async function callGeminiDirect(task, dataURL, textQuery = ''){
     if (!m) throw new Error('圖片格式不正確');
     parts.push({ inlineData:{ mimeType:m[1], data:m[2] } });
     parts.push({ text: task === 'meds'
-      ? '請完整抽取這張照片中的所有西藥或中藥藥品（含劑量與注意事項備註）。'
+      ? '請完整抽取這張照片中的所有西藥、中藥或保健食品，判斷分類（category＋categoryLabel）並分析吃此藥物的注意事項（note）。'
       : '請完整抽取這張圖片中的所有食品菜名、保健食品成分表與過敏原標示。' });
   }else if (textQuery){
-    parts.push({ text: (task === 'meds' ? '請解析以下藥品或中藥文字：' : '請解析以下食品或保健品文字並列出可能含有的成分、隱藏原料與過敏原：') + textQuery });
+    parts.push({ text: (task === 'meds'
+      ? '請辨識並判斷這筆西藥、中藥或保健食品的分類（category＋categoryLabel）、建議吃藥時段與詳細服藥注意事項（note）：'
+      : '請解析以下食品或保健品文字並列出可能含有的成分、隱藏原料與過敏原：') + textQuery });
   }else{
     throw new Error('缺少圖片或查詢文字');
   }
@@ -1306,6 +1402,51 @@ async function callGeminiDirect(task, dataURL, textQuery = ''){
   throw new Error(last?.status === 429 ? '這把 Key 今天的免費額度用完了，可改用模擬展示模式' : 'AI 呼叫失敗：' + (last?.message || '未知錯誤'));
 }
 
+function buildLocalTextMedFallback(textQuery){
+  const q = String(textQuery || '').trim();
+  const l = q.toLowerCase();
+  if (/脈優|norvasc|amlodipine|冠達悅|壓達能|鈣離子/i.test(l)){
+    return { meds:[{ name:q, category:'CCB', categoryLabel:'降血壓藥（鈣離子阻斷劑）', timing:['早飯後'], dose:'每次 1 錠', note:'配溫開水固定時間服用，不可併用葡萄柚或柚子汁；變換姿勢請放慢速度防頭暈。', confidence:'high' }] };
+  }
+  if (/冠脂妥|crestor|lipitor|立普妥|statin|atorvastatin|rosuvastatin|simvastatin|降血脂/i.test(l)){
+    return { meds:[{ name:q, category:'STATIN', categoryLabel:'降血脂藥（Statin 類）', timing:['晚飯後'], dose:'每次 1 錠', note:'勿同時食用紅麴保健食品及葡萄柚汁；若出現不明肌肉痠痛或深茶色尿液請盡快回診。', confidence:'high' }] };
+  }
+  if (/可邁丁|cofarin|warfarin|可化凝|抗凝血/i.test(l)){
+    return { meds:[{ name:q, category:'WARFARIN', categoryLabel:'抗凝血劑（Warfarin）', timing:['晚飯後'], dose:'每次 1 錠', note:'深綠色蔬菜每天維持穩定份量；嚴格避開納豆、紅麴、銀杏與活血中藥，留意牙齦出血或不明瘀青。', confidence:'high' }] };
+  }
+  if (/庫魯化|glucophage|metformin|泌樂寬|糖尿|降血糖|glimepiride|empagliflozin/i.test(l)){
+    return { meds:[{ name:q, category:'DIABETES', categoryLabel:'降血糖藥（血糖調節劑）', timing:['早飯後'], dose:'依醫囑隨餐或飯後服用', note:'勿空腹過久或大量飲酒以防低血糖或乳酸中毒；冒冷汗、手抖時應立即測血糖並補充糖分。', confidence:'high' }] };
+  }
+  if (/得安穩|diovan|valsartan|losartan|enalapril|acei|arb|保鉀|利尿/i.test(l)){
+    return { meds:[{ name:q, category:'K_SPARING', categoryLabel:'心血管／保鉀利尿用藥（ACEI/ARB）', timing:['早飯後'], dose:'每次 1 錠', note:'避免使用低鈉鹽或過量香蕉、濃縮雞精等高鉀飲食；定期追蹤血壓與腎功能。', confidence:'high' }] };
+  }
+  if (/福善美|fosamax|雙磷酸鹽|alendronate/i.test(l)){
+    return { meds:[{ name:q, category:'BISPHOS', categoryLabel:'骨質疏鬆藥（雙磷酸鹽類）', timing:['早飯前'], dose:'每次 1 錠', note:'須早晨空腹以足量白開水吞服並維持上半身直立至少 30 分鐘，與牛奶或鈣片至少間隔 2 小時。', confidence:'high' }] };
+  }
+  if (/丹參|當歸|川芎|紅花|桃仁|三七|赤芍|血府逐瘀|活血/i.test(l)){
+    return { meds:[{ name:q, category:'TCM_BLOOD', categoryLabel:'中藥｜活血化瘀調理類', timing:['早飯後','晚飯後'], dose:'每次 1 包溫開水服用', note:'具活血作用，與抗凝血劑或阿斯匹靈併用恐增加出血傾向；與西藥建議至少間隔 2 小時，避開濃茶與生冷食物。', confidence:'high' }] };
+  }
+  if (/人參|黃耆|黨參|四物|八珍|十全|補中益氣|龜鹿|溫補|補氣/i.test(l)){
+    return { meds:[{ name:q, category:'TCM_TONIC', categoryLabel:'中藥｜補氣／溫補調理類', timing:['早飯後','晚飯後'], dose:'每次 1 包溫水送服', note:'補氣方劑建議與白蘿蔔、濃茶、咖啡錯開；若本身高血壓或感冒發炎期間請先停服並諮詢中醫師，且與西藥間隔 2 小時。', confidence:'high' }] };
+  }
+  if (/加味逍遙|葛根湯|小柴胡|六味地黃|科學中藥|中藥|漢方|水藥|藥粉/i.test(l)){
+    return { meds:[{ name:q, category:'TCM_GENERAL', categoryLabel:'中藥｜一般科學中藥／漢方處方', timing:['早飯後','午飯後','晚飯後'], dose:'每次 1 包溫開水服用', note:'服用中藥前後 1–2 小時避免濃茶、咖啡、牛奶及冰冷飲品；與西藥請錯開 1.5–2 小時。', confidence:'high' }] };
+  }
+  if (/魚油|epa|dha|紅麴|納豆|銀杏|大蒜精/i.test(l)){
+    return { meds:[{ name:q, category:'SUPP_FISH_OIL', categoryLabel:'保健食品｜心血管／魚油納豆紅麴銀杏', timing:['早飯後'], dose:'每日依建議顆數隨餐服用', note:'具活血或類似降脂作用，若併用抗凝血劑（Warfarin）或降血脂藥（Statin）需先經醫師評估；隨餐脂溶性佳較好吸收。', confidence:'high' }] };
+  }
+  if (/鈣|海藻鈣|檸檬酸鈣|綜合維他命|維他命|維生素|鐵劑|鎂|鋅/i.test(l)){
+    return { meds:[{ name:q, category:'SUPP_MINERAL', categoryLabel:'保健食品｜維他命與礦物質補充品', timing:['早飯後'], dose:'依包裝建議用量配白開水', note:'礦物質（鈣／鐵）易與骨鬆藥或特定抗生素螯合降低吸收，請至少間隔 2 小時；綜合維他命若含維生素 K 須留意抗凝血藥。', confidence:'high' }] };
+  }
+  if (/葉黃素|薑黃|q10|蔓越莓|益生菌|葡萄糖胺|膠原蛋白|雞精|滴雞精|保健/i.test(l)){
+    return { meds:[{ name:q, category:'SUPP_HERB', categoryLabel:'保健食品｜植萃與日常營養補充品', timing:['早飯後'], dose:'依包裝建議時間配溫開水', note:'多數脂溶性植萃建議飯後服用以利吸收；若正服用長期慢性病藥或抗凝血劑，建議與西藥錯開約 1–2 小時。', confidence:'high' }] };
+  }
+  if (/胃藥|制酸|止痛|普拿疼|acetaminophen|ibuprofen|nsaid/i.test(l)){
+    return { meds:[{ name:q, category:'OTHER', categoryLabel:'西藥｜胃腸或消炎止痛用藥', timing:['早飯後'], dose:'依醫囑或症狀需要服用', note:'消炎止痛藥建議飯後服用以減少胃部刺激並勿併用酒精；有腎病、胃潰瘍或藥物過敏史者須謹慎確認成分。', confidence:'medium' }] };
+  }
+  return { meds:[{ name:q, category:'OTHER', categoryLabel:'一般口服藥品／處方（待藥師確認明細）', timing:['早飯後'], dose:'依藥袋或包裝指示', note:'請搭配溫白開水整顆或依指示吞服，避免以茶、咖啡、果汁或牛奶配藥；如有不適或同時服用慢性病藥請洽藥師。', confidence:'medium' }] };
+}
+
 function buildLocalTextFoodFallback(textQuery){
   const q = String(textQuery || '').trim();
   const tokens = q.split(/[\n,，、;；/+＆&]+/).map(s => s.trim()).filter(Boolean);
@@ -1339,8 +1480,9 @@ function buildLocalTextFoodFallback(textQuery){
 // 統一入口：依模式取得抽取結果
 async function analyze(task, dataURL, demoKey, textQuery = ''){
   if (effMode === 'demo'){
-    await sleep(textQuery ? 350 : 900);
+    await sleep(textQuery ? 300 : 900);
     if (textQuery && task === 'food') return buildLocalTextFoodFallback(textQuery);
+    if (textQuery && task === 'meds') return buildLocalTextMedFallback(textQuery);
     return JSON.parse(JSON.stringify(task === 'meds' ? DEMO.meds : DEMO[demoKey || 'menu']));
   }
   if (effMode === 'key'){
@@ -1352,6 +1494,33 @@ async function analyze(task, dataURL, demoKey, textQuery = ''){
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) throw new Error(j.error || '連不上雲端 AI，可到設定改用模擬展示模式');
   return j.data;
+}
+
+// 檢查目前已建檔藥物（西藥／中藥／保健食品）間的交互作用風險
+function checkMedInteractions(meds){
+  const list = Array.isArray(meds) ? meds : [];
+  const cats = new Set(list.map(m => m.category));
+  const warns = [];
+  if (cats.has('WARFARIN') && (cats.has('SUPP_FISH_OIL') || cats.has('TCM_BLOOD'))){
+    warns.push({ level:'red', title:'抗凝血劑（Warfarin）與活血中藥／心血管保健品併用風險',
+      msg:'清單中同時包含抗凝血劑及「魚油／納豆／紅麴／銀杏」或「活血化瘀中藥（如丹參、當歸）」，併用恐提高出血傾向或造成凝血指數波動，請務必諮詢醫師或藥師！' });
+  }
+  const hasRedYeastMed = list.some(m => /紅麴|monacolin/i.test(m.name || '') || m.category === 'SUPP_FISH_OIL');
+  if (cats.has('STATIN') && hasRedYeastMed){
+    warns.push({ level:'red', title:'降血脂藥（Statin）× 保健食品注意',
+      msg:'降血脂藥併用含紅麴萃取之保健食品可能產生藥效疊加風險，建議確認成分表或請藥師評估。' });
+  }
+  if ((cats.has('BISPHOS') || cats.has('IRON') || cats.has('TETRA')) && cats.has('SUPP_MINERAL')){
+    warns.push({ level:'amber', title:'藥物與鈣／鐵／綜合維他命需間隔服用',
+      msg:'骨鬆雙磷酸鹽、鐵劑或抗生素與鈣鐵保健品同服會彼此結合降低吸收率，兩者請至少錯開 2 小時。' });
+  }
+  const hasWest = list.some(m => getMedGroup(m.category) === 'west');
+  const hasTcm = list.some(m => getMedGroup(m.category) === 'tcm');
+  if (hasWest && hasTcm){
+    warns.push({ level:'amber', title:'中西藥分開間隔提醒',
+      msg:'您同時有建檔「西藥」與「中藥處方」，兩者建議至少間隔 1.5–2 小時錯開服用，避免影響各自吸收。' });
+  }
+  return warns;
 }
 
 // 等待計時
@@ -1486,6 +1655,7 @@ function normalizeMeds(d){
     name: String(m.name || m.generic || '').trim(),
     generic: String(m.generic || '').toLowerCase(),
     category: CATS[m.category] ? m.category : 'OTHER',
+    categoryLabel: String(m.categoryLabel || m.aiCategory || '').trim(),
     timing: (Array.isArray(m.timing) ? m.timing : [m.timing]).filter(t => TIMES.includes(t)),
     dose: String(m.dose || ''),
     note: String(m.note || m.remark || '').trim(),
@@ -1495,7 +1665,7 @@ function normalizeMeds(d){
 }
 let draft = [];
 function openReview(meds){
-  draft = meds.length ? meds : [{ name:'', generic:'', category:'OTHER', timing:[], dose:'', note:'', confidence:'low', verified:false }];
+  draft = meds.length ? meds : [{ name:'', generic:'', category:'OTHER', categoryLabel:'', timing:[], dose:'', note:'', confidence:'low', verified:false }];
   $('#reviewImg').src = maskedURL;
   $('#reviewCard').style.display = 'block'; $('#review').classList.add('on');
   if (effMode === 'demo') toast(medDemo ? '模擬模式：顯示範例藥袋的辨識結果' : '目前為模擬模式（未設定 Key），僅顯示內建範例資料');
@@ -1505,21 +1675,28 @@ function openReview(meds){
 }
 function renderDraft(){
   const confTxt = { high:'信心高', medium:'信心中', low:'信心低' };
-  $('#medForms').innerHTML = draft.map((m, i) => `
+  $('#medForms').innerHTML = draft.map((m, i) => {
+    const gm = getMedGroupMeta(m.category);
+    return `
     <div class="med ${m.verified ? 'ok' : ''}" data-i="${i}">
-      <div class="head"><b>第 ${i + 1} 筆</b>
+      <div class="head"><b>第 ${i + 1} 筆 <span class="cat-badge ${gm.cls}">${gm.label}</span></b>
         <span class="row"><span class="conf ${m.confidence}"><span class="light ${ {high:'green',medium:'yellow',low:'red'}[m.confidence] }" style="width:10px;height:10px"></span>${confTxt[m.confidence]}</span>
         <button class="btn sm" data-del="${i}" aria-label="刪除這筆">${icon('trash')}</button></span></div>
-      ${m.confidence !== 'high' ? `<div class="warnline">${icon('alert')}<span>字跡可能反光模糊，請核對藥袋實物後修改。</span></div>` : ''}
-      <label class="field"><span>藥品／中藥處方名稱</span><input data-k="name" value="${esc(m.name)}" placeholder="例：脈優錠 Amlodipine 5mg 或 加味逍遙散"></label>
-      <label class="field"><span>藥理／中藥分類（比對用）</span><select data-k="category">
+      ${m.confidence !== 'high' ? `<div class="warnline">${icon('alert')}<span>字跡可能反光模糊，請核對實物，也可點下方 AI 自動分析注意事項。</span></div>` : ''}
+      <label class="field"><span>藥品／中藥／保健食品名稱</span><input data-k="name" value="${esc(m.name)}" placeholder="例：脈優錠 Amlodipine 5mg、加味逍遙散 或 深海魚油"></label>
+      <div class="row" style="margin:2px 0 8px">
+        <button type="button" class="btn sm" data-ai-draft="${i}">✨ AI 自動判斷分類與注意事項</button>
+      </div>
+      <label class="field"><span>規則庫分類（西藥／中藥／保健食品）</span><select data-k="category">
         ${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === m.category ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="field"><span>AI 判斷詳細分類名稱（選填，可微調）</span><input data-k="categoryLabel" value="${esc(m.categoryLabel || '')}" placeholder="例：鈣離子阻斷劑降血壓藥、活血中藥、心血管保健品"></label>
       <div class="field"><span>吃藥時段</span><div class="times">
         ${TIMES.map(t => `<label class="${m.timing.includes(t) ? 'on' : ''}"><input type="checkbox" data-t="${t}" ${m.timing.includes(t) ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
       <label class="field"><span>用量／顆數／包數與外觀特徵</span><input data-k="dose" value="${esc(m.dose)}" placeholder="例：每次 1 錠，或每次 1 包溫開水送服"></label>
-      <label class="field"><span>用藥備註（選填，會顯示於大字表與長輩端）</span><input data-k="note" value="${esc(m.note || '')}" placeholder="例：不可磨粉、與茶或牛奶隔開、中西藥間隔 2 小時"></label>
-      <label class="verify"><input type="checkbox" data-v ${m.verified ? 'checked' : ''}>已核對與藥袋／處方實物相符</label>
-    </div>`).join('');
+      <label class="field"><span>吃此藥物的注意事項（AI 自動分析／可手動修改）</span><input data-k="note" value="${esc(m.note || '')}" placeholder="例：不可磨粉、與茶或牛奶隔開、中西藥間隔 2 小時"></label>
+      <label class="verify"><input type="checkbox" data-v ${m.verified ? 'checked' : ''}>已核對與實物／包裝相符</label>
+    </div>`;
+  }).join('');
   updateVerify();
 }
 // 任何欄位一修改，就取消該筆「已核對」，避免改完沒再看一次
@@ -1541,11 +1718,35 @@ $('#medForms').addEventListener('input', e => {
   updateVerify();
 });
 $('#medForms').addEventListener('change', e => { if (e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles:true })); });
-$('#medForms').addEventListener('click', e => {
+$('#medForms').addEventListener('click', async e => {
+  const aiBtn = e.target.closest('[data-ai-draft]');
+  if (aiBtn){
+    const idx = +aiBtn.dataset.aiDraft;
+    const m = draft[idx];
+    if (!m || !m.name.trim()){ toast('請先輸入藥品、中藥或保健食品名稱'); return; }
+    const orig = aiBtn.textContent;
+    aiBtn.disabled = true; aiBtn.textContent = '✨ AI 分析中…';
+    try{
+      const data = await analyze('meds', '', '', m.name.trim());
+      const res = normalizeMeds(data)[0];
+      if (res){
+        m.category = res.category;
+        m.categoryLabel = res.categoryLabel || m.categoryLabel || '';
+        if (!m.timing.length && res.timing.length) m.timing = res.timing;
+        if (!m.dose.trim() && res.dose) m.dose = res.dose;
+        if (res.note) m.note = res.note;
+        m.verified = false;
+        renderDraft();
+        toast('✨ AI 已自動判斷分類與服藥注意事項');
+      }else toast('AI 無法識別該名稱，請補充關鍵字再試');
+    }catch(err){ toast('AI 分析失敗：' + err.message); }
+    finally{ if (aiBtn){ aiBtn.disabled = false; aiBtn.textContent = orig; } }
+    return;
+  }
   const b = e.target.closest('[data-del]'); if (!b) return;
   draft.splice(+b.dataset.del, 1); renderDraft();
 });
-$('#btnAddMed').onclick = () => { draft.push({ name:'', generic:'', category:'OTHER', timing:[], dose:'', note:'', confidence:'high', verified:false }); renderDraft(); };
+$('#btnAddMed').onclick = () => { draft.push({ name:'', generic:'', category:'OTHER', categoryLabel:'', timing:[], dose:'', note:'', confidence:'high', verified:false }); renderDraft(); };
 function updateVerify(){
   const n = draft.filter(m => m.verified).length;
   $('#btnSaveMeds').disabled = !draft.length || n !== draft.length;
@@ -1554,7 +1755,7 @@ function updateVerify(){
 $('#btnSaveMeds').onclick = async () => {
   const saved = [...getMeds()];
   draft.forEach(m => {
-    const clean = { name:m.name.trim(), generic:m.generic || '', category:CATS[m.category]?m.category:'OTHER', timing:m.timing||[], dose:m.dose||'', note:String(m.note||'').trim(), confidence:m.confidence||'high' };
+    const clean = { name:m.name.trim(), generic:m.generic || '', category:CATS[m.category]?m.category:'OTHER', categoryLabel:String(m.categoryLabel||'').trim(), timing:m.timing||[], dose:m.dose||'', note:String(m.note||'').trim(), confidence:m.confidence||'high' };
     const i = saved.findIndex(s => s.name === clean.name);
     i >= 0 ? saved[i] = clean : saved.push(clean);
   });
@@ -1566,13 +1767,13 @@ $('#btnSaveMeds').onclick = async () => {
 };
 
 /* =============================================================
-   8. 大字藥表（含自己服藥勾選／備註／提醒）、PNG 圖卡、語音朗讀
+   8. 大字藥表（西藥/中藥/保健品分開顯示、自己/長輩分開提醒）、PNG 圖卡、語音朗讀
    ============================================================= */
 const shortName = n => String(n).split(/[（(]/)[0].trim() || n;
 function getMeds(){ return window.CareEngine ? CareEngine.getActiveMeds() : store.get('medibite-meds', []); }
 function slotMeds(slot, meds){ return meds.filter(m => (m.timing || []).some(t => slot.times.includes(t))); }
 
-// 單筆藥物新增／編輯彈窗（支援備註與中藥）
+// 單筆藥物新增／編輯彈窗（支援 AI 自動分類、注意事項分析與保健食品）
 let _editMedIdx = null;
 function initMedEditModalOptions(){
   if ($('#meCat') && !$('#meCat').options.length){
@@ -1589,10 +1790,12 @@ function openMedEditModal(idx = null){
   initMedEditModalOptions();
   _editMedIdx = idx;
   const meds = getMeds();
-  const m = idx !== null && meds[idx] ? meds[idx] : { name:'', category:'OTHER', timing:['早飯後'], dose:'', note:'' };
-  $('#medEditTitle').textContent = idx !== null ? `編輯藥物｜${shortName(m.name)}` : '手動新增藥物／中藥（含備註）';
+  const m = idx !== null && meds[idx] ? meds[idx] : { name:'', category:'OTHER', categoryLabel:'', timing:['早飯後'], dose:'', note:'' };
+  $('#medEditTitle').textContent = idx !== null ? `編輯項目｜${shortName(m.name)}` : '手動新增藥物／中藥／保健品（AI 自動分析）';
   $('#meName').value = m.name || '';
   $('#meCat').value = CATS[m.category] ? m.category : 'OTHER';
+  if ($('#meCatLabel')) $('#meCatLabel').value = m.categoryLabel || '';
+  if ($('#meAiStatus')) $('#meAiStatus').textContent = '';
   const ts = Array.isArray(m.timing) ? m.timing : [];
   $$('#meTimes input').forEach(inp => {
     inp.checked = ts.includes(inp.value);
@@ -1602,12 +1805,41 @@ function openMedEditModal(idx = null){
   $('#meNote').value = m.note || '';
   $('#medEditModal').classList.add('on');
 }
+if ($('#btnAiAutoMed')) $('#btnAiAutoMed').onclick = async () => {
+  const name = $('#meName').value.trim();
+  if (!name){ toast('請先輸入藥品、中藥或保健食品名稱'); return; }
+  const btn = $('#btnAiAutoMed'), st = $('#meAiStatus');
+  btn.disabled = true; btn.textContent = '✨ AI 判斷分析中…';
+  if (st) st.textContent = '正在判斷藥理／中藥／保健品分類與服藥注意事項…';
+  try{
+    const data = await analyze('meds', '', '', name);
+    const res = normalizeMeds(data)[0];
+    if (!res) throw new Error('無法判讀此名稱');
+    $('#meCat').value = CATS[res.category] ? res.category : 'OTHER';
+    if ($('#meCatLabel')) $('#meCatLabel').value = res.categoryLabel || '';
+    if (res.timing && res.timing.length){
+      $$('#meTimes input').forEach(inp => {
+        inp.checked = res.timing.includes(inp.value);
+        inp.closest('label')?.classList.toggle('on', inp.checked);
+      });
+    }
+    if (!$('#meDose').value.trim() && res.dose) $('#meDose').value = res.dose;
+    if (res.note) $('#meNote').value = res.note;
+    if (st) st.innerHTML = `<span style="color:var(--green);font-weight:700">✓ AI 已判斷：${esc(res.categoryLabel || CATS[res.category])}</span>`;
+    toast('✨ AI 已自動判斷分類並分析注意事項');
+  }catch(e){
+    if (st) st.innerHTML = `<span style="color:var(--red)">${esc(e.message)}</span>`;
+    toast('AI 自動判斷失敗：' + e.message);
+  }finally{
+    btn.disabled = false; btn.textContent = '✨ AI 自動判斷分類與吃法注意事項';
+  }
+};
 $('#meCancel').onclick = () => $('#medEditModal').classList.remove('on');
 $('#medEditModal').onclick = e => { if (e.target.id === 'medEditModal') $('#medEditModal').classList.remove('on'); };
 $('#meSave').onclick = async () => {
   const name = $('#meName').value.trim();
   const timing = $$('#meTimes input:checked').map(x => x.value);
-  if (!name){ toast('請填寫藥品或中藥名稱'); return; }
+  if (!name){ toast('請填寫藥品、中藥或保健食品名稱'); return; }
   if (!timing.length){ toast('請至少勾選一個吃藥時段'); return; }
   const meds = [...getMeds()];
   const prev = _editMedIdx !== null ? meds[_editMedIdx] : null;
@@ -1615,6 +1847,7 @@ $('#meSave').onclick = async () => {
     name,
     generic: prev?.generic || '',
     category: $('#meCat').value || 'OTHER',
+    categoryLabel: ($('#meCatLabel')?.value || '').trim(),
     timing,
     dose: $('#meDose').value.trim(),
     note: $('#meNote').value.trim(),
@@ -1626,17 +1859,41 @@ $('#meSave').onclick = async () => {
   if (!ok){ toast('無法儲存藥物，請檢查權限或連線'); return; }
   $('#medEditModal').classList.remove('on');
   renderSchedule();
-  toast(window.CareEngine ? CareEngine.getSavedToast() : '藥物已儲存');
+  toast(window.CareEngine ? CareEngine.getSavedToast() : '已儲存');
 };
 $('#btnDirectAddMed').onclick = () => openMedEditModal(null);
 $('#btnJumpManualMed').onclick = () => openMedEditModal(null);
 
+let _activeCatFilter = 'all';
+if ($('#medCatFilter')) $('#medCatFilter').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat-filter]'); if (!b) return;
+  _activeCatFilter = b.dataset.catFilter || 'all';
+  $$('#medCatFilter .cat-tab').forEach(t => t.classList.toggle('active', t === b));
+  renderSchedule();
+});
+
 function renderSchedule(){
   const meds = getMeds();
-  const meta = window.CareEngine?.getScheduleViewMeta ? CareEngine.getScheduleViewMeta() : { isRemote:false, checkins:{}, reminders:{ enabled:false, times:{morning:'09:00',noon:'13:00',evening:'19:00',bed:'22:00'} } };
-  const remTimes = meta.reminders?.times || { morning:'09:00', noon:'13:00', evening:'19:00', bed:'22:00' };
-  $('#sched').innerHTML = SLOTS.map(s => {
-    const list = slotMeds(s, meds);
+  const filteredMeds = _activeCatFilter === 'all' ? meds : meds.filter(m => getMedGroup(m.category) === _activeCatFilter);
+  const meta = window.CareEngine?.getScheduleViewMeta ? CareEngine.getScheduleViewMeta()
+    : { isRemote:false, targetName:'我自己', checkins:{}, reminders:{ enabled:false, times:{morning:'09:00',noon:'13:00',evening:'19:00',bed:'22:00',other:'15:30'}, extras:[] } };
+  const remTimes = meta.reminders?.times || { morning:'09:00', noon:'13:00', evening:'19:00', bed:'22:00', other:'15:30' };
+  const extras = Array.isArray(meta.reminders?.extras) ? meta.reminders.extras : [];
+
+  if ($('#schedCardTitle')) $('#schedCardTitle').textContent = meta.isRemote ? `「${meta.targetName}」的大字用藥表與打卡（長輩專用）` : '「我自己」的每日大字藥表與打卡（與長輩分開）';
+  if ($('#medListTitle')) $('#medListTitle').textContent = meta.isRemote ? `「${meta.targetName}」的已建檔項目` : '「我自己」的已建檔項目';
+  if ($('#selfReminderBox')) $('#selfReminderBox').style.display = meta.isRemote ? 'none' : '';
+  if ($('#remoteRemNotice')){
+    $('#remoteRemNotice').style.display = meta.isRemote ? '' : 'none';
+    if (meta.isRemote && $('#remoteRemNoticeTitle')) $('#remoteRemNoticeTitle').textContent = `👴 目前檢視長輩「${meta.targetName}」的用藥（已與個人藥表／提醒分開）`;
+  }
+
+  const hasOtherMeds = filteredMeds.some(m => (m.timing || []).includes('其他時段'));
+  const displaySlots = hasOtherMeds || (remTimes.other && meds.some(m => (m.timing || []).includes('其他時段')))
+    ? [...SLOTS, OTHER_SLOT] : SLOTS;
+
+  const slotsHtml = displaySlots.map(s => {
+    const list = slotMeds(s, filteredMeds);
     const done = meta.checkins?.[s.key];
     const rTime = remTimes[s.key] || '';
     const checkHtml = !list.length ? ''
@@ -1644,12 +1901,37 @@ function renderSchedule(){
         ? `<div class="slot-chk-ro ${done ? 'done' : ''}">${done ? `✓ 長輩已在 ${esc(done)} 吃完` : `尚未打卡（基準 ${esc(rTime)}）`}</div>`
         : `<button type="button" class="slot-chk ${done ? 'done' : ''}" data-self-check="${s.key}"><span>${done ? `☑ 已吃完 ${esc(done)}（點可取消）` : '☐ 勾選已吃完這時段藥物'}</span><span style="font-size:13px;opacity:.8">${rTime ? '⏰ ' + esc(rTime) : ''}</span></button>`;
     return `<div class="slot"><h3>${icon(s.icon)}${s.label}${rTime ? `<span class="hint" style="margin-left:auto;font-size:13px;font-weight:500">${esc(rTime)}</span>` : ''}</h3>${
-      list.length ? list.map(m => `<div class="pill">${esc(shortName(m.name))}<small>${esc(m.timing.filter(t => s.times.includes(t)).join('、'))}｜${esc(m.dose || '依藥袋指示')}</small>${m.note ? `<div class="med-note">📝 備註：${esc(m.note)}</div>` : ''}</div>`).join('')
-                  : '<div class="none">這個時段沒有藥</div>'}${checkHtml}</div>`;
+      list.length ? list.map(m => {
+        const gm = getMedGroupMeta(m.category);
+        return `<div class="pill">${esc(shortName(m.name))}<span class="cat-badge ${gm.cls}">${gm.label}</span><small>${esc((m.timing || []).filter(t => s.times.includes(t)).join('、'))}｜${esc(m.dose || '依藥袋指示')}</small>${m.note ? `<div class="med-note">📝 注意：${esc(m.note)}</div>` : ''}</div>`;
+      }).join('')
+                  : '<div class="none">這個時段沒有項目</div>'}${checkHtml}</div>`;
   }).join('');
-  $('#medList').innerHTML = meds.length
-    ? meds.map((m, i) => `<div class="item"><div><b>${esc(m.name)}</b><div class="hint">${esc(CATS[m.category] || m.category)}｜${esc((m.timing || []).join('、'))}${m.dose ? '｜' + esc(m.dose) : ''}</div>${m.note ? `<div class="hint" style="color:#7A4A05;font-weight:600">📝 備註：${esc(m.note)}</div>` : ''}</div><div class="row"><button class="btn sm" data-edit="${i}">✏️ 編輯</button><button class="btn sm" data-rm="${i}">${icon('trash')}刪除</button></div></div>`).join('')
-    : '<div class="empty">還沒有建檔的藥。請到「藥袋建檔」拍藥袋，或按下方「新增藥物／中藥＋備註」手動建檔。</div>';
+
+  const extrasHtml = extras.map(ex => {
+    const exKey = ex.id || ('ex_' + ex.time);
+    const done = meta.checkins?.[exKey];
+    const checkHtml = meta.isRemote
+      ? `<div class="slot-chk-ro ${done ? 'done' : ''}">${done ? `✓ 長輩已於 ${esc(done)} 確認` : `設定 ${esc(ex.time)} 提醒`}</div>`
+      : `<button type="button" class="slot-chk ${done ? 'done' : ''}" data-self-check="${esc(exKey)}"><span>${done ? `☑ 已完成 ${esc(done)}` : '☐ 勾選已完成這個額外時段'}</span><span style="font-size:13px;opacity:.8">⏰ ${esc(ex.time)}</span></button>`;
+    return `<div class="slot"><h3>${icon('pill')}${esc(ex.label)}<span class="hint" style="margin-left:auto;font-size:13px;font-weight:500">${esc(ex.time)}</span></h3><div class="hint" style="font-size:14.5px">額外自訂提醒時段</div>${checkHtml}</div>`;
+  }).join('');
+
+  $('#sched').innerHTML = slotsHtml + extrasHtml;
+
+  const crossWarns = checkMedInteractions(meds);
+  if ($('#medCrossWarn')){
+    $('#medCrossWarn').innerHTML = crossWarns.map(w => `<div class="cross-warn" style="${w.level==='amber' ? 'background:var(--amber-bg);border-color:#E5B870;color:#6E4306' : ''}"><b>${w.level === 'red' ? '🔴 ' : '⚠️ '}${esc(w.title)}</b><div style="margin-top:4px">${esc(w.msg)}</div></div>`).join('');
+  }
+
+  $('#medList').innerHTML = filteredMeds.length
+    ? filteredMeds.map(m => {
+        const origIdx = meds.indexOf(m);
+        const gm = getMedGroupMeta(m.category);
+        const catText = m.categoryLabel ? `${m.categoryLabel}（${CATS[m.category] || m.category}）` : (CATS[m.category] || m.category);
+        return `<div class="item"><div><b>${esc(m.name)}</b><span class="cat-badge ${gm.cls}">${gm.label}</span><div class="hint">${esc(catText)}｜${esc((m.timing || []).join('、'))}${m.dose ? '｜' + esc(m.dose) : ''}</div>${m.note ? `<div class="hint" style="color:#7A4A05;font-weight:600">📝 注意：${esc(m.note)}</div>` : ''}</div><div class="row"><button class="btn sm" data-edit="${origIdx}">✏️ 編輯</button><button class="btn sm" data-rm="${origIdx}">${icon('trash')}刪除</button></div></div>`;
+      }).join('')
+    : `<div class="empty">${meds.length ? '目前選擇的分類下沒有項目，請切換「全部顯示」或新增一筆。' : '還沒有建檔的藥品或保健品。請到「藥袋／保健品建檔」拍照，或按下方按鈕直接手動新增（支援 AI 自動判斷）。'}</div>`;
   $('#btnPng').disabled = $('#btnSpeak').disabled = !meds.length;
   window.CareEngine?.fillSelfReminderForm?.();
 }
@@ -1662,7 +1944,7 @@ $('#medList').addEventListener('click', async e => {
   if (ed){ openMedEditModal(+ed.dataset.edit); return; }
   const b = e.target.closest('[data-rm]'); if (!b) return;
   const meds = [...getMeds()];
-  if (!await ask('刪除這筆藥？', meds[+b.dataset.rm].name, '刪除', true)) return;
+  if (!await ask('刪除這筆項目？', meds[+b.dataset.rm].name, '刪除', true)) return;
   meds.splice(+b.dataset.rm, 1);
   if (window.CareEngine) await CareEngine.saveActiveMeds(meds);
   else store.set('medibite-meds', meds);
@@ -1670,7 +1952,7 @@ $('#medList').addEventListener('click', async e => {
 });
 $('#btnWipe').onclick = async () => {
   if (!await ask('一鍵清空所有個人資料', '會同時刪除這台裝置上所有藥物紀錄、自訂過敏食物、提醒時間、緊急醫療卡、體質設定、本機 Key，以及雲端長輩資料與所有家人綁定，無法復原。', '全部清空', true)) return;
-  ['medibite-meds','medibite-conds','medibite-custom-allergies','medibite-self-reminders','medibite-key','medibite-checkins','medibite-emergency','medibite-shares','medibite-role','medibite-elder-name','medibite-demo-family','medibite-demo-state','medibite-active-code','medibite-selected-target','medibite-fb-config'].forEach(k => store.del(k));
+  ['medibite-meds','medibite-self-meds','medibite-self-checkins','medibite-self-emergency','medibite-conds','medibite-custom-allergies','medibite-self-reminders','medibite-key','medibite-checkins','medibite-emergency','medibite-shares','medibite-role','medibite-elder-name','medibite-demo-family','medibite-demo-state','medibite-active-code','medibite-selected-target','medibite-fb-config'].forEach(k => store.del(k));
   localKey = ''; $$('#conds input').forEach(c => c.checked = false);
   if (typeof renderCustomAllergies === 'function') renderCustomAllergies();
   if (window.CareEngine) await CareEngine.wipeCloudAndReset();
@@ -2362,8 +2644,47 @@ window.CareEngine = (() => {
   function defaultEmergencyCard(name = ''){
     return {
       name: name || store.get('medibite-elder-name', '長輩'),
-      blood: '', allergies: '', notes: '', contactName: '', contactPhone: ''
+      blood: '',
+      drugAllergies: '',
+      allergies: '',
+      heightCm: '',
+      weightKg: '',
+      birthDate: '',
+      ageInput: '',
+      ageBaseYear: '',
+      extraMeds: '',
+      condition: '',
+      notes: '',
+      contactName: '',
+      contactPhone: ''
     };
+  }
+
+  function computeLiveAge(card, now = getNow()){
+    if (!card || typeof card !== 'object') return null;
+    const yNow = now.getFullYear(), mNow = now.getMonth() + 1, dNow = now.getDate();
+    const bd = String(card.birthDate || '').trim();
+    if (bd){
+      const m = /^(\d{4})(?:[-/.](\d{1,2})(?:[-/.](\d{1,2}))?)?$/.exec(bd);
+      if (m){
+        const by = +m[1], bm = +(m[2] || 0), bdDay = +(m[3] || 0);
+        if (by >= 1900 && by <= yNow){
+          let age = yNow - by;
+          if (bm >= 1 && bm <= 12 && bdDay >= 1 && bdDay <= 31){
+            if (mNow < bm || (mNow === bm && dNow < bdDay)) age -= 1;
+          }
+          return { age: Math.max(0, age), autoNote: `依西元 ${by} 年自動推算，隨日期增加` };
+        }
+      }
+    }
+    const rawAge = String(card.ageInput ?? '').trim();
+    if (rawAge && /^\d{1,3}$/.test(rawAge)){
+      const baseAge = +rawAge;
+      const baseYr = Number(card.ageBaseYear) || yNow;
+      const liveAge = Math.max(0, baseAge + Math.max(0, yNow - baseYr));
+      return { age: liveAge, autoNote: baseYr === yNow ? '已紀錄年份，將逐年自動＋1歲' : `依 ${baseYr} 年登錄自動＋${yNow - baseYr} 歲` };
+    }
+    return null;
   }
 
   async function buildInitialDemoState(){
@@ -2379,9 +2700,17 @@ window.CareEngine = (() => {
           meds: JSON.parse(JSON.stringify(DEMO.meds.meds)),
           emergencyCard: {
             name: '王奶奶',
-            blood: 'O 型 · 民國 38 年生',
-            allergies: '盤尼西林（青黴素）、蝦蟹',
-            notes: '高血壓、心房顫動（切勿自行停用抗凝血劑）',
+            blood: 'O 型',
+            drugAllergies: '盤尼西林（青黴素）',
+            allergies: '蝦蟹',
+            heightCm: '156',
+            weightKg: '52',
+            birthDate: '1949',
+            ageInput: '',
+            ageBaseYear: '',
+            extraMeds: '',
+            condition: '高血壓、心房顫動',
+            notes: '切勿自行停用抗凝血劑',
             contactName: '王小明（兒子）',
             contactPhone: '0912-345-678'
           },
@@ -2394,13 +2723,21 @@ window.CareEngine = (() => {
           id: 'demo-elder-lee',
           displayName: '李伯伯',
           meds: [
-            { name:'庫魯化錠 Glucophage（Metformin 500mg）', generic:'metformin', category:'DIABETES', timing:['早飯後'], dose:'每次 1 錠', confidence:'high' }
+            { name:'庫魯化錠 Glucophage（Metformin 500mg）', generic:'metformin', category:'DIABETES', categoryLabel:'降血糖藥', timing:['早飯後'], dose:'每次 1 錠', note:'隨餐服用，避免飲酒防低血糖', confidence:'high' }
           ],
           emergencyCard: {
             name: '李伯伯',
-            blood: 'A 型 · 民國 40 年生',
-            allergies: '無已知藥物過敏',
-            notes: '第二型糖尿病',
+            blood: 'A 型',
+            drugAllergies: '無已知藥物過敏',
+            allergies: '',
+            heightCm: '168',
+            weightKg: '65',
+            birthDate: '1951',
+            ageInput: '',
+            ageBaseYear: '',
+            extraMeds: '',
+            condition: '第二型糖尿病',
+            notes: '',
             contactName: '李小華（女兒）',
             contactPhone: '0922-111-333'
           },
@@ -2455,7 +2792,8 @@ window.CareEngine = (() => {
 
   const DEFAULT_REMINDERS = {
     enabled: true,
-    times: { morning: '09:00', noon: '13:00', evening: '19:00', bed: '22:00' },
+    times: { morning: '09:00', noon: '13:00', evening: '19:00', bed: '22:00', other: '15:30' },
+    extras: [],
     customMsg: ''
   };
   function parseHHMM(str, fallbackMins){
@@ -2467,44 +2805,94 @@ window.CareEngine = (() => {
   function normalizeReminders(raw, defaultEnabled = true){
     const src = (raw && typeof raw === 'object') ? raw : {};
     const t = (src.times && typeof src.times === 'object') ? src.times : {};
+    const rawExtras = Array.isArray(src.extras) ? src.extras : [];
+    const extras = rawExtras.slice(0, 8).map((ex, idx) => ({
+      id: String(ex?.id || ('ex_' + idx + '_' + (ex?.time || ''))).replace(/[^A-Za-z0-9_-]/g, ''),
+      label: String(ex?.label || '額外時段').trim().slice(0, 24) || '額外時段',
+      time: /^\d{2}:\d{2}$/.test(ex?.time) ? ex.time : '15:30'
+    }));
     return {
       enabled: typeof src.enabled === 'boolean' ? src.enabled : defaultEnabled,
       times: {
         morning: /^\d{2}:\d{2}$/.test(t.morning) ? t.morning : DEFAULT_REMINDERS.times.morning,
         noon:    /^\d{2}:\d{2}$/.test(t.noon)    ? t.noon    : DEFAULT_REMINDERS.times.noon,
         evening: /^\d{2}:\d{2}$/.test(t.evening) ? t.evening : DEFAULT_REMINDERS.times.evening,
-        bed:     /^\d{2}:\d{2}$/.test(t.bed)     ? t.bed     : DEFAULT_REMINDERS.times.bed
+        bed:     /^\d{2}:\d{2}$/.test(t.bed)     ? t.bed     : DEFAULT_REMINDERS.times.bed,
+        other:   /^\d{2}:\d{2}$/.test(t.other)   ? t.other   : DEFAULT_REMINDERS.times.other
       },
+      extras,
       customMsg: String(src.customMsg || '').trim().slice(0, 100)
     };
   }
   function getElderReminders(elderDoc){
     return normalizeReminders(elderDoc?.emergencyCard?._reminders, true);
   }
-  function getSelfReminders(){
-    if (state.selectedTarget && state.selectedTarget !== 'self'){
-      const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
-      if (match) return getElderReminders(match.doc);
-    }
-    if (isDemoFamily()){
-      const rec = getElderSideRecord();
-      if (rec) return getElderReminders(rec);
-    }
-    if (isElderCloudBound() && state.myElderDoc?.emergencyCard?._reminders){
+  // 自己與長輩分開讀取提醒時間：本人固定使用自己的 medibite-self-reminders
+  function getSelfOnlyReminders(){
+    if (state.role === 'elder' && !isDemoFamily() && isElderCloudBound() && state.myElderDoc?.emergencyCard?._reminders){
       return getElderReminders(state.myElderDoc);
     }
     return normalizeReminders(store.get('medibite-self-reminders', null), false);
   }
-  function stripEmergencyMeta(card){
+  function stripEmergencyMeta(card, now = getNow()){
     const c = Object.assign(defaultEmergencyCard(), card || {});
+    const rawAge = String(c.ageInput ?? '').trim();
+    const validAge = /^\d{1,3}$/.test(rawAge) ? rawAge : '';
+    const ageBaseYear = validAge ? (Number(c.ageBaseYear) || now.getFullYear()) : '';
     return {
       name: String(c.name || '').trim() || '長輩',
       blood: String(c.blood || '').trim(),
+      drugAllergies: String(c.drugAllergies || '').trim(),
       allergies: String(c.allergies || '').trim(),
+      heightCm: String(c.heightCm || '').trim(),
+      weightKg: String(c.weightKg || '').trim(),
+      birthDate: String(c.birthDate || '').trim(),
+      ageInput: validAge,
+      ageBaseYear,
+      extraMeds: String(c.extraMeds || '').trim(),
+      condition: String(c.condition || '').trim(),
       notes: String(c.notes || '').trim(),
       contactName: String(c.contactName || '').trim(),
       contactPhone: String(c.contactPhone || '').trim()
     };
+  }
+
+  // 發送手機／桌面系統通知（優先經由 Service Worker，支援 Android Chrome 與 iOS 主畫面 PWA）
+  async function requestMobileNotifyPerm(){
+    if (!('Notification' in window)) return 'unsupported';
+    try{
+      if (Notification.permission === 'default') return await Notification.requestPermission();
+      return Notification.permission;
+    }catch{ return 'denied'; }
+  }
+  async function sendMobileNotification(title, body, targetUrl = '/?role=elder', tag = 'medibite-rem'){
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    const opts = {
+      body: String(body || ''),
+      icon: 'assets/icon-192.png',
+      badge: 'assets/icon-192.png',
+      vibrate: [250, 120, 250],
+      tag,
+      renotify: true,
+      data: { url: targetUrl }
+    };
+    try{
+      if ('serviceWorker' in navigator){
+        let reg = null;
+        if (navigator.serviceWorker.getRegistration){
+          reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+        }
+        if (!reg || !reg.active){
+          const r = await Promise.race([navigator.serviceWorker.ready, sleep(450).then(() => null)]).catch(() => null);
+          if (r) reg = r;
+        }
+        if (reg && reg.showNotification){
+          await reg.showNotification(title, opts);
+          return true;
+        }
+      }
+    }catch{}
+    try{ new Notification(title, opts); return true; }catch{ return false; }
   }
 
   function updatePwaContext(role){
@@ -2567,7 +2955,7 @@ window.CareEngine = (() => {
     refreshAllViews();
   }
 
-  // ---- 資料讀寫抽象（本機 vs 示範家庭 vs 雲端） ----
+  // ---- 資料讀寫抽象（自己 vs 長輩嚴格分離） ----
   function getElderSideRecord(){
     if (isDemoFamily()){
       const ds = getDemoState();
@@ -2591,6 +2979,17 @@ window.CareEngine = (() => {
       return ds?.checkins?.[ds.elderUid]?.[tk] || {};
     }
     if (isElderCloudBound()) return state.myCheckins || {};
+    const all = store.get('medibite-checkins', {});
+    return all[tk] || {};
+  }
+  function getSelfOnlyCheckins(){
+    const tk = todayKey();
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound()) return state.myCheckins || {};
+    // 若在示範家庭或已照顧長輩，「我自己」打卡永遠獨立存在 medibite-self-checkins，絕不混入長輩
+    if (isDemoFamily() || (state.myUserDoc?.eldersICareFor || []).length){
+      const all = store.get('medibite-self-checkins', {});
+      return all[tk] || {};
+    }
     const all = store.get('medibite-checkins', {});
     return all[tk] || {};
   }
@@ -2624,7 +3023,8 @@ window.CareEngine = (() => {
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match) return match.doc.meds || [];
     }
-    return isElderCloudBound() && state.myElderDoc ? (state.myElderDoc.meds || []) : store.get('medibite-meds', []);
+    if (state.role === 'elder' && isElderCloudBound() && state.myElderDoc) return state.myElderDoc.meds || [];
+    return store.get('medibite-meds', []);
   }
 
   async function saveActiveMeds(meds){
@@ -2646,7 +3046,7 @@ window.CareEngine = (() => {
       return false;
     }
     store.set('medibite-meds', meds);
-    if (isElderCloudBound() && state.fb){
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound() && state.fb){
       const { doc, updateDoc, serverTimestamp } = state.fb.fs;
       await updateDoc(doc(state.fb.db, 'elders', state.user.uid), { meds, updatedAt: serverTimestamp() });
     }
@@ -2669,12 +3069,7 @@ window.CareEngine = (() => {
       }
       return;
     }
-    if (isDemoFamily()){
-      const ds = getDemoState();
-      if (ds?.elders?.[ds.elderUid]){ ds.elders[ds.elderUid].conds = clean; saveDemoState(ds); }
-      return;
-    }
-    if (isElderCloudBound() && state.fb){
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound() && state.fb){
       const { doc, updateDoc, serverTimestamp } = state.fb.fs;
       await updateDoc(doc(state.fb.db, 'elders', state.user.uid), { conds: clean, updatedAt: serverTimestamp() }).catch(() => {});
     }
@@ -2685,16 +3080,16 @@ window.CareEngine = (() => {
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match && Array.isArray(match.doc.conds)) return match.doc.conds;
     }
-    if (isElderCloudBound() && Array.isArray(state.myElderDoc?.conds)) return state.myElderDoc.conds;
+    if (state.role === 'elder' && isElderCloudBound() && Array.isArray(state.myElderDoc?.conds)) return state.myElderDoc.conds;
     return [];
   }
 
   function getSavedToast(){
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
-      if (match) return `已儲存並同步到「${match.doc.displayName}」的手機`;
+      if (match) return `已儲存並同步到「${match.doc.displayName}」的長輩清單`;
     }
-    return isElderCloudBound() ? '已儲存並同步給家人' : '已存到這台裝置';
+    return '已存入「我自己」的個人清單';
   }
 
   function getActiveEmergencyCard(){
@@ -2702,8 +3097,11 @@ window.CareEngine = (() => {
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match) return Object.assign(defaultEmergencyCard(match.doc.displayName), match.doc.emergencyCard || {});
     }
-    const rec = getElderSideRecord();
-    return Object.assign(defaultEmergencyCard(rec?.displayName), rec?.emergencyCard || store.get('medibite-emergency', {}));
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound() && state.myElderDoc){
+      return Object.assign(defaultEmergencyCard(state.myElderDoc.displayName), state.myElderDoc.emergencyCard || {});
+    }
+    const localCard = store.get('medibite-emergency', {});
+    return Object.assign(defaultEmergencyCard(store.get('medibite-elder-name', '我自己')), localCard);
   }
 
   function fillEmergencyForm(){
@@ -2711,52 +3109,67 @@ window.CareEngine = (() => {
     if (!$('#emName')) return;
     $('#emName').value = c.name || '';
     $('#emBlood').value = c.blood || '';
+    if ($('#emDrugAllergy')) $('#emDrugAllergy').value = c.drugAllergies || '';
     $('#emAllergy').value = c.allergies || '';
+    if ($('#emHeight')) $('#emHeight').value = c.heightCm || '';
+    if ($('#emWeight')) $('#emWeight').value = c.weightKg || '';
+    if ($('#emBirthDate')) $('#emBirthDate').value = c.birthDate || '';
+    if ($('#emAge')){
+      const live = computeLiveAge(c);
+      $('#emAge').value = live ? String(live.age) : (c.ageInput || '');
+    }
+    if ($('#emExtraMeds')) $('#emExtraMeds').value = c.extraMeds || '';
+    if ($('#emCondition')) $('#emCondition').value = c.condition || '';
     $('#emNotes').value = c.notes || '';
     $('#emContactName').value = c.contactName || '';
     $('#emContactPhone').value = c.contactPhone || '';
   }
 
-  // 共用緊急醫療卡儲存（自動保留 _reminders 與 _nudge）
+  // 共用緊急醫療卡儲存（自動保留 _reminders 與 _nudge，嚴格區分自己 vs 長輩）
   async function saveEmergencyCardObject(rawFields, targetId = state.selectedTarget || 'self'){
+    const fieldsWithMetaCheck = Object.assign({}, rawFields);
     if (targetId && targetId !== 'self'){
       if (isDemoFamily()){
         const ds = getDemoState();
         const prev = ds?.elders?.[targetId]?.emergencyCard || {};
-        const merged = Object.assign({}, prev, stripEmergencyMeta(rawFields));
+        if (String(prev.ageInput || '') === String(fieldsWithMetaCheck.ageInput || '') && prev.ageBaseYear){
+          fieldsWithMetaCheck.ageBaseYear = prev.ageBaseYear;
+        }
+        const merged = Object.assign({}, prev, stripEmergencyMeta(fieldsWithMetaCheck));
         ds.elders[targetId].emergencyCard = merged;
         ds.elders[targetId].displayName = merged.name;
         ds.elders[targetId].updatedAtMs = Date.now();
         saveDemoState(ds);
+        refreshAllViews();
         return merged;
       }
       if (isCloudReady()){
         const match = getBoundEldersList().find(x => x.id === targetId);
         const prev = match?.doc?.emergencyCard || {};
-        const merged = Object.assign({}, prev, stripEmergencyMeta(rawFields));
+        if (String(prev.ageInput || '') === String(fieldsWithMetaCheck.ageInput || '') && prev.ageBaseYear){
+          fieldsWithMetaCheck.ageBaseYear = prev.ageBaseYear;
+        }
+        const merged = Object.assign({}, prev, stripEmergencyMeta(fieldsWithMetaCheck));
         const { doc, updateDoc, serverTimestamp } = state.fb.fs;
         await updateDoc(doc(state.fb.db, 'elders', targetId), {
           displayName: merged.name, emergencyCard: merged, updatedAt: serverTimestamp()
         });
+        refreshAllViews();
         return merged;
       }
       return null;
     }
-    const rec = getElderSideRecord();
-    const prev = rec?.emergencyCard || store.get('medibite-emergency', {});
-    const merged = Object.assign({}, prev, stripEmergencyMeta(rawFields));
-    if (isDemoFamily()){
-      const ds = getDemoState();
-      if (ds?.elders?.[ds.elderUid]){
-        ds.elders[ds.elderUid].emergencyCard = merged;
-        ds.elders[ds.elderUid].displayName = merged.name;
-        saveDemoState(ds);
-        return merged;
-      }
+    // targetId === 'self'（單人本人／獨立設備）
+    const prev = (!isDemoFamily() && state.role === 'elder' && isElderCloudBound() && state.myElderDoc)
+      ? (state.myElderDoc.emergencyCard || {})
+      : store.get('medibite-emergency', {});
+    if (String(prev.ageInput || '') === String(fieldsWithMetaCheck.ageInput || '') && prev.ageBaseYear){
+      fieldsWithMetaCheck.ageBaseYear = prev.ageBaseYear;
     }
+    const merged = Object.assign({}, prev, stripEmergencyMeta(fieldsWithMetaCheck));
     store.set('medibite-emergency', merged);
     store.set('medibite-elder-name', merged.name);
-    if (isElderCloudBound()){
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound()){
       const { doc, updateDoc, serverTimestamp } = state.fb.fs;
       await updateDoc(doc(state.fb.db, 'elders', state.user.uid), {
         displayName: merged.name, emergencyCard: merged, updatedAt: serverTimestamp()
@@ -2810,7 +3223,14 @@ window.CareEngine = (() => {
     const card = await saveEmergencyCardObject({
       name: $('#emName').value.trim() || '長輩',
       blood: $('#emBlood').value.trim(),
+      drugAllergies: ($('#emDrugAllergy')?.value || '').trim(),
       allergies: $('#emAllergy').value.trim(),
+      heightCm: ($('#emHeight')?.value || '').trim(),
+      weightKg: ($('#emWeight')?.value || '').trim(),
+      birthDate: ($('#emBirthDate')?.value || '').trim(),
+      ageInput: ($('#emAge')?.value || '').trim(),
+      extraMeds: ($('#emExtraMeds')?.value || '').trim(),
+      condition: ($('#emCondition')?.value || '').trim(),
       notes: $('#emNotes').value.trim(),
       contactName: $('#emContactName').value.trim(),
       contactPhone: $('#emContactPhone').value.trim()
@@ -2818,13 +3238,14 @@ window.CareEngine = (() => {
     if (card) toast(`已儲存並同步「${card.name}」的緊急醫療卡`);
   }
 
-  // ---- 自己端大字藥表檢視狀態與勾選「已吃完」 ----
+  // ---- 自己端大字藥表檢視狀態與勾選「已吃完」（與長輩端獨立分開） ----
   function getScheduleViewMeta(){
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       return {
         isRemote: true,
         targetId: state.selectedTarget,
+        targetName: match?.doc?.displayName || '長輩',
         checkins: match?.checkins || {},
         reminders: getElderReminders(match?.doc)
       };
@@ -2832,8 +3253,9 @@ window.CareEngine = (() => {
     return {
       isRemote: false,
       targetId: 'self',
-      checkins: getElderSideCheckins(),
-      reminders: getSelfReminders()
+      targetName: '我自己',
+      checkins: getSelfOnlyCheckins(),
+      reminders: getSelfOnlyReminders()
     };
   }
 
@@ -2841,21 +3263,22 @@ window.CareEngine = (() => {
     const now = getNow();
     const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const tk = todayKey(now);
-    const cur = getElderSideCheckins();
+    const cur = getSelfOnlyCheckins();
     const removing = !!cur[slotKey];
 
-    if (isDemoFamily()){
-      const ds = getDemoState();
-      if (!ds.checkins[ds.elderUid]) ds.checkins[ds.elderUid] = {};
-      if (!ds.checkins[ds.elderUid][tk]) ds.checkins[ds.elderUid][tk] = {};
-      if (removing) delete ds.checkins[ds.elderUid][tk][slotKey];
-      else ds.checkins[ds.elderUid][tk][slotKey] = hhmm;
-      saveDemoState(ds);
-    }else if (isElderCloudBound() && state.fb){
+    // 只有在無示範家庭且本身無照顧長輩的純個人長輩端才寫雲端；否則獨立存於自我紀錄
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound() && state.fb){
       const { doc, setDoc, updateDoc, deleteField, serverTimestamp } = state.fb.fs;
       const ref = doc(state.fb.db, 'elders', state.user.uid, 'checkins', tk);
       if (removing) await updateDoc(ref, { [slotKey]: deleteField(), updatedAt: serverTimestamp() });
       else await setDoc(ref, { [slotKey]: hhmm, updatedAt: serverTimestamp() }, { merge: true });
+    }else if (isDemoFamily() || (state.myUserDoc?.eldersICareFor || []).length){
+      const all = store.get('medibite-self-checkins', {});
+      if (!all[tk]) all[tk] = {};
+      if (removing) delete all[tk][slotKey];
+      else all[tk][slotKey] = hhmm;
+      store.set('medibite-self-checkins', all);
+      refreshAllViews();
     }else{
       const all = store.get('medibite-checkins', {});
       if (!all[tk]) all[tk] = {};
@@ -2890,17 +3313,39 @@ window.CareEngine = (() => {
     }catch{}
   }
 
+  let _selfExtrasDraft = [];
+  function renderSelfExtrasList(){
+    const el = $('#selfExtraList');
+    if (!el) return;
+    el.innerHTML = _selfExtrasDraft.length
+      ? _selfExtrasDraft.map((ex, i) => `<div class="extra-rem-chip"><span>⏰ <b>${esc(ex.label)}</b>（${esc(ex.time)}）</span><button type="button" class="btn sm" data-rm-self-ex="${i}">刪除</button></div>`).join('')
+      : '<div class="hint" style="margin:0;font-size:13.5px">尚未新增其他自訂時段。</div>';
+  }
+  if ($('#btnSelfAddExtra')) $('#btnSelfAddExtra').onclick = () => {
+    const label = ($('#selfExtraLabel')?.value || '').trim() || '額外補藥時間';
+    const time = $('#selfExtraTime')?.value || '15:30';
+    _selfExtrasDraft.push({ id: 'ex_' + Date.now(), label: label.slice(0, 24), time });
+    if ($('#selfExtraLabel')) $('#selfExtraLabel').value = '';
+    renderSelfExtrasList();
+  };
+  if ($('#selfExtraList')) $('#selfExtraList').addEventListener('click', e => {
+    const b = e.target.closest('[data-rm-self-ex]');
+    if (!b) return;
+    _selfExtrasDraft.splice(+b.dataset.rmSelfEx, 1);
+    renderSelfExtrasList();
+  });
+
   function fillSelfReminderForm(){
     if (!$('#remEnabledChk')) return;
-    const rem = getSelfReminders();
-    const isRemote = !!(state.selectedTarget && state.selectedTarget !== 'self');
-    const targetName = isRemote ? (getBoundEldersList().find(x => x.id === state.selectedTarget)?.doc?.displayName || '長輩') : '我自己';
-    if ($('#remBoxHeading')) $('#remBoxHeading').textContent = `⏰ 用藥提醒時間設定（對象：${targetName}）`;
+    const rem = getSelfOnlyReminders();
     $('#remEnabledChk').checked = !!rem.enabled;
     $('#remTimeMorning').value = rem.times.morning;
     $('#remTimeNoon').value = rem.times.noon;
     $('#remTimeEvening').value = rem.times.evening;
     $('#remTimeBed').value = rem.times.bed;
+    if ($('#remTimeOther')) $('#remTimeOther').value = rem.times.other || '15:30';
+    _selfExtrasDraft = Array.isArray(rem.extras) ? JSON.parse(JSON.stringify(rem.extras)) : [];
+    renderSelfExtrasList();
   }
 
   async function saveSelfRemindersFromTab2(){
@@ -2910,32 +3355,31 @@ window.CareEngine = (() => {
         morning: $('#remTimeMorning')?.value || '09:00',
         noon:    $('#remTimeNoon')?.value    || '13:00',
         evening: $('#remTimeEvening')?.value || '19:00',
-        bed:     $('#remTimeBed')?.value     || '22:00'
-      }
+        bed:     $('#remTimeBed')?.value     || '22:00',
+        other:   $('#remTimeOther')?.value   || '15:30'
+      },
+      extras: _selfExtrasDraft
     }, true);
-    if (state.selectedTarget && state.selectedTarget !== 'self'){
-      const prevRem = getSelfReminders();
-      payload.customMsg = prevRem.customMsg || '';
-      const ok = await saveElderEmergencyMeta(state.selectedTarget, { _reminders: payload });
-      if (ok){ toast('已更新並同步長輩的每日提醒基準時間'); renderSchedule(); }
-      return;
-    }
     store.set('medibite-self-reminders', payload);
-    if (isDemoFamily() || isElderCloudBound()){
+    if (!isDemoFamily() && state.role === 'elder' && isElderCloudBound()){
       await saveElderEmergencyMeta('self', { _reminders: payload });
     }else{
       renderSchedule();
     }
-    if (payload.enabled && 'Notification' in window && Notification.permission === 'default'){
-      Notification.requestPermission().catch(() => {});
+    let permNote = '';
+    if (payload.enabled){
+      const p = await requestMobileNotifyPerm();
+      if (p === 'granted') permNote = '（手機通知已啟用）';
+      else if (p === 'denied') permNote = '（通知曾被封鎖，可另匯入 .ics 行事曆鬧鐘）';
     }
-    toast(payload.enabled ? '已儲存並開啟吃藥時間提醒' : '已儲存設定（提醒已暫停）');
+    toast((payload.enabled ? '已儲存「我自己的」提醒時間' : '已儲存設定（我的提醒已暫停）') + permNote);
   }
 
   function downloadSelfCalendarIcs(){
+    const meta = getScheduleViewMeta();
     const meds = getMeds();
-    if (!meds.length){ toast('目前還沒有建檔藥物，無法產生行事曆提醒'); return; }
-    const rem = getSelfReminders();
+    const rem = meta.reminders;
+    if (!meds.length && !(rem.extras && rem.extras.length)){ toast('目前還沒有建檔藥物，無法產生行事曆提醒'); return; }
     const now = new Date();
     const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0'), d = String(now.getDate()).padStart(2, '0');
     const pad2 = n => String(n).padStart(2, '0');
@@ -2946,23 +3390,20 @@ window.CareEngine = (() => {
       'CALSCALE:GREGORIAN'
     ];
     let added = 0;
-    SLOTS.forEach(s => {
-      const list = slotMeds(s, meds);
-      if (!list.length) return;
-      const [hh, mm] = (rem.times[s.key] || '09:00').split(':');
+    const addEvent = (key, label, timeStr, summaryMeds, descText) => {
+      const [hh, mm] = (timeStr || '09:00').split(':');
       const endMin = (+hh * 60 + +mm + 15) % (24 * 60);
       const ehh = pad2(Math.floor(endMin / 60)), emm = pad2(endMin % 60);
-      const summary = `💊 吃藥時間（${s.label}）：${list.map(x => shortName(x.name)).join('、')}`;
-      const desc = list.map(x => `${x.name}（${x.dose || '依藥袋'}${x.note ? '｜備註：' + x.note : ''}）`).join('\\n');
+      const summary = `💊 ${meta.targetName}吃藥提醒（${label}）：${summaryMeds}`;
       lines.push(
         'BEGIN:VEVENT',
-        `UID:medibite-${s.key}-${y}${m}${d}@medibite.app`,
+        `UID:medibite-${key}-${y}${m}${d}@medibite.app`,
         `DTSTAMP:${y}${m}${d}T000000Z`,
         `DTSTART:${y}${m}${d}T${hh}${mm}00`,
         `DTEND:${y}${m}${d}T${ehh}${emm}00`,
         'RRULE:FREQ=DAILY',
         `SUMMARY:${summary}`,
-        `DESCRIPTION:${desc}`,
+        `DESCRIPTION:${descText}`,
         'BEGIN:VALARM',
         'TRIGGER:-PT0M',
         'ACTION:DISPLAY',
@@ -2971,12 +3412,21 @@ window.CareEngine = (() => {
         'END:VEVENT'
       );
       added++;
+    };
+    [...SLOTS, OTHER_SLOT].forEach(s => {
+      const list = slotMeds(s, meds);
+      if (!list.length) return;
+      addEvent(s.key, s.label, rem.times[s.key] || '09:00', list.map(x => shortName(x.name)).join('、'),
+        list.map(x => `${x.name}（${x.dose || '依藥袋'}${x.note ? '｜注意：' + x.note : ''}）`).join('\\n'));
+    });
+    (rem.extras || []).forEach(ex => {
+      addEvent(ex.id || 'extra', ex.label, ex.time, '自訂時段服用項目', `自訂吃藥提醒：${ex.label} ${ex.time}`);
     });
     if (!added){ toast('沒有排入任何時段的藥物'); return; }
     lines.push('END:VCALENDAR');
     const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = '每日吃藥提醒.ics'; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = `${meta.targetName}-每日吃藥提醒.ics`; a.click();
     setTimeout(() => { try{ URL.revokeObjectURL(url); }catch{} }, 2000);
     toast('已匯出每日吃藥提醒（.ics），點擊檔案即可加入手機行事曆鬧鐘');
   }
@@ -2986,28 +3436,34 @@ window.CareEngine = (() => {
   function tickSelfReminders(){
     if (state.role === 'elder') return;
     if (state.selectedTarget && state.selectedTarget !== 'self') return;
-    const rem = getSelfReminders();
+    const rem = getSelfOnlyReminders();
     if (!rem.enabled) return;
-    const meds = getMeds();
-    if (!meds.length) return;
+    const meds = (!isDemoFamily() && !((state.myUserDoc?.eldersICareFor || []).length))
+      ? store.get('medibite-meds', []) : store.get('medibite-meds', []);
     const now = getNow(), tk = todayKey(now), nowMins = now.getHours() * 60 + now.getMinutes();
-    const checkins = getElderSideCheckins();
-    for (const s of SLOTS){
-      const sMeds = slotMeds(s, meds);
-      if (!sMeds.length || checkins[s.key]) continue;
-      const dueMins = parseHHMM(rem.times[s.key], DUE_MINS[s.key]);
-      const key = `${tk}:${s.key}`;
+    const checkins = getSelfOnlyCheckins();
+
+    const candidates = [...SLOTS, OTHER_SLOT].map(s => ({
+      key: s.key, label: s.label, time: rem.times[s.key] || '09:00', sMeds: slotMeds(s, meds)
+    })).filter(c => c.sMeds.length > 0);
+    (rem.extras || []).forEach(ex => {
+      candidates.push({ key: ex.id || ('ex_' + ex.time), label: ex.label, time: ex.time, sMeds: meds.length ? meds : [{ name: ex.label }] });
+    });
+
+    for (const c of candidates){
+      if (checkins[c.key]) continue;
+      const dueMins = parseHHMM(c.time, 9 * 60);
+      const key = `self:${tk}:${c.key}`;
       if (nowMins >= dueMins && nowMins - dueMins <= 120 && !_dismissedSlots.has(key)){
-        _activeBannerSlotKey = s.key;
-        if ($('#selfRemBannerTitle')) $('#selfRemBannerTitle').textContent = `⏰ ${s.label}（${rem.times[s.key]}）吃藥時間到囉！`;
-        if ($('#selfRemBannerSub')) $('#selfRemBannerSub').textContent = '應服用：' + sMeds.map(x => shortName(x.name)).join('、');
+        _activeBannerSlotKey = c.key;
+        const medText = c.sMeds.map(x => shortName(x.name)).join('、');
+        if ($('#selfRemBannerTitle')) $('#selfRemBannerTitle').textContent = `⏰ 【我的提醒】${c.label}（${c.time}）吃藥時間到囉！`;
+        if ($('#selfRemBannerSub')) $('#selfRemBannerSub').textContent = '應服用：' + medText;
         $('#selfReminderBanner')?.classList.add('on');
         if (!_notifiedSlots.has(key)){
           _notifiedSlots.add(key);
           playGentleChime();
-          if ('Notification' in window && Notification.permission === 'granted'){
-            try{ new Notification(`MediBite ${s.label}吃藥提醒`, { body: sMeds.map(x => shortName(x.name)).join('、') }); }catch{}
-          }
+          sendMobileNotification(`MediBite 我自己的吃藥提醒｜${c.label}`, medText, '/?role=caregiver', key);
         }
         break;
       }
@@ -3546,13 +4002,22 @@ window.CareEngine = (() => {
   function renderEmViewModalBody(ctx){
     const em = ctx.card || defaultEmergencyCard(ctx.elderName);
     const meds = ctx.meds || [];
+    const liveAge = computeLiveAge(em);
+    const ageLabel = liveAge
+      ? `${liveAge.age} 歲${em.birthDate ? `（西元 ${esc(em.birthDate)}，隨時間自動增加）` : `（${esc(liveAge.autoNote)}）`}`
+      : '未填寫';
     $('#emViewTitle').textContent = `${em.name || ctx.elderName || '長輩'} 的緊急醫療卡`;
     $('#emViewBody').innerHTML = `
-      <p><b>姓名／基本資料：</b>${esc(em.name || ctx.elderName || '長輩')} ${esc(em.blood || '')}</p>
-      <p><b>過敏紀錄：</b><span style="color:var(--red);font-weight:700">${esc(em.allergies || '無填寫')}</span></p>
-      <p><b>病史備註：</b>${esc(em.notes || '無填寫')}</p>
-      <p><b>緊急聯絡人：</b>${esc(em.contactName || '未填寫')} ${em.contactPhone ? `<a href="tel:${esc(em.contactPhone)}">${esc(em.contactPhone)}</a>` : ''}</p>
-      <p><b>用藥清單：</b><br>${meds.map(m => `• ${esc(m.name)}（${esc((m.timing || []).join('、'))}，${esc(m.dose || '依藥袋')}${m.note ? '｜備註：' + esc(m.note) : ''}）`).join('<br>') || '尚無藥物'}</p>`;
+      <p><b>姓名／基本資料：</b>${esc(em.name || ctx.elderName || '長輩')}${em.blood ? ' · 血型 ' + esc(em.blood) : ''}${em.heightCm ? ' · 身高 ' + esc(em.heightCm) + ' 公分' : ''}${em.weightKg ? ' · 體重 ' + esc(em.weightKg) + ' 公斤' : ''} · 年齡 ${ageLabel}</p>
+      <p><b>對藥物過敏：</b><span style="color:var(--red);font-weight:700">${esc(em.drugAllergies || '無填寫')}</span></p>
+      <p><b>食物／其他過敏：</b><span style="color:var(--red);font-weight:700">${esc(em.allergies || '無填寫')}</span></p>
+      <p><b>醫療狀況／慢性病史：</b>${esc(em.condition || '無填寫')}</p>
+      <p><b>用藥清單：</b><br>${meds.map(m => {
+        const gm = getMedGroupMeta(m.category);
+        return `• ${gm.icon} [${esc(m.categoryLabel || gm.label)}] ${esc(m.name)}（${esc((m.timing || []).join('、'))}，${esc(m.dose || '依藥袋')}${m.note ? '｜注意：' + esc(m.note) : ''}）`;
+      }).join('<br>') || '尚無藥物'}${em.extraMeds ? `<br>• 用藥補充：${esc(em.extraMeds)}` : ''}</p>
+      <p><b>其他附註：</b>${esc(em.notes || '無填寫')}</p>
+      <p><b>緊急聯絡人：</b>${esc(em.contactName || '未填寫')} ${em.contactPhone ? `<a href="tel:${esc(em.contactPhone)}">${esc(em.contactPhone)}</a>` : ''}</p>`;
   }
   function setEmViewMode(editing){
     $('#emViewBody').style.display = editing ? 'none' : '';
@@ -3563,10 +4028,18 @@ window.CareEngine = (() => {
   function openEmViewModal(ctx, startInEdit = false){
     _emViewCtx = ctx;
     const em = ctx.card || defaultEmergencyCard(ctx.elderName);
+    const liveAge = computeLiveAge(em);
     renderEmViewModalBody(ctx);
     $('#emModName').value = em.name || ctx.elderName || '';
+    if ($('#emModBirthDate')) $('#emModBirthDate').value = em.birthDate || '';
+    if ($('#emModAge')) $('#emModAge').value = liveAge ? String(liveAge.age) : (em.ageInput || '');
+    if ($('#emModHeight')) $('#emModHeight').value = em.heightCm || '';
+    if ($('#emModWeight')) $('#emModWeight').value = em.weightKg || '';
     $('#emModBlood').value = em.blood || '';
+    if ($('#emModDrugAllergy')) $('#emModDrugAllergy').value = em.drugAllergies || '';
     $('#emModAllergy').value = em.allergies || '';
+    if ($('#emModExtraMeds')) $('#emModExtraMeds').value = em.extraMeds || '';
+    if ($('#emModCondition')) $('#emModCondition').value = em.condition || '';
     $('#emModNotes').value = em.notes || '';
     $('#emModContactName').value = em.contactName || '';
     $('#emModContactPhone').value = em.contactPhone || '';
@@ -3580,8 +4053,15 @@ window.CareEngine = (() => {
     if (!_emViewCtx) return;
     const fields = {
       name: $('#emModName').value.trim() || _emViewCtx.elderName || '長輩',
+      birthDate: ($('#emModBirthDate')?.value || '').trim(),
+      ageInput: ($('#emModAge')?.value || '').trim(),
+      heightCm: ($('#emModHeight')?.value || '').trim(),
+      weightKg: ($('#emModWeight')?.value || '').trim(),
       blood: $('#emModBlood').value.trim(),
+      drugAllergies: ($('#emModDrugAllergy')?.value || '').trim(),
       allergies: $('#emModAllergy').value.trim(),
+      extraMeds: ($('#emModExtraMeds')?.value || '').trim(),
+      condition: ($('#emModCondition')?.value || '').trim(),
       notes: $('#emModNotes').value.trim(),
       contactName: $('#emModContactName').value.trim(),
       contactPhone: $('#emModContactPhone').value.trim()
@@ -3595,20 +4075,45 @@ window.CareEngine = (() => {
     toast(`已儲存並同步「${saved.name}」的緊急醫療卡`);
   };
 
-  // ---- 家人端設定提醒與點此提醒吃藥（_reminders + _nudge） ----
+  // ---- 家人端設定提醒與點此提醒吃藥（_reminders + _nudge + 手機通知） ----
   let _remTargetId = null;
+  let _rmExtrasDraft = [];
+  function renderRmExtrasList(){
+    const el = $('#rmExtraList');
+    if (!el) return;
+    el.innerHTML = _rmExtrasDraft.length
+      ? _rmExtrasDraft.map((ex, i) => `<div class="extra-rem-chip"><span>⏰ <b>${esc(ex.label)}</b>（${esc(ex.time)}）</span><button type="button" class="btn sm" data-rm-cg-ex="${i}">刪除</button></div>`).join('')
+      : '<div class="hint" style="margin:0;font-size:13.5px">尚未新增其他自訂時段。</div>';
+  }
+  if ($('#btnRmAddExtra')) $('#btnRmAddExtra').onclick = () => {
+    const label = ($('#rmExtraLabel')?.value || '').trim() || '額外提醒時間';
+    const time = $('#rmExtraTime')?.value || '15:30';
+    _rmExtrasDraft.push({ id: 'ex_' + Date.now(), label: label.slice(0, 24), time });
+    if ($('#rmExtraLabel')) $('#rmExtraLabel').value = '';
+    renderRmExtrasList();
+  };
+  if ($('#rmExtraList')) $('#rmExtraList').addEventListener('click', e => {
+    const b = e.target.closest('[data-rm-cg-ex]');
+    if (!b) return;
+    _rmExtrasDraft.splice(+b.dataset.rmCgEx, 1);
+    renderRmExtrasList();
+  });
+
   function openCaregiverReminderModal(elderId){
     const match = getBoundEldersList().find(x => x.id === elderId);
     if (!match) return;
     _remTargetId = elderId;
     const rem = getElderReminders(match.doc);
     $('#remModalTitle').textContent = `設定「${match.doc.displayName}」的吃藥提醒`;
-    $('#remModalSub').textContent = '設定各時段預期服藥時間與暖心提示；超過設定時間 60 分鐘未打卡會自動紅燈置頂。';
+    $('#remModalSub').textContent = '設定早中晚睡前及其他時段；到點時會發送手機通知並播放提示音，超過 60 分鐘未打卡自動紅燈置頂。';
     $('#rmEnabled').checked = !!rem.enabled;
     $('#rmMorning').value = rem.times.morning;
     $('#rmNoon').value = rem.times.noon;
     $('#rmEvening').value = rem.times.evening;
     $('#rmBed').value = rem.times.bed;
+    if ($('#rmOther')) $('#rmOther').value = rem.times.other || '15:30';
+    _rmExtrasDraft = Array.isArray(rem.extras) ? JSON.parse(JSON.stringify(rem.extras)) : [];
+    renderRmExtrasList();
     $('#rmCustomMsg').value = rem.customMsg || '';
     $('#reminderModal').classList.add('on');
   }
@@ -3631,46 +4136,108 @@ window.CareEngine = (() => {
       message: msg.slice(0, 120)
     };
     const ok = await saveElderEmergencyMeta(elderId, { _nudge: nudge });
-    if (ok) toast(`🔔 已送出「${curSlot.label}吃藥提醒」給 ${match.doc.displayName}！`);
-    else toast('提醒發送失敗，請確認網路連線');
+    if (ok){
+      await requestMobileNotifyPerm();
+      const sentMobile = await sendMobileNotification(
+        `💊 吃藥提醒｜請 ${match.doc.displayName} 吃「${curSlot.label}」的藥`,
+        msg.slice(0, 120),
+        '/?role=elder',
+        'medibite-nudge-' + nudge.id
+      );
+      toast(`🔔 已送出「${curSlot.label}吃藥提醒」給 ${match.doc.displayName}！${sentMobile ? '（已發送手機通知）' : ''}`);
+    }else toast('提醒發送失敗，請確認網路連線');
   }
   $('#rmCancel').onclick = () => $('#reminderModal').classList.remove('on');
   $('#reminderModal').onclick = e => { if (e.target.id === 'reminderModal') $('#reminderModal').classList.remove('on'); };
-  $('#rmSave').onclick = async () => {
-    if (!_remTargetId) return;
-    const payload = normalizeReminders({
+  function readReminderModalPayload(){
+    return normalizeReminders({
       enabled: !!$('#rmEnabled').checked,
       times: {
         morning: $('#rmMorning').value || '09:00',
         noon:    $('#rmNoon').value    || '13:00',
         evening: $('#rmEvening').value || '19:00',
-        bed:     $('#rmBed').value     || '22:00'
+        bed:     $('#rmBed').value     || '22:00',
+        other:   $('#rmOther')?.value  || '15:30'
       },
+      extras: _rmExtrasDraft,
       customMsg: $('#rmCustomMsg').value.trim()
     }, true);
+  }
+  $('#rmSave').onclick = async () => {
+    if (!_remTargetId) return;
+    const payload = readReminderModalPayload();
     const ok = await saveElderEmergencyMeta(_remTargetId, { _reminders: payload });
     if (ok){
       $('#reminderModal').classList.remove('on');
+      if (payload.enabled) await requestMobileNotifyPerm();
       renderSchedule();
-      toast('已更新並同步長輩的提醒設定');
+      toast('已更新並同步長輩的提醒設定（早中晚睡前＋其他時段）');
     }else toast('儲存失敗，請稍後再試');
   };
   $('#rmSendNudgeNow').onclick = async () => {
     if (!_remTargetId) return;
-    const payload = normalizeReminders({
-      enabled: !!$('#rmEnabled').checked,
-      times: {
-        morning: $('#rmMorning').value || '09:00',
-        noon:    $('#rmNoon').value    || '13:00',
-        evening: $('#rmEvening').value || '19:00',
-        bed:     $('#rmBed').value     || '22:00'
-      },
-      customMsg: $('#rmCustomMsg').value.trim()
-    }, true);
+    const payload = readReminderModalPayload();
     await saveElderEmergencyMeta(_remTargetId, { _reminders: payload });
     await dispatchCaregiverNudge(_remTargetId, payload.customMsg);
     $('#reminderModal').classList.remove('on');
   };
+
+  // ---- 長輩端自動手機通知檢查（家人點提醒＋早中晚睡前＋其他時段到點） ----
+  let _lastNotifiedElderNudgeId = '';
+  const _elderDueNotifiedKeys = new Set();
+  function cleanElderZh(txt){
+    return String(txt || '').replace(/[A-Za-z]{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  async function checkElderNotifications(){
+    if (state.role !== 'elder' && !isDemoFamily()) return;
+    if (isDemoFamily() && state.demoLayout === 'caregiver') return;
+    const rec = getElderSideRecord();
+    if (!rec) return;
+    const meds = rec.meds || [];
+    const checkins = getElderSideCheckins();
+    const rem = getElderReminders(rec);
+    const nudge = rec?.emergencyCard?._nudge;
+    const hasActiveNudge = !!(nudge && nudge.atMs && (!nudge.ackAtMs || nudge.atMs > nudge.ackAtMs) && (getSyncedNowMs() - nudge.atMs < 12 * 3600 * 1000));
+    if (hasActiveNudge && nudge.id && nudge.id !== _lastNotifiedElderNudgeId){
+      _lastNotifiedElderNudgeId = nudge.id;
+      const fromZh = cleanElderZh(elderMedName(nudge.fromName || '家人')) || '家人';
+      const msgZh = cleanElderZh(nudge.message) || '請記得按時吃藥，並配溫白開水喔！';
+      playGentleChime();
+      await sendMobileNotification(`💊 ${fromZh}提醒您吃藥囉！`, msgZh, '/?role=elder', 'medibite-nudge-' + nudge.id);
+    }
+    if (!rem.enabled) return;
+    const nowObj = getNow();
+    const nowMins = nowObj.getHours() * 60 + nowObj.getMinutes();
+    const td = todayKey(nowObj);
+    for (const s of [...SLOTS, OTHER_SLOT]){
+      const list = slotMeds(s, meds);
+      if (!list.length || checkins[s.key]) continue;
+      const tStr = rem.times?.[s.key];
+      const dueMins = parseHHMM(tStr, DUE_MINS[s.key] ?? 930);
+      if (nowMins >= dueMins && nowMins - dueMins < 180){
+        const k = `elder:${td}:${s.key}:${tStr || dueMins}`;
+        if (!_elderDueNotifiedKeys.has(k)){
+          _elderDueNotifiedKeys.add(k);
+          const names = list.map(m => elderMedName(m.name)).join('、');
+          playGentleChime();
+          await sendMobileNotification(`💊 ${s.label}吃藥時間到了`, `要吃：${names}`, '/?role=elder', k);
+        }
+      }
+    }
+    for (const ex of (rem.extras || [])){
+      if (!ex?.time || checkins[ex.id]) continue;
+      const dueMins = parseHHMM(ex.time, -1);
+      if (dueMins >= 0 && nowMins >= dueMins && nowMins - dueMins < 180){
+        const label = cleanElderZh(ex.label) || '自訂提醒時間';
+        const k = `elder:${td}:${ex.id}:${ex.time}`;
+        if (!_elderDueNotifiedKeys.has(k)){
+          _elderDueNotifiedKeys.add(k);
+          playGentleChime();
+          await sendMobileNotification(`💊 ${label}時間到了`, rem.customMsg || '請記得按時吃藥或保健品，配溫白開水喔！', '/?role=elder', k);
+        }
+      }
+    }
+  }
 
   // ---- 渲染長輩簡單版（無任何設定、無英文術語、字體 >= 24px、按鈕 >= 72px、首頁 .e-grid 固定 4 個主按鈕） ----
   function renderElderShell(){
@@ -3681,7 +4248,9 @@ window.CareEngine = (() => {
     const checkins = getElderSideCheckins();
     const curSlot = getCurrentSlot();
     const curList = slotMeds(curSlot, meds);
+    const otherList = slotMeds(OTHER_SLOT, meds);
     const doneTime = checkins[curSlot.key];
+    const otherDoneTime = checkins[OTHER_SLOT.key];
     const rem = getElderReminders(rec);
     const nudge = rec?.emergencyCard?._nudge;
     const hasActiveNudge = !!(nudge && nudge.atMs && (!nudge.ackAtMs || nudge.atMs > nudge.ackAtMs) && (getSyncedNowMs() - nudge.atMs < 12 * 3600 * 1000));
@@ -3692,7 +4261,14 @@ window.CareEngine = (() => {
     const hasAutoDue = !!(rem.enabled && curList.length && !doneTime && nowMins >= curDueMins && !nudgeJustAckedSameSlot);
 
     // 確保長輩主動畫面顯示純中文文字（避免顯示設定小語或家人的英文名稱導致外文字混淆）
-    const cleanZh = txt => String(txt || '').replace(/[A-Za-z]{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+    const cleanZh = cleanElderZh;
+    const zhCatMap = {
+      CCB:'降血壓藥', STATIN:'降血脂藥', WARFARIN:'抗凝血劑', IRON:'鐵劑',
+      TETRA:'抗生素', BISPHOS:'骨鬆藥', DIABETES:'降血糖藥', K_SPARING:'護心或利尿藥',
+      URATE:'痛風藥', TCM_BLOOD:'活血化瘀中藥', TCM_TONIC:'補氣補養中藥', TCM_GENERAL:'中藥處方',
+      SUPP_FISH_OIL:'魚油類保健品', SUPP_MINERAL:'維他命礦物質', SUPP_HERB:'植萃保健品', OTHER:''
+    };
+    const medZhCat = m => cleanZh(m.categoryLabel) || zhCatMap[m.category] || '';
     const nudgeFromZh = cleanZh(elderMedName(nudge?.fromName || '家人')) || '家人';
     const nudgeMsgZh = cleanZh(nudge?.message) || `請記得吃${curSlot.label}的藥，並配溫白開水。`;
     const nudgeSpeech = hasActiveNudge
@@ -3725,14 +4301,21 @@ window.CareEngine = (() => {
       speechForScreen = curList.length
         ? `${curSlot.label}要吃的藥有：` + curList.map(m => `${elderMedName(m.name)}，${m.dose || '請看藥袋顆數'}${m.note ? '，注意：' + cleanZh(m.note) : ''}`).join('；') + (doneTime ? `。您在${doneTime}已經按過我吃了。` : '。吃完藥請按下方大按鈕「我吃了」。')
         : `${curSlot.label}目前不用吃藥喔。`;
+      if (otherList.length) speechForScreen += `另外，其他時段有${otherList.length}種藥。`;
     }else if (state.elderScreen === 'food'){
       speechForScreen = state.elderFoodState && !state.elderFoodState.loading
         ? state.elderFoodState.plainMsg
         : '請按大按鈕拍照或選食物照片，我會用紅黃綠燈告訴您能不能吃。';
     }else if (state.elderScreen === 'card'){
       const em = rec.emergencyCard || {};
+      const live = computeLiveAge(em);
       speechForScreen = `緊急醫療卡。姓名：${rec.displayName}。` +
-        (em.allergies ? `過敏史：${em.allergies}。` : '') +
+        (live ? `年齡：${live.age}歲。` : '') +
+        (em.heightCm ? `身高：${em.heightCm}公分。` : '') +
+        (em.weightKg ? `體重：${em.weightKg}公斤。` : '') +
+        (em.drugAllergies ? `對藥物過敏：${cleanZh(em.drugAllergies)}。` : '') +
+        (em.allergies ? `食物過敏史：${cleanZh(em.allergies)}。` : '') +
+        (em.condition ? `醫療狀況：${cleanZh(em.condition)}。` : '') +
         (meds.length ? `目前正在吃：${meds.map(m => elderMedName(m.name)).join('、')}。` : '') +
         (em.contactName ? `緊急聯絡人是${em.contactName}，電話${em.contactPhone || '未填寫'}。` : '');
     }else if (state.elderScreen === 'link'){
@@ -3781,6 +4364,7 @@ window.CareEngine = (() => {
     if (state.elderScreen === 'home'){
       const medBadge = !curList.length ? '這個時段不用吃藥'
         : doneTime ? `✓ ${curSlot.label}已吃過藥（${doneTime}）` : `${curSlot.label}有 ${curList.length} 種藥要吃`;
+      const showNotifyBtn = ('Notification' in window && Notification.permission !== 'granted');
       bodyHtml += `
         <div class="e-grid">
           <button class="e-btn ${curList.length && !doneTime ? 'pri' : doneTime ? 'done' : ''}" data-escreen="meds">
@@ -3788,7 +4372,7 @@ window.CareEngine = (() => {
             <span>→</span>
           </button>
           <button class="e-btn" data-escreen="food">
-            <div><span>拍照問問能不能吃</span><span class="e-btn-sub">拍食物或菜單看紅黃綠燈</span></div>
+            <div><span>拍照問問能不能吃</span><span class="e-btn-sub">拍食物、保健食品或菜單看紅黃綠燈</span></div>
             <span>→</span>
           </button>
           <button class="e-btn amber" data-escreen="card">
@@ -3799,17 +4383,25 @@ window.CareEngine = (() => {
             <div><span>家人連結</span><span class="e-btn-sub">產生連結碼、看照顧我的家人</span></div>
             <span>→</span>
           </button>
+        </div>
+        <div class="e-aux-row">
+          ${showNotifyBtn ? '<button class="e-btn" id="eBtnNotifyPerm" style="justify-content:center">🔔 開啟手機通知</button>' : ''}
+          <button class="e-btn" id="eBtnPwaInstall" style="justify-content:center">📲 自動加到手機主畫面</button>
         </div>`;
     }else if (state.elderScreen === 'meds'){
+      const extraSlots = rem.extras || [];
       bodyHtml += `
         <div class="e-card">
           <h2>現在是【${esc(curSlot.label)}】時段</h2>
-          ${curList.length ? curList.map(m => `
+          ${curList.length ? curList.map(m => {
+            const cLabel = medZhCat(m);
+            return `
             <div class="e-med-row">
-              <b>${esc(elderMedName(m.name))}</b>
+              <b>${esc(elderMedName(m.name))}${cLabel ? `（${esc(cLabel)}）` : ''}</b>
               <span>${esc(m.dose || '請依藥袋顆數服用')}</span>
-              ${m.note ? `<span style="color:#7A3200;margin-top:6px;font-weight:700">注意事項：${esc(cleanZh(m.note) || m.note)}</span>` : ''}
-            </div>`).join('')
+              ${m.note ? `<span style="color:#7A3200;margin-top:6px;font-weight:700">注意事項：${esc(cleanZh(m.note) || '依藥師指導使用')}</span>` : ''}
+            </div>`;
+          }).join('')
             : '<div class="e-med-row"><b>這個時段不用吃藥</b><span>記得多喝溫白開水</span></div>'}
         </div>
         ${curList.length ? (
@@ -3817,6 +4409,37 @@ window.CareEngine = (() => {
             ? `<div class="e-btn done" style="justify-content:center;cursor:default">✓ ${esc(curSlot.label)}的藥吃過了（${esc(doneTime)}）</div>`
             : `<button class="e-btn pri" id="eBtnCheckin" data-slot="${esc(curSlot.key)}" style="justify-content:center">✓ 我吃了（記錄現在時間）</button>`
         ) : ''}
+        ${otherList.length ? `
+          <div class="e-card" style="margin-top:16px">
+            <h2>其他時段用藥（${esc(rem.times?.other || '15:30')}）</h2>
+            ${otherList.map(m => {
+              const cLabel = medZhCat(m);
+              return `
+              <div class="e-med-row">
+                <b>${esc(elderMedName(m.name))}${cLabel ? `（${esc(cLabel)}）` : ''}</b>
+                <span>${esc(m.dose || '請依藥袋或瓶身說明')}</span>
+                ${m.note ? `<span style="color:#7A3200;margin-top:6px;font-weight:700">注意事項：${esc(cleanZh(m.note) || '依說明使用')}</span>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          ${otherDoneTime
+            ? `<div class="e-btn done" style="justify-content:center;cursor:default">✓ 其他時段吃過了（${esc(otherDoneTime)}）</div>`
+            : `<button class="e-btn pri" id="eBtnCheckinOther" style="justify-content:center">✓ 其他時段我吃了</button>`}
+        ` : ''}
+        ${extraSlots.length ? `
+          <div class="e-card" style="margin-top:16px">
+            <h2>家人設定的特別提醒時間</h2>
+            ${extraSlots.map(ex => {
+              const exDone = checkins[ex.id];
+              const exZh = cleanZh(ex.label) || '特別提醒時間';
+              return `
+                <div class="e-med-row">
+                  <b>${esc(exZh)}（${esc(ex.time)}）</b>
+                  <span>${exDone ? `✓ 已經完成（${esc(exDone)}）` : '記得依約定服用或補充'}</span>
+                </div>
+                ${exDone ? '' : `<button class="e-btn" data-echk-extra="${esc(ex.id)}" style="justify-content:center;margin-bottom:10px">✓ 「${esc(exZh)}」我吃了</button>`}`;
+            }).join('')}
+          </div>` : ''}
         <div class="e-grid" style="margin-top:16px">
           <button class="e-btn" data-escreen="home">← 回首頁</button>
         </div>`;
@@ -3849,23 +4472,36 @@ window.CareEngine = (() => {
         <button class="e-btn" data-escreen="home">← 回首頁</button>`;
     }else if (state.elderScreen === 'card'){
       const em = rec.emergencyCard || defaultEmergencyCard(rec.displayName);
+      const live = computeLiveAge(em);
+      const bodyStats = [
+        em.blood ? `血型：${em.blood}` : '',
+        live ? `年齡：${live.age} 歲` : '',
+        em.heightCm ? `身高：${em.heightCm} 公分` : '',
+        em.weightKg ? `體重：${em.weightKg} 公斤` : ''
+      ].filter(Boolean).join(' · ');
       bodyHtml += `
         <div class="e-card" style="border-color:#991B1B;border-width:3px">
           <h2 style="color:#991B1B">救護／醫療緊急資料卡</h2>
-          <div class="e-med-row"><b>姓名與基本資料</b><span>${esc(em.name || rec.displayName)}${em.blood ? ' · ' + esc(em.blood) : ''}</span></div>
+          <div class="e-med-row"><b>姓名與基本資料</b><span>${esc(em.name || rec.displayName)}${bodyStats ? ' · ' + esc(bodyStats) : ''}</span></div>
+          ${em.drugAllergies ? `
           <div class="e-med-row" style="border-color:#C0392B;background:#FFF4F2">
-            <b style="color:#991B1B">過敏紀錄</b>
+            <b style="color:#991B1B">對藥物過敏</b>
+            <span>${esc(em.drugAllergies)}</span>
+          </div>` : ''}
+          <div class="e-med-row" style="border-color:#C0392B;background:#FFF4F2">
+            <b style="color:#991B1B">食物與其他過敏</b>
             <span>${esc(em.allergies || '尚未填寫過敏史')}</span>
           </div>
+          ${em.condition ? `<div class="e-med-row"><b>醫療狀況</b><span>${esc(em.condition)}</span></div>` : ''}
           <div class="e-med-row">
             <b>目前固定服用藥物</b>
             <span>${meds.length ? meds.map(m => {
-              const zhCat = {CCB:'降血壓藥',STATIN:'降血脂藥',WARFARIN:'抗凝血劑',IRON:'鐵劑',TETRA:'抗生素',BISPHOS:'骨鬆藥',DIABETES:'降血糖藥',K_SPARING:'護心或利尿藥',URATE:'痛風藥',TCM_BLOOD:'活血化瘀中藥',TCM_TONIC:'補氣補養中藥',TCM_GENERAL:'一般中藥處方',OTHER:''}[m.category] || '';
+              const zhCat = medZhCat(m);
               const nClean = m.note ? cleanZh(m.note) : '';
-              return `${esc(elderMedName(m.name))}${zhCat ? `（${zhCat}）` : ''}：${esc((m.timing || []).join('、'))}${m.dose ? '，' + esc(m.dose) : ''}${nClean ? '（備註：' + esc(nClean) + '）' : ''}`;
-            }).join('<br>') : '尚未建檔藥物'}</span>
+              return `${esc(elderMedName(m.name))}${zhCat ? `（${esc(zhCat)}）` : ''}：${esc((m.timing || []).join('、'))}${m.dose ? '，' + esc(m.dose) : ''}${nClean ? '（備註：' + esc(nClean) + '）' : ''}`;
+            }).join('<br>') : '尚未建檔藥物'}${em.extraMeds ? `<br>補充用藥：${esc(em.extraMeds)}` : ''}</span>
           </div>
-          ${em.notes ? `<div class="e-med-row"><b>病史與備註</b><span>${esc(em.notes)}</span></div>` : ''}
+          ${em.notes ? `<div class="e-med-row"><b>附註</b><span>${esc(em.notes)}</span></div>` : ''}
           ${em.contactPhone
             ? `<a class="e-btn red" href="tel:${esc(em.contactPhone)}" style="justify-content:center;margin-top:10px">📞 撥打緊急聯絡人：${esc(em.contactName || '家人')} ${esc(em.contactPhone)}</a>`
             : `<div class="e-med-row"><b>緊急聯絡人</b><span>${esc(em.contactName || '尚未填寫聯絡電話')}</span></div>`}
@@ -3933,6 +4569,7 @@ window.CareEngine = (() => {
       </div>`;
 
     bindElderEvents(speechForScreen, nudgeSpeech);
+    checkElderNotifications();
   }
 
   let holdRaf = null;
@@ -3940,17 +4577,34 @@ window.CareEngine = (() => {
     const root = $('#elderShell');
     if (!root) return;
     const spBtn = $('#eBtnSpeak');
-    if (spBtn) spBtn.onclick = () => speakText(speechText, spBtn);
+    if (spBtn) spBtn.onclick = () => { requestMobileNotifyPerm(); speakText(speechText, spBtn); };
     const hearNudge = $('#eBtnHearNudge');
-    if (hearNudge) hearNudge.onclick = () => { playGentleChime(); speakText(nudgeSpeech || speechText, hearNudge); };
+    if (hearNudge) hearNudge.onclick = () => { requestMobileNotifyPerm(); playGentleChime(); speakText(nudgeSpeech || speechText, hearNudge); };
     const ackNudge = $('#eBtnAckNudge');
-    if (ackNudge) ackNudge.onclick = () => ackElderNudge();
+    if (ackNudge) ackNudge.onclick = () => { requestMobileNotifyPerm(); ackElderNudge(); };
+    const pwaBtn = $('#eBtnPwaInstall');
+    if (pwaBtn) pwaBtn.onclick = () => triggerAutoPwaInstall('elder');
+    const notifyBtn = $('#eBtnNotifyPerm');
+    if (notifyBtn) notifyBtn.onclick = async () => {
+      const p = await requestMobileNotifyPerm();
+      if (p === 'granted'){
+        await sendMobileNotification('💊 吃藥通知已開啟', '到點或家人提醒時，這支手機會主動通知您！', '/?role=elder', 'medibite-perm-ok');
+        toast('已開啟手機吃藥提醒通知');
+      }else if (p === 'denied'){
+        toast('手機瀏覽器目前關閉了通知權限，請在設定中開啟通知');
+      }else{
+        toast('已收到設定請求，請點選允許通知');
+      }
+      renderElderShell();
+    };
     const editCardBtn = $('#eBtnEditCard');
     if (editCardBtn) editCardBtn.onclick = () => {
       const rec = getElderSideRecord() || { displayName: '長輩', meds: [], emergencyCard: defaultEmergencyCard() };
+      const isDemo = isDemoFamily();
+      const targetId = isDemo ? (rec.id || getDemoState()?.elderUid || 'demo-elder-wang') : 'self';
       const openEdit = () => openEmViewModal({
-        targetType: 'self',
-        targetId: 'self',
+        targetType: isDemo ? 'elder' : 'self',
+        targetId,
         elderName: rec.displayName,
         meds: rec.meds || [],
         card: rec.emergencyCard || defaultEmergencyCard(rec.displayName)
@@ -3958,7 +4612,7 @@ window.CareEngine = (() => {
       if (rec && rec.pinHash){
         openPinModalForAction({
           title: '輸入 4 位數密碼才可修改醫療卡',
-          sub: isDemoFamily() ? '請輸入照顧者設定的 4 位數密碼（示範家庭預設密碼為 1234）' : '為避免誤改重要醫療紀錄，請輸入 4 位數密碼。',
+          sub: isDemo ? '請輸入照顧者設定的 4 位數密碼（示範家庭預設密碼為 1234）' : '為避免誤改重要醫療紀錄，請輸入 4 位數密碼。',
           allowBypass: false,
           onSuccess: openEdit
         });
@@ -3969,7 +4623,13 @@ window.CareEngine = (() => {
       renderElderShell();
     });
     const chk = $('#eBtnCheckin');
-    if (chk) chk.onclick = () => markElderCheckin(chk.dataset.slot);
+    if (chk) chk.onclick = () => { requestMobileNotifyPerm(); markElderCheckin(chk.dataset.slot); };
+    const chkOther = $('#eBtnCheckinOther');
+    if (chkOther) chkOther.onclick = () => { requestMobileNotifyPerm(); markElderCheckin(OTHER_SLOT.key); };
+    root.querySelectorAll('[data-echk-extra]').forEach(b => b.onclick = () => {
+      requestMobileNotifyPerm();
+      markElderCheckin(b.dataset.echkExtra);
+    });
     const fInput = $('#eFoodFile');
     if (fInput) fInput.onchange = e => {
       const f = e.target.files[0]; if (f) runElderFoodCheck(URL.createObjectURL(f), '');
@@ -4086,10 +4746,13 @@ window.CareEngine = (() => {
     const meds = elder.meds || [];
     const rem = getElderReminders(elder);
     let overdueCount = 0;
-    const slots = SLOTS.map(s => {
+    const baseSlots = meds.some(m => (m.timing || []).includes('其他時段'))
+      ? [...SLOTS, OTHER_SLOT]
+      : SLOTS;
+    const slots = baseSlots.map(s => {
       const sMeds = slotMeds(s, meds);
-      const dueStr = rem.times[s.key] || '09:00';
-      const dueMins = parseHHMM(dueStr, DUE_MINS[s.key]);
+      const dueStr = rem.times?.[s.key] || (s.key === 'other' ? '15:30' : '09:00');
+      const dueMins = parseHHMM(dueStr, DUE_MINS[s.key] ?? 930);
       if (!sMeds.length) return { slot: s, status: 'empty', text: '無須服藥', dueStr };
       const done = checkins?.[s.key];
       if (done) return { slot: s, status: 'green', text: `已吃 ${done}`, dueStr };
@@ -4101,6 +4764,22 @@ window.CareEngine = (() => {
       }
       return { slot: s, status: 'gray', text: nowMins >= dueMins ? '待打卡' : `時間未到（${dueStr}）`, dueStr };
     });
+    for (const ex of (rem.extras || [])){
+      if (!ex?.id || !ex?.time) continue;
+      const dueMins = parseHHMM(ex.time, 930);
+      const done = checkins?.[ex.id];
+      const slot = { key: ex.id, label: ex.label || '自訂時間', icon: 'pill', times: [] };
+      if (done){
+        slots.push({ slot, status: 'green', text: `已吃 ${done}`, dueStr: ex.time });
+      }else if (!rem.enabled){
+        slots.push({ slot, status: 'gray', text: '提醒已暫停', dueStr: ex.time });
+      }else if (nowMins - dueMins >= 60){
+        overdueCount++;
+        slots.push({ slot, status: 'red', text: '逾時＞60分未打卡', dueStr: ex.time });
+      }else{
+        slots.push({ slot, status: 'gray', text: nowMins >= dueMins ? '待打卡' : `時間未到（${ex.time}）`, dueStr: ex.time });
+      }
+    }
     return { overdueCount, slots };
   }
 
@@ -4108,16 +4787,37 @@ window.CareEngine = (() => {
     const sel = $('#activeTargetSel');
     if (!sel) return;
     const elders = getBoundEldersList();
-    const opts = [`<option value="self">我自己（${isElderCloudBound() ? '同步中' : '訪客／本機資料'}）</option>`]
+    const opts = [`<option value="self">我自己（${isElderCloudBound() ? '個人同步中' : '僅本人本機／不混入長輩'}）</option>`]
       .concat(elders.map(e => `<option value="${esc(e.id)}">長輩：${esc(e.doc.displayName)}（會即時同步給長輩）</option>`));
     sel.innerHTML = opts.join('');
     if (!elders.some(e => e.id === state.selectedTarget)) state.selectedTarget = 'self';
     sel.value = state.selectedTarget;
+    const isElder = state.selectedTarget !== 'self';
     const targetName = elders.find(e => e.id === state.selectedTarget)?.doc?.displayName;
+    const banner = $('#targetBanner');
+    if (banner){
+      banner.classList.toggle('is-elder', isElder);
+      banner.classList.toggle('is-self', !isElder);
+    }
+    if ($('#btnTargetSelf')){
+      $('#btnTargetSelf').classList.toggle('pri', !isElder);
+    }
+    if ($('#schedTabLabel')){
+      $('#schedTabLabel').textContent = isElder ? `${targetName || '長輩'}的大字藥表` : '我的大字藥表';
+    }
     $('#targetSyncNote').textContent = targetName
-      ? `正在幫「${targetName}」建檔或編輯，按儲存後長輩端會立刻更新！`
-      : (isElderCloudBound() ? '目前編修個人資料，會同步給已同意的家人。' : '目前為訪客即用模式，資料存在這台裝置；藥袋與食物照片絕不上傳。');
+      ? `正在幫長輩「${targetName}」建檔藥品／保健品／提醒（與您自己的用藥完全分開），儲存後長輩手機立即更新！`
+      : (isElderCloudBound() ? '目前管理您自己的藥品、類別與提醒，與家中其他長輩完全分開不混淆。' : '目前管理您自己的藥品與吃藥提醒，完全獨立保存於本人資料，不會與長輩端混淆。');
   }
+  if ($('#btnTargetSelf')) $('#btnTargetSelf').onclick = () => {
+    state.selectedTarget = 'self';
+    store.set('medibite-selected-target', 'self');
+    refreshAllViews();
+    toast('已切換回「我自己的用藥與提醒」（與長輩資料完全分開）');
+  };
+  if ($('#btnOpenElderRemFromTab2')) $('#btnOpenElderRemFromTab2').onclick = () => {
+    if (state.selectedTarget && state.selectedTarget !== 'self') openCaregiverReminderModal(state.selectedTarget);
+  };
 
   function renderFamilyTab(){
     renderTargetSelect();
@@ -4173,7 +4873,7 @@ window.CareEngine = (() => {
         const nd = new Date(nudge.atMs);
         const nh = `${String(nd.getHours()).padStart(2,'0')}:${String(nd.getMinutes()).padStart(2,'0')}`;
         const acked = nudge.ackAtMs && nudge.ackAtMs >= nudge.atMs;
-        nudgeStatusHtml = `<div class="hint" style="margin:6px 0 0;color:${acked ? 'var(--green)' : '#7A4A05'};font-weight:700">${acked ? `✓ 已收到長輩確認（${nh} 發送的提醒）` : `🔔 已於 ${nh} 發送提醒吃藥，等待長輩確認`}</div>`;
+        nudgeStatusHtml = `<div class="hint" style="margin:6px 0 0;color:${acked ? 'var(--green)' : '#7A4A05'};font-weight:700">${acked ? `✓ 已收到長輩確認（${nh} 發送的提醒）` : `🔔 已於 ${nh} 發送手機通知提醒吃藥，等待長輩確認`}</div>`;
       }
       const sharesHtml = (shares || []).slice(0, 4).map(sh => {
         const lightColor = sh.level === 'red' ? 'red' : sh.level === 'amber' ? 'yellow' : 'green';
@@ -4190,13 +4890,13 @@ window.CareEngine = (() => {
           <div class="row" style="justify-content:space-between">
             <div>
               <h3 style="margin:0;font-size:21px">${esc(d.displayName)}</h3>
-              <div class="hint" style="margin:2px 0 0">目前用藥 ${d.meds?.length || 0} 種 · 提醒${rem.enabled ? '已開啟' : '已暫停'}${d.emergencyCard?.contactPhone ? ' · 緊急聯絡 ' + esc(d.emergencyCard.contactPhone) : ''}</div>
+              <div class="hint" style="margin:2px 0 0">目前用藥 ${d.meds?.length || 0} 種 · 手機提醒${rem.enabled ? '已開啟' : '已暫停'}${d.emergencyCard?.contactPhone ? ' · 緊急聯絡 ' + esc(d.emergencyCard.contactPhone) : ''}</div>
             </div>
             <div class="row">
               <button class="btn sm pri" data-care-meds="${esc(id)}">替他建檔藥袋</button>
               <button class="btn sm" data-care-card="${esc(id)}">緊急醫療卡（可編輯）</button>
-              <button class="btn sm" data-care-rem="${esc(id)}">⏰ 設定提醒</button>
-              <button class="btn sm" style="border-color:var(--amber);background:var(--amber-bg);color:#7A4A05" data-care-nudge="${esc(id)}">🔔 點此提醒吃藥</button>
+              <button class="btn sm" data-care-rem="${esc(id)}">⏰ 設定提醒（含其他時段）</button>
+              <button class="btn sm" style="border-color:var(--amber);background:var(--amber-bg);color:#7A4A05" data-care-nudge="${esc(id)}">🔔 點此提醒吃藥（手機通知）</button>
               <button class="btn sm" data-care-pin="${esc(id)}">重設密碼</button>
               <button class="btn sm danger" data-care-unlink="${esc(id)}">解除綁定</button>
             </div>
@@ -4518,21 +5218,22 @@ window.CareEngine = (() => {
   if ($('#btnTestSelfReminder')) $('#btnTestSelfReminder').onclick = async () => {
     playGentleChime();
     let permNote = '';
-    if ('Notification' in window){
-      try{
-        if (Notification.permission === 'default'){
-          const p = await Notification.requestPermission();
-          permNote = p === 'granted' ? '（已取得系統通知權限）' : '';
-        }else if (Notification.permission === 'granted'){
-          new Notification('MediBite 吃藥提醒測試', { body: '吃藥提醒正常運作中，記得配溫白開水！' });
-          permNote = '（已送出桌面／手機通知）';
-        }
-      }catch{}
-    }
+    const perm = await requestMobileNotifyPerm();
     const curSlot = getCurrentSlot();
+    if (perm === 'granted'){
+      const sent = await sendMobileNotification(
+        `💊 MediBite 我自己的吃藥提醒測試｜${curSlot.label}`,
+        '手機系統通知與提示音正常運作中，記得配溫白開水！',
+        '/?role=caregiver',
+        'medibite-self-test-' + Date.now()
+      );
+      permNote = sent ? '（已發送手機系統通知）' : '（已取得系統通知權限）';
+    }else if (perm === 'denied'){
+      permNote = '（瀏覽器通知權限已封鎖，可按下方 .ics 匯入行事曆鬧鐘）';
+    }
     _activeBannerSlotKey = curSlot.key;
     if ($('#selfRemBannerTitle')) $('#selfRemBannerTitle').textContent = `⏰ 提醒測試｜${curSlot.label}吃藥時間到囉！`;
-    if ($('#selfRemBannerSub')) $('#selfRemBannerSub').textContent = '上方音效＋橫幅已就緒；勾選「啟用吃藥時間提醒」後會依時間自動跳出。';
+    if ($('#selfRemBannerSub')) $('#selfRemBannerSub').textContent = '上方音效＋橫幅已就緒；勾選「啟用吃藥時間提醒」後會依時段自動跳出通知。';
     $('#selfReminderBanner')?.classList.add('on');
     toast('🔔 已播放提示音效並顯示提醒橫幅' + permNote);
   };
@@ -4548,12 +5249,12 @@ window.CareEngine = (() => {
     toast('已暫時收起這次提醒');
   };
 
-  // ---- 加到主畫面（PWA 長輩版 / 家人版雙獨立入口） ----
+  // ---- 加到主畫面（自動呼叫系統安裝視窗 + 長輩版／家人版雙獨立入口） ----
   let _deferredPwaPrompt = null;
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     _deferredPwaPrompt = e;
-    if ($('#btnNativePwaInstall')) $('#btnNativePwaInstall').style.display = '';
+    if ($('#btnNativePwaInstall')) $('#btnNativePwaInstall').textContent = '📲 立即自動加到目前裝置主畫面';
   });
   function buildPwaRoleUrl(role){
     try{
@@ -4572,43 +5273,78 @@ window.CareEngine = (() => {
     catch{ const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     toast(`已複製「${label}」專屬網址，貼到對方手機瀏覽器再加入主畫面即可！`);
   }
+  async function triggerAutoPwaInstall(preferredRole = ''){
+    if (preferredRole === 'elder' || preferredRole === 'caregiver'){
+      updatePwaContext(preferredRole);
+    }
+    if (_deferredPwaPrompt){
+      try{
+        _deferredPwaPrompt.prompt();
+        const choice = await _deferredPwaPrompt.userChoice;
+        _deferredPwaPrompt = null;
+        if (choice && choice.outcome === 'accepted'){
+          $('#pwaModal')?.classList.remove('on');
+          toast('🎉 已自動將應用程式加入主畫面！');
+          return true;
+        }
+      }catch{}
+      _deferredPwaPrompt = null;
+    }
+    openPwaModal(preferredRole);
+    const st = $('#pwaAutoStatus');
+    if (st){
+      const isIOS = isIOSDevice();
+      const isStandalone = window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator.standalone === true;
+      if (isStandalone){
+        st.textContent = '目前已經在主畫面獨立模式中使用；若要建立另一位家人的桌面圖示，可複製下方專屬網址傳到對方手機！';
+      }else if (isIOS){
+        st.textContent = 'iPhone／iPad 的 Safari 不允許網頁直接靜默寫入桌面，請點 Safari 底部「分享（方框＋向上箭頭）→ 加入主畫面」（已自動切換成專屬入口網址）！';
+      }else{
+        st.textContent = '若系統安裝彈窗未自動跳出（可能已安裝過或不支援自動喚起），請點擊瀏覽器右上角「⋮」→「加到主畫面」或「安裝應用程式」。';
+      }
+    }
+    return false;
+  }
   function openPwaModal(focusRole = ''){
     const isIOS = isIOSDevice();
     const isAndroid = /Android/i.test(navigator.userAgent || '');
     const stepsHtml = isIOS
-      ? '<b>iPhone／iPad（Safari）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>先按上方「切到此入口」，讓網址列帶有 <code>?role=elder</code>（長輩）或 <code>?role=caregiver</code>（家人）。</li><li>點擊 Safari 底部工具列的 <b>分享按鈕（方框＋向上箭頭）</b>。</li><li>往下滑選擇 <b>「加入主畫面」</b> → 右上角按「新增」，桌面圖示即獨立可用且免登入！</li></ol>'
+      ? '<b>iPhone／iPad（Safari）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>先按下方「切到長輩版／家人版」，讓網址列帶有 <code>?role=elder</code>（長輩）或 <code>?role=caregiver</code>（家人）。</li><li>點擊 Safari 底部工具列的 <b>分享按鈕（方框＋向上箭頭）</b>。</li><li>往下滑選擇 <b>「加入主畫面」</b> → 右上角按「新增」，桌面圖示即獨立可用且免登入！</li></ol>'
       : isAndroid
-        ? '<b>Android（Chrome／Edge）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>先按上方「切到此入口」（或點下方一鍵安裝按鈕）。</li><li>點擊右上角 <b>「⋮」選單</b> → 選擇 <b>「安裝應用程式」</b> 或 <b>「加到主畫面」</b>。</li><li>長輩與家人可分別釘選成獨立捷徑，打開即免註冊訪客使用。</li></ol>'
-        : '<b>電腦（Chrome／Edge）或雙機設定步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>若要用這台電腦直接當管理端，按瀏覽器網址列右側的「安裝」圖示即可釘選為桌面 App。</li><li>若要替長輩或家人手機安裝，直接按下方<b>「複製長輩版／家人版網址」</b>傳到 LINE，在該手機打開後加入主畫面。</li></ol>';
+        ? '<b>Android（Chrome／Edge）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>點上方 <b>「自動加到目前裝置主畫面」</b> 會直接叫出系統安裝視窗。</li><li>若系統未跳出彈窗，點右上角 <b>「⋮」選單</b> → 選擇 <b>「加到主畫面」</b> 或 <b>「安裝應用程式」</b>。</li><li>長輩與家人可分別釘選成獨立捷徑，打開即免註冊訪客使用。</li></ol>'
+        : '<b>電腦（Chrome／Edge）或雙機設定步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>點上方 <b>「自動加到目前裝置主畫面」</b>，或按瀏覽器網址列右側「安裝」圖示即可釘選為獨立視窗。</li><li>若要替長輩或家人手機安裝，直接按下方<b>「複製長輩版／家人版網址」</b>傳到 LINE，打開即自動切換對應捷徑設定。</li></ol>';
     if ($('#pwaInstallSteps')) $('#pwaInstallSteps').innerHTML = stepsHtml;
-    if (focusRole === 'elder' && $('#pwaElderDesc')) $('#pwaElderDesc').innerHTML = '<b style="color:#1E5638">👉 建議點左邊按鈕切換為長輩入口，再按手機「加入主畫面」。</b>';
+    if ($('#pwaAutoStatus')){
+      $('#pwaAutoStatus').textContent = _deferredPwaPrompt
+        ? '這台裝置支援單鍵自動安裝！點上方按鈕即可呼叫系統「加入主畫面」確認框。'
+        : '點擊上方按鈕可自動嘗試呼叫安裝視窗；若瀏覽器尚未提供一鍵彈窗，請依下方圖解一步加入桌面。';
+    }
+    if (focusRole === 'elder' && $('#pwaElderDesc')) $('#pwaElderDesc').innerHTML = '<b style="color:#1E5638">👉 建議點左邊按鈕切換為長輩入口，再點瀏覽器「加入主畫面」。</b>';
     $('#pwaModal')?.classList.add('on');
   }
-  if ($('#btnPwaGuide')) $('#btnPwaGuide').onclick = () => openPwaModal('');
-  if ($('#btnRolePwaGuide')) $('#btnRolePwaGuide').onclick = () => openPwaModal('');
+  if ($('#btnPwaGuide')) $('#btnPwaGuide').onclick = () => triggerAutoPwaInstall('');
+  if ($('#btnRolePwaGuide')) $('#btnRolePwaGuide').onclick = () => triggerAutoPwaInstall('');
   $$('[data-open-pwa]').forEach(b => b.onclick = () => openPwaModal(b.dataset.openPwa));
   if ($('#pwaClose')) $('#pwaClose').onclick = () => $('#pwaModal').classList.remove('on');
   if ($('#pwaModal')) $('#pwaModal').onclick = e => { if (e.target.id === 'pwaModal') $('#pwaModal').classList.remove('on'); };
-  if ($('#btnPwaSwitchElder')) $('#btnPwaSwitchElder').onclick = () => {
+  if ($('#btnPwaSwitchElder')) $('#btnPwaSwitchElder').onclick = async () => {
     if (isDemoFamily()) stopDemoFamily();
     setRole('elder');
     $('#pwaModal')?.classList.remove('on');
-    toast('已切至長輩專屬入口（?role=elder），現在可點瀏覽器「加入主畫面」！');
+    toast('已切至長輩專屬入口（?role=elder），準備加入主畫面！');
+    if (_deferredPwaPrompt) await triggerAutoPwaInstall('elder');
   };
-  if ($('#btnPwaSwitchCg')) $('#btnPwaSwitchCg').onclick = () => {
+  if ($('#btnPwaSwitchCg')) $('#btnPwaSwitchCg').onclick = async () => {
     if (isDemoFamily()) stopDemoFamily();
     setRole('caregiver');
     $('#pwaModal')?.classList.remove('on');
-    toast('已切至家人照顧專屬入口（?role=caregiver），現在可點瀏覽器「加入主畫面」！');
+    toast('已切至家人照顧專屬入口（?role=caregiver），準備加入主畫面！');
+    if (_deferredPwaPrompt) await triggerAutoPwaInstall('caregiver');
   };
   if ($('#btnPwaCopyElder')) $('#btnPwaCopyElder').onclick = () => copyPwaUrl('elder', '長輩簡單版');
   if ($('#btnPwaCopyCg')) $('#btnPwaCopyCg').onclick = () => copyPwaUrl('caregiver', '家人照顧版');
   if ($('#btnNativePwaInstall')) $('#btnNativePwaInstall').onclick = async () => {
-    if (!_deferredPwaPrompt) return;
-    _deferredPwaPrompt.prompt();
-    try{ await _deferredPwaPrompt.userChoice; }catch{}
-    _deferredPwaPrompt = null;
-    $('#btnNativePwaInstall').style.display = 'none';
+    await triggerAutoPwaInstall(state.role === 'elder' ? 'elder' : 'caregiver');
   };
 
   $('#pickElder').onclick = () => setRole('elder');
@@ -4656,7 +5392,8 @@ window.CareEngine = (() => {
       if (isDemoFamily() && !getDemoState()) store.set(DEMO_KEY, await buildInitialDemoState());
       refreshAllViews();
       tickSelfReminders();
-      setInterval(tickSelfReminders, 30000);
+      checkElderNotifications();
+      setInterval(() => { tickSelfReminders(); checkElderNotifications(); }, 20000);
     },
     reinitFirebase: initFirebase,
     isDemoFamily,
@@ -4674,6 +5411,8 @@ window.CareEngine = (() => {
     syncCondsToCloud,
     getActiveRemoteConds,
     openPwaModal,
+    triggerAutoPwaInstall,
+    checkElderNotifications,
     setRole,
     _state: state,
     _sha256Hex: sha256Hex,
