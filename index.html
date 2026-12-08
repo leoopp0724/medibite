@@ -1481,19 +1481,22 @@ function speakZhTW(text, btn){
       }
       if (mySeq !== _speakSeq) return;
       if (decoded){
-        if (ac.state !== 'running') await ac.resume().catch(() => {});
+        if (ac.state !== 'running') await Promise.race([ac.resume().catch(() => {}), sleep(180)]);
+        if (mySeq !== _speakSeq) return;
         const src = ac.createBufferSource();
         src.buffer = decoded;
         src.playbackRate.value = 0.92;
         src.connect(ac.destination);
         _ttsSource = src;
         if (btn) btn.textContent = '🔊 正在唸給您聽…';
-        src.onended = () => {
+        const endCleanup = () => {
           if (mySeq === _speakSeq){
             _ttsSource = null;
             restoreSpeakBtn();
           }
         };
+        src.onended = endCleanup;
+        setTimeout(endCleanup, Math.ceil(((decoded.duration || 6) / 0.92) * 1000) + 1000);
         src.start(0);
       }else if (rawBytes && _ttsBridge){
         const blobUrl = URL.createObjectURL(new Blob([rawBytes], { type: 'audio/mpeg' }));
