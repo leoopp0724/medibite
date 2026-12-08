@@ -1934,16 +1934,48 @@ window.CareEngine = (() => {
   }
 
   // ---- 綁定流程（10 分鐘單次代碼 + 長輩按同意才生效） ----
+  async function getServerNowMs(){
+    try{
+      const r = await fetch(location.pathname || '/', { method: 'HEAD', cache: 'no-store' });
+      const dh = r.headers.get('date');
+      if (dh){ const ms = Date.parse(dh); if (!Number.isNaN(ms)) return ms; }
+    }catch{}
+    return Date.now();
+  }
+
+  async function ensureCloudReady(){
+    if (!getFirebaseConfig()) return false;
+    if (!state.fb) await initFirebase();
+    if (!state.fb) return false;
+    if (!state.user) await signInAnonSilent();
+    return !!state.user;
+  }
+
   async function generateLinkCode(){
+    state.linkError = '';
     if (!isDemoFamily()){
-      if (!getFirebaseConfig()){ toast('請先設定 Firebase 或使用示範家庭'); return; }
-      if (!state.user) await signInAnonSilent();
-      if (!state.user){ toast('雲端登入失敗，無法產生連結碼'); return; }
+      if (!getFirebaseConfig()){
+        state.linkError = '目前尚未設定家庭雲端，請改由一般畫面開啟示範家庭試用。';
+        toast('請先設定家庭雲端或使用示範家庭');
+        renderElderShell();
+        return;
+      }
+      state.linkLoading = true;
+      renderElderShell();
+      const ready = await ensureCloudReady();
+      if (!ready){
+        state.linkLoading = false;
+        state.linkError = '連不上家庭雲端服務，請檢查網路連線或確認系統已開啟匿名登入後再試一次。';
+        toast('雲端連線失敗');
+        renderElderShell();
+        return;
+      }
     }
     const elderRec = getElderSideRecord();
-    const elderName = elderRec?.displayName || '長輩';
-    const expiresAtMs = Date.now() + 10 * 60 * 1000;
-    let createdCode = '';
+    const elderName = (elderRec?.displayName || '長輩').slice(0, 40);
+    const baseNow = isDemoFamily() ? Date.now() : await getServerNowMs();
+    const expiresAtMs = baseNow + 10 * 60 * 1000;
+    let createdCode = '', lastErr = null;
     for (let tries = 0; tries < 5; tries++){
       const code = String(Math.floor(100000 + Math.random() * 900000));
       if (isDemoFamily()){
@@ -1973,10 +2005,14 @@ window.CareEngine = (() => {
           store.set('medibite-active-code', state.activeLinkCode);
           watchActiveLinkCode(code);
           break;
-        }catch{}
+        }catch(err){ lastErr = err; console.warn('generateLinkCode error:', err); }
       }
     }
-    if (!createdCode) toast('產生代碼失敗，請再試一次');
+    state.linkLoading = false;
+    if (!createdCode){
+      state.linkError = '產生連結碼失敗，請確認網路順暢及雲端規則已發布後再點一次。';
+      toast('產生代碼失敗：' + (lastErr?.code || '請再試一次'));
+    }
     renderElderShell();
   }
 
@@ -1990,7 +2026,7 @@ window.CareEngine = (() => {
       state.activeLinkDoc = d;
       if (d.used){ state.activeLinkCode = null; store.del('medibite-active-code'); }
       renderElderShell();
-    }, () => {});
+    }, err => { console.warn('watchActiveLinkCode error:', err); });
   }
 
   async function resolveConsent(approve){
@@ -2014,49 +2050,66 @@ window.CareEngine = (() => {
       return;
     }
     if (!isCloudReady()) return;
-    const { doc, getDoc, writeBatch, serverTimestamp, arrayUnion } = state.fb.fs;
-    const codeRef = doc(state.fb.db, 'linkCodes', info.code);
-    const snap = await getDoc(codeRef);
-    if (!snap.exists() || snap.data().used){ toast('這個連結碼已經失效了'); state.activeLinkCode = null; store.del('medibite-active-code'); renderElderShell(); return; }
-    const d = snap.data();
-    const batch = writeBatch(state.fb.db);
-    batch.update(codeRef, { used: true, rejected: !approve, resolvedAt: serverTimestamp() });
-    if (approve && d.pendingCaregiverUid){
-      const elderRef = doc(state.fb.db, 'elders', state.user.uid);
-      const localMeds = store.get('medibite-meds', []);
-      const existingCard = store.get('medibite-emergency', defaultEmergencyCard(d.elderName));
-      const baseData = state.myElderDoc ? {
-        caregivers: arrayUnion(d.pendingCaregiverUid),
-        [`caregiverProfiles.${d.pendingCaregiverUid}`]: d.pendingCaregiverName || '家人',
-        pinHash: d.pinHash,
-        updatedAt: serverTimestamp()
-      } : {
-        displayName: existingCard.name || d.elderName || '長輩',
-        meds: localMeds,
-        emergencyCard: existingCard,
-        caregivers: [d.pendingCaregiverUid],
-        caregiverProfiles: { [d.pendingCaregiverUid]: d.pendingCaregiverName || '家人' },
-        pinHash: d.pinHash,
-        conds: store.get('medibite-conds', []),
-        updatedAt: serverTimestamp()
-      };
-      batch.set(elderRef, baseData, { merge: true });
-    }
-    await batch.commit();
-    // 綁定生效後，將今天本機已有的打卡同步到雲端（僅限非照片文字資料）
-    if (approve){
-      const tk = todayKey();
-      const localCheckins = (store.get('medibite-checkins', {}))[tk];
-      if (localCheckins && Object.keys(localCheckins).length){
-        const { doc: d2, setDoc, serverTimestamp: st2 } = state.fb.fs;
-        await setDoc(d2(state.fb.db, 'elders', state.user.uid, 'checkins', tk), { ...localCheckins, updatedAt: st2() }, { merge: true });
+    try{
+      const { doc, getDoc, writeBatch, serverTimestamp, arrayUnion } = state.fb.fs;
+      const codeRef = doc(state.fb.db, 'linkCodes', info.code);
+      const snap = await getDoc(codeRef);
+      if (!snap.exists() || snap.data().used){
+        toast('這個連結碼已經失效了'); state.activeLinkCode = null; store.del('medibite-active-code'); renderElderShell(); return;
       }
-      watchElderOwnCloud();
+      const d = snap.data();
+      const batch = writeBatch(state.fb.db);
+      batch.update(codeRef, { used: true, rejected: !approve, resolvedAt: serverTimestamp() });
+      const elderRef = doc(state.fb.db, 'elders', state.user.uid);
+      if (approve && d.pendingCaregiverUid){
+        const localMeds = store.get('medibite-meds', []);
+        const existingCard = store.get('medibite-emergency', defaultEmergencyCard(d.elderName));
+        const safeName = String(existingCard.name || d.elderName || '長輩').trim().slice(0, 40) || '長輩';
+        const baseData = state.myElderDoc ? {
+          caregivers: arrayUnion(d.pendingCaregiverUid),
+          [`caregiverProfiles.${d.pendingCaregiverUid}`]: String(d.pendingCaregiverName || '家人').slice(0, 40),
+          pinHash: d.pinHash,
+          updatedAt: serverTimestamp()
+        } : {
+          displayName: safeName,
+          meds: localMeds,
+          emergencyCard: existingCard,
+          caregivers: [d.pendingCaregiverUid],
+          caregiverProfiles: { [d.pendingCaregiverUid]: String(d.pendingCaregiverName || '家人').slice(0, 40) },
+          pinHash: d.pinHash,
+          conds: store.get('medibite-conds', []),
+          updatedAt: serverTimestamp()
+        };
+        batch.set(elderRef, baseData, { merge: true });
+      }
+      await batch.commit();
+      if (approve){
+        const tk = todayKey();
+        const localCheckins = (store.get('medibite-checkins', {}))[tk];
+        if (localCheckins && Object.keys(localCheckins).length){
+          const { doc: d2, setDoc, serverTimestamp: st2 } = state.fb.fs;
+          await setDoc(d2(state.fb.db, 'elders', state.user.uid, 'checkins', tk), { ...localCheckins, updatedAt: st2() }, { merge: true });
+        }
+        const refreshed = await getDoc(elderRef).catch(() => null);
+        if (refreshed && refreshed.exists()) state.myElderDoc = refreshed.data();
+        watchElderOwnCloud();
+      }
+      state.activeLinkCode = null; state.activeLinkDoc = null; state.linkError = '';
+      store.del('medibite-active-code');
+      toast(approve ? '已同意連結，資料開始同步給家人' : '已拒絕申請，沒有人能看您的資料');
+    }catch(err){
+      console.warn('resolveConsent error:', err);
+      state.linkError = '確認連結時發生錯誤，請稍後再按一次。';
+      toast('同意失敗：' + (err?.code || '請再試一次'));
     }
-    state.activeLinkCode = null; state.activeLinkDoc = null;
-    store.del('medibite-active-code');
-    toast(approve ? '已同意連結，資料開始同步給家人' : '已拒絕申請，沒有人能看您的資料');
     renderElderShell();
+  }
+
+  function setBindMsg(msg, isErr = false){
+    const el = $('#bindWaitMsg'); if (!el) return;
+    el.textContent = msg;
+    el.style.color = isErr ? 'var(--red)' : 'var(--green)';
+    el.style.fontWeight = '700';
   }
 
   async function submitCaregiverBind(){
@@ -2064,44 +2117,56 @@ window.CareEngine = (() => {
     const cname = $('#caregiverNameInput').value.trim();
     const pin = $('#bindPinInput').value.trim();
     const consent = $('#bindConsentCheck').checked;
-    if (!/^\d{6}$/.test(code)){ toast('請輸入 6 位數字連結碼'); return; }
-    if (!cname){ toast('請填寫您的稱呼（會顯示給長輩確認）'); return; }
-    if (!/^\d{4}$/.test(pin)){ toast('請設定 4 位數字密碼（用於切換模式）'); return; }
-    if (!consent){ toast('請先勾選並確認向長輩說明同步項目'); return; }
+    if (!/^\d{6}$/.test(code)){ setBindMsg('請輸入長輩畫面上的 6 位數字連結碼', true); toast('請輸入 6 位數字連結碼'); return; }
+    if (!cname){ setBindMsg('請先填寫您的稱呼（會顯示在長輩確認畫面）', true); toast('請填寫您的稱呼'); return; }
+    if (!/^\d{4}$/.test(pin)){ setBindMsg('請設定 4 位數字密碼（用於切換模式）', true); toast('請設定 4 位數字密碼'); return; }
+    if (!consent){ setBindMsg('請先勾選「我已向長輩說明同步項目並確認取得同意」', true); toast('請先勾選確認同意欄'); return; }
 
     const pinHash = await sha256Hex(pin);
     if (isDemoFamily()){
       const ds = getDemoState();
       const lc = ds.linkCodes[code];
-      if (!lc){ $('#bindWaitMsg').textContent = '找不到此代碼'; toast('找不到此連結碼'); return; }
-      if (lc.used){ $('#bindWaitMsg').textContent = '此代碼已被使用過，無法重複兌換'; toast('代碼已使用'); return; }
-      if (lc.expiresAtMs <= Date.now()){ $('#bindWaitMsg').textContent = '此代碼已超過 10 分鐘過期，無法兌換'; toast('代碼已過期'); return; }
+      if (!lc){ setBindMsg('找不到此代碼，請確認長輩端「家人連結」已按產生連結碼', true); return; }
+      if (lc.used){ setBindMsg('此代碼已被使用過，無法重複兌換', true); return; }
+      if (lc.expiresAtMs <= Date.now()){ setBindMsg('此代碼已超過 10 分鐘過期，無法兌換', true); return; }
       lc.pendingCaregiverUid = ds.caregiverUid;
       lc.pendingCaregiverName = cname;
       lc.pinHash = pinHash;
-      $('#bindWaitMsg').textContent = '已送出申請，請長輩在左邊／長輩機按下「同意」…';
+      setBindMsg('已送出申請！請長輩在畫面點選「✓ 同意他照顧我」…', false);
       saveDemoState(ds);
       return;
     }
 
-    if (!getFirebaseConfig()){ toast('請先設定 Firebase 或啟用示範家庭'); return; }
-    if (!state.user) await signInAnonSilent();
-    if (!state.user){ toast('請先登入雲端帳號'); return; }
+    if (!getFirebaseConfig()){ setBindMsg('尚未設定 Firebase，請改用「載入示範家庭」體驗', true); return; }
+    const btn = $('#btnSubmitBind');
+    if (btn) btn.disabled = true;
+    setBindMsg('正在連線雲端並送出申請，請稍候…', false);
 
-    const { doc, getDoc, updateDoc, setDoc, onSnapshot, arrayUnion, serverTimestamp } = state.fb.fs;
-    const codeRef = doc(state.fb.db, 'linkCodes', code);
     try{
+      const ready = await ensureCloudReady();
+      if (!ready){
+        setBindMsg('無法登入 Firebase 雲端（請確認網路順暢，或按上方「快速匿名登入」）', true);
+        return;
+      }
+      const { doc, getDoc, updateDoc, setDoc, onSnapshot, arrayUnion, serverTimestamp } = state.fb.fs;
+      const codeRef = doc(state.fb.db, 'linkCodes', code);
       const snap = await getDoc(codeRef);
-      if (!snap.exists()){ $('#bindWaitMsg').textContent = '代碼不存在或已失效'; toast('找不到這個連結碼'); return; }
+      if (!snap.exists()){
+        setBindMsg('找不到此連結碼，可能打錯字、已過期或長輩尚未按「產生 6 位數連結碼」', true);
+        return;
+      }
       const d = snap.data();
-      if (d.elderId === state.user.uid){ toast('不能綁定自己的帳號，請用另一位家人的手機或示範家庭測試'); return; }
+      if (d.elderId === state.user.uid){
+        setBindMsg('注意：同一個瀏覽器視窗會共用同一組帳號，請在「長輩端」改用無痕視窗或另一支手機產生連結碼！', true);
+        return;
+      }
       await updateDoc(codeRef, {
         pendingCaregiverUid: state.user.uid,
-        pendingCaregiverName: cname,
+        pendingCaregiverName: cname.slice(0, 40),
         pinHash,
         requestedAt: serverTimestamp()
       });
-      $('#bindWaitMsg').textContent = '已送出照顧申請！請長輩在手機上點選「同意」…';
+      setBindMsg('已送出照顧申請！請在長輩手機／無痕視窗點選「✓ 同意他照顧我」…', false);
       if (state.pendingBindUnsub) state.pendingBindUnsub();
       state.pendingBindUnsub = onSnapshot(codeRef, async s => {
         if (!s.exists()) return;
@@ -2111,22 +2176,27 @@ window.CareEngine = (() => {
           if (!val.rejected){
             await setDoc(doc(state.fb.db, 'users', state.user.uid), {
               role: 'caregiver',
-              displayName: cname,
+              displayName: cname.slice(0, 40),
               eldersICareFor: arrayUnion(val.elderId),
               updatedAt: serverTimestamp()
             }, { merge: true });
-            $('#bindWaitMsg').textContent = '綁定成功！已開始即時同步長輩用藥與打卡狀態。';
+            setBindMsg('綁定成功！已開始即時同步長輩用藥與打卡狀態。', false);
             $('#bindCodeInput').value = '';
             toast('綁定成功！');
           }else{
-            $('#bindWaitMsg').textContent = '長輩已按「不同意」，這次沒有建立連結。';
+            setBindMsg('長輩按了「不同意」，這次沒有建立連結。', true);
             toast('長輩未同意這次連結');
           }
         }
+      }, err => {
+        setBindMsg(`監聽連結進度失敗（${err?.code || '權限不足'}）`, true);
       });
     }catch(e){
-      $('#bindWaitMsg').textContent = '無法兌換代碼（可能已過期、已被使用或權限不足）';
-      toast('代碼無法兌換：' + (e.message || '權限不足'));
+      console.warn('submitCaregiverBind error:', e);
+      setBindMsg(`無法兌換代碼（${e?.code || e?.message || '請確認代碼是否過期或已使用'}）`, true);
+      toast('代碼無法兌換');
+    }finally{
+      if (btn) btn.disabled = false;
     }
   }
 
@@ -2383,14 +2453,18 @@ window.CareEngine = (() => {
       const cloudNotice = (!isDemoFamily() && !getFirebaseConfig())
         ? '<div class="e-med-row" style="border-color:#9A4D00;background:#FFF4DB"><b>目前還沒連接家庭網路服務</b><span>可以先請家人幫忙設定好雲端，或請家人在一般畫面開啟「示範家庭」馬上試用。</span></div>'
         : '';
+      const errNotice = state.linkError
+        ? `<div class="e-med-row" id="eLinkStatusMsg" style="border-color:#991B1B;background:#FCE8E6;color:#5E100E"><b>提醒</b><span>${esc(state.linkError)}</span></div>`
+        : '';
 
       bodyHtml += `
         <div class="e-card">
           <h2>讓家人一起照顧我</h2>
           <p style="margin:0 0 12px">只有您按「同意」的家人才看得到：用藥表、每日吃藥打卡、緊急醫療卡、您主動傳的食物提醒。藥袋和食物照片永遠不會傳出去。</p>
           ${cloudNotice}
+          ${errNotice}
           ${codeHtml}
-          <button class="e-btn pri" id="eBtnGenCode" style="justify-content:center">${state.activeLinkCode ? '重新產生 6 位數連結碼' : '產生 6 位數連結碼'}</button>
+          <button class="e-btn pri" id="eBtnGenCode" style="justify-content:center" ${state.linkLoading ? 'disabled' : ''}>${state.linkLoading ? '正在連線產生連結碼，請稍候…' : (state.activeLinkCode ? '重新產生 6 位數連結碼' : '產生 6 位數連結碼')}</button>
         </div>
         <div class="e-card">
           <h2>正在照顧我的家人</h2>
@@ -2689,29 +2763,41 @@ window.CareEngine = (() => {
   $('#btnSubmitBind').onclick = submitCaregiverBind;
 
   // ---- Firebase 動態初始化與即時監聽 ----
+  let fbInitPromise = null;
   async function initFirebase(){
-    const cfg = getFirebaseConfig();
-    if (!cfg){ state.fb = null; state.user = null; refreshAllViews(); return; }
-    try{
-      const [fbApp, fbAuth, fbFs] = await Promise.all([
-        import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
-        import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')
-      ]);
-      const existing = fbApp.getApps().find(a => a.name === 'medibite') || fbApp.initializeApp(cfg, 'medibite');
-      const auth = fbAuth.getAuth(existing);
-      const db = fbFs.getFirestore(existing);
-      state.fb = { app: existing, auth, db, fs: fbFs, authFns: fbAuth };
-      fbAuth.onAuthStateChanged(auth, user => {
-        state.user = user;
-        clearCloudListeners();
-        if (user) attachCloudListeners();
-        refreshAllViews();
-      });
-    }catch(e){
-      console.warn('Firebase 載入略過：', e?.message);
-      state.fb = null;
-    }
+    if (fbInitPromise) return fbInitPromise;
+    fbInitPromise = (async () => {
+      const cfg = getFirebaseConfig();
+      if (!cfg){ state.fb = null; state.user = null; refreshAllViews(); return; }
+      try{
+        const [fbApp, fbAuth, fbFs] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')
+        ]);
+        const existing = fbApp.getApps().find(a => a.name === 'medibite') || fbApp.initializeApp(cfg, 'medibite');
+        const auth = fbAuth.getAuth(existing);
+        let db;
+        try{
+          db = fbFs.initializeFirestore(existing, { experimentalAutoDetectLongPolling: true });
+        }catch{
+          db = fbFs.getFirestore(existing);
+        }
+        state.fb = { app: existing, auth, db, fs: fbFs, authFns: fbAuth };
+        fbAuth.onAuthStateChanged(auth, user => {
+          state.user = user;
+          clearCloudListeners();
+          if (user) attachCloudListeners();
+          refreshAllViews();
+        });
+      }catch(e){
+        console.warn('Firebase 載入略過：', e?.message);
+        state.fb = null;
+      }finally{
+        fbInitPromise = null;
+      }
+    })();
+    return fbInitPromise;
   }
 
   function clearCloudListeners(){
@@ -2785,24 +2871,36 @@ window.CareEngine = (() => {
   }
 
   async function signInGoogle(){
+    if (!state.fb) await initFirebase();
     if (!state.fb){ toast('請先於 firebase-config.js 填入專案設定'); return; }
     const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = state.fb.authFns;
     const provider = new GoogleAuthProvider();
     try{ await signInWithPopup(state.fb.auth, provider); toast('Google 登入成功'); }
     catch(e){
       if (e.code === 'auth/popup-blocked') await signInWithRedirect(state.fb.auth, provider);
-      else toast('登入失敗：' + (e.message || e.code));
+      else{
+        if ($('#fbStatusText')) $('#fbStatusText').innerHTML = `<span style="color:var(--red);font-weight:700">Google 登入失敗（${esc(e.code || e.message)}），可先點右側「快速匿名登入」立即使用。</span>`;
+        toast('Google 登入失敗，可先用快速匿名登入');
+      }
     }
   }
   async function signInAnonSilent(){
+    if (!state.fb) await initFirebase();
     if (!state.fb) return null;
     const { signInAnonymously } = state.fb.authFns;
     try{ const res = await signInAnonymously(state.fb.auth); state.user = res.user; return res.user; }
-    catch(e){ toast('匿名登入失敗：' + (e.message || e.code)); return null; }
+    catch(e){
+      if ($('#fbStatusText')) $('#fbStatusText').innerHTML = `<span style="color:var(--red);font-weight:700">匿名登入失敗（${esc(e.code || e.message)}）</span>`;
+      toast('匿名登入失敗：' + (e.code || e.message));
+      return null;
+    }
   }
 
   $('#btnGoogleLogin').onclick = signInGoogle;
-  $('#btnAnonLogin').onclick = async () => { if (!state.fb){ toast('請先填入 Firebase 設定或改用「示範家庭」'); return; } if (await signInAnonSilent()) toast('匿名登入成功'); };
+  $('#btnAnonLogin').onclick = async () => {
+    if (!getFirebaseConfig()){ toast('請先填入 Firebase 設定或改用「示範家庭」'); return; }
+    if (await signInAnonSilent()) toast('匿名登入成功');
+  };
   $('#btnSignOut').onclick = async () => { if (state.fb){ await state.fb.authFns.signOut(state.fb.auth); toast('已登出帳號'); } };
 
   // ---- 示範家庭開關 ----
