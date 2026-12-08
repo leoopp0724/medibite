@@ -345,6 +345,10 @@ body.demo-split .hero{display:none}
         <span>👨‍👩‍👧 我是家人／一般使用者</span>
         <small>替自己或長輩拍藥袋建檔、看每日打卡與飲食提醒</small>
       </button>
+      <button class="role-btn" id="pickDemoFamily" style="border-color:var(--amber);background:var(--amber-bg);color:#5C2D00">
+        <span>🏠 一鍵開啟示範家庭（免登入雙端同步看）</span>
+        <small>上台 Demo 專用：同畫面左右同時展示「王奶奶長輩端 × 照顧者儀表板」</small>
+      </button>
     </div>
     <p style="font-size:15px;color:#7A4A05;margin:0;background:var(--amber-bg);padding:10px 12px;border-radius:10px">
       <b>醫療定位聲明：</b>本系統僅供藥袋資料整理與已知藥食風險提醒，無法取代醫師診斷與藥師諮詢；切勿自行停藥。
@@ -2376,10 +2380,15 @@ window.CareEngine = (() => {
         </div>`).join('')
         : '<div class="e-med-row"><b>目前沒有連結的家人</b><span>資料只存在這支手機裡面</span></div>';
 
+      const cloudNotice = (!isDemoFamily() && !getFirebaseConfig())
+        ? '<div class="e-med-row" style="border-color:#9A4D00;background:#FFF4DB"><b>目前還沒連接家庭網路服務</b><span>可以先請家人幫忙設定好雲端，或請家人在一般畫面開啟「示範家庭」馬上試用。</span></div>'
+        : '';
+
       bodyHtml += `
         <div class="e-card">
           <h2>讓家人一起照顧我</h2>
           <p style="margin:0 0 12px">只有您按「同意」的家人才看得到：用藥表、每日吃藥打卡、緊急醫療卡、您主動傳的食物提醒。藥袋和食物照片永遠不會傳出去。</p>
+          ${cloudNotice}
           ${codeHtml}
           <button class="e-btn pri" id="eBtnGenCode" style="justify-content:center">${state.activeLinkCode ? '重新產生 6 位數連結碼' : '產生 6 位數連結碼'}</button>
         </div>
@@ -2816,6 +2825,14 @@ window.CareEngine = (() => {
   function stopDemoFamily(){
     state.demoFamily = false;
     state.demoClock = '';
+    if ($('#demoClockSel')) $('#demoClockSel').value = '';
+    if (location.search.includes('demo=')){
+      try{
+        const u = new URL(location.href);
+        u.searchParams.delete('demo'); u.searchParams.delete('time'); u.searchParams.delete('layout');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }catch{}
+    }
     store.del(DEMO_FLAG);
     applyLayout();
     refreshAllViews();
@@ -2882,6 +2899,7 @@ window.CareEngine = (() => {
 
   $('#pickElder').onclick = () => setRole('elder');
   $('#pickCaregiver').onclick = () => setRole('caregiver');
+  $('#pickDemoFamily').onclick = () => startDemoFamily('split');
   $('#btnSwitchToElder').onclick = () => {
     if (isDemoFamily()){
       state.demoLayout = 'elder'; applyLayout(); refreshAllViews();
@@ -2899,7 +2917,19 @@ window.CareEngine = (() => {
 
   return {
     init: async () => {
-      applyLayout();
+      const params = new URLSearchParams(location.search);
+      if (params.get('demo') === '1'){
+        if (!getDemoState()) store.set(DEMO_KEY, await buildInitialDemoState());
+        const l = ['split','elder','caregiver'].includes(params.get('layout')) ? params.get('layout') : 'split';
+        const tm = params.get('time') || '';
+        if (/^\d{2}:\d{2}$/.test(tm)){
+          state.demoClock = tm;
+          if ($('#demoClockSel')) $('#demoClockSel').value = tm;
+        }
+        await startDemoFamily(l);
+      }else{
+        applyLayout();
+      }
       await initFirebase();
       if (isDemoFamily() && !getDemoState()) store.set(DEMO_KEY, await buildInitialDemoState());
       refreshAllViews();
