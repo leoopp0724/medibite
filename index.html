@@ -1934,12 +1934,24 @@ window.CareEngine = (() => {
   }
 
   // ---- 綁定流程（10 分鐘單次代碼 + 長輩按同意才生效） ----
+  function getSyncedNowMs(){
+    return Date.now() + (state.clockOffsetMs || 0);
+  }
+
   async function getServerNowMs(){
-    try{
-      const r = await fetch(location.pathname || '/', { method: 'HEAD', cache: 'no-store' });
-      const dh = r.headers.get('date');
-      if (dh){ const ms = Date.parse(dh); if (!Number.isNaN(ms)) return ms; }
-    }catch{}
+    for (const url of ['api/analyze', `${location.pathname || '/'}?ts=${Date.now()}`]){
+      try{
+        const r = await fetch(url, { method: url === 'api/analyze' ? 'GET' : 'HEAD', cache: 'no-store' });
+        const dh = r.headers.get('date');
+        if (dh){
+          const ms = Date.parse(dh);
+          if (!Number.isNaN(ms)){
+            state.clockOffsetMs = ms - Date.now();
+            return ms;
+          }
+        }
+      }catch{}
+    }
     return Date.now();
   }
 
@@ -2030,6 +2042,7 @@ window.CareEngine = (() => {
   }
 
   async function resolveConsent(approve){
+    if (state.resolvingConsent) return;
     const info = state.activeLinkCode;
     if (!info) return;
     if (isDemoFamily()){
@@ -2050,46 +2063,80 @@ window.CareEngine = (() => {
       return;
     }
     if (!isCloudReady()) return;
+    state.resolvingConsent = true;
+    state.linkError = '';
+    renderElderShell();
+    let step = '讀取連結碼';
+    let linkData = null;
     try{
       const { doc, getDoc, writeBatch, serverTimestamp, arrayUnion } = state.fb.fs;
       const codeRef = doc(state.fb.db, 'linkCodes', info.code);
       const snap = await getDoc(codeRef);
       if (!snap.exists() || snap.data().used){
-        toast('這個連結碼已經失效了'); state.activeLinkCode = null; store.del('medibite-active-code'); renderElderShell(); return;
+        toast('這個連結碼已經失效或使用過囉'); state.activeLinkCode = null; store.del('medibite-active-code'); return;
       }
-      const d = snap.data();
+      linkData = snap.data();
+      const serverNow = await getServerNowMs();
+      if (linkData.expiresAt?.toMillis && linkData.expiresAt.toMillis() <= serverNow){
+        state.linkError = '這個連結碼已經超過 10 分鐘過期了，請點下方「產生 6 位數連結碼」重試。';
+        state.activeLinkCode = null;
+        store.del('medibite-active-code');
+        toast('連結碼已超過 10 分鐘過期');
+        return;
+      }
+      step = '寫入同意授權';
       const batch = writeBatch(state.fb.db);
       batch.update(codeRef, { used: true, rejected: !approve, resolvedAt: serverTimestamp() });
       const elderRef = doc(state.fb.db, 'elders', state.user.uid);
-      if (approve && d.pendingCaregiverUid){
-        const localMeds = store.get('medibite-meds', []);
-        const existingCard = store.get('medibite-emergency', defaultEmergencyCard(d.elderName));
-        const safeName = String(existingCard.name || d.elderName || '長輩').trim().slice(0, 40) || '長輩';
+      if (approve && linkData.pendingCaregiverUid){
+        const rawMeds = store.get('medibite-meds', []);
+        const localMeds = Array.isArray(rawMeds) ? rawMeds.slice(0, 40) : [];
+        const rawCard = store.get('medibite-emergency', null);
+        const existingCard = (rawCard && typeof rawCard === 'object' && !Array.isArray(rawCard))
+          ? {
+              name: String(rawCard.name || ''),
+              blood: String(rawCard.blood || ''),
+              allergies: String(rawCard.allergies || ''),
+              notes: String(rawCard.notes || ''),
+              contactName: String(rawCard.contactName || ''),
+              contactPhone: String(rawCard.contactPhone || '')
+            }
+          : defaultEmergencyCard(linkData.elderName);
+        const rawConds = store.get('medibite-conds', []);
+        const safeConds = Array.isArray(rawConds) ? rawConds.slice(0, 10) : [];
+        const safeName = String(existingCard.name || linkData.elderName || '長輩').trim().slice(0, 40) || '長輩';
+        const cgProfilePatch = { [linkData.pendingCaregiverUid]: String(linkData.pendingCaregiverName || '家人').slice(0, 40) };
         const baseData = state.myElderDoc ? {
-          caregivers: arrayUnion(d.pendingCaregiverUid),
-          [`caregiverProfiles.${d.pendingCaregiverUid}`]: String(d.pendingCaregiverName || '家人').slice(0, 40),
-          pinHash: d.pinHash,
+          caregivers: arrayUnion(linkData.pendingCaregiverUid),
+          caregiverProfiles: cgProfilePatch,
+          pinHash: String(linkData.pinHash || ''),
           updatedAt: serverTimestamp()
         } : {
           displayName: safeName,
           meds: localMeds,
           emergencyCard: existingCard,
-          caregivers: [d.pendingCaregiverUid],
-          caregiverProfiles: { [d.pendingCaregiverUid]: String(d.pendingCaregiverName || '家人').slice(0, 40) },
-          pinHash: d.pinHash,
-          conds: store.get('medibite-conds', []),
+          caregivers: arrayUnion(linkData.pendingCaregiverUid),
+          caregiverProfiles: cgProfilePatch,
+          pinHash: String(linkData.pinHash || ''),
+          conds: safeConds,
           updatedAt: serverTimestamp()
         };
         batch.set(elderRef, baseData, { merge: true });
       }
       await batch.commit();
       if (approve){
-        const tk = todayKey();
-        const localCheckins = (store.get('medibite-checkins', {}))[tk];
-        if (localCheckins && Object.keys(localCheckins).length){
-          const { doc: d2, setDoc, serverTimestamp: st2 } = state.fb.fs;
-          await setDoc(d2(state.fb.db, 'elders', state.user.uid, 'checkins', tk), { ...localCheckins, updatedAt: st2() }, { merge: true });
-        }
+        try{
+          const tk = todayKey();
+          const localCheckins = (store.get('medibite-checkins', {}))[tk];
+          if (localCheckins && typeof localCheckins === 'object'){
+            const safeChk = {};
+            ['morning','noon','evening','bed'].forEach(k => { if (localCheckins[k]) safeChk[k] = String(localCheckins[k]); });
+            if (Object.keys(safeChk).length){
+              const { doc: d2, setDoc, serverTimestamp: st2 } = state.fb.fs;
+              await setDoc(d2(state.fb.db, 'elders', state.user.uid, 'checkins', tk), { ...safeChk, updatedAt: st2() }, { merge: true });
+            }
+          }
+        }catch(chkErr){ console.warn('checkins migrate skip:', chkErr); }
         const refreshed = await getDoc(elderRef).catch(() => null);
         if (refreshed && refreshed.exists()) state.myElderDoc = refreshed.data();
         watchElderOwnCloud();
@@ -2098,9 +2145,17 @@ window.CareEngine = (() => {
       store.del('medibite-active-code');
       toast(approve ? '已同意連結，資料開始同步給家人' : '已拒絕申請，沒有人能看您的資料');
     }catch(err){
-      console.warn('resolveConsent error:', err);
-      state.linkError = '確認連結時發生錯誤，請稍後再按一次。';
+      console.warn('resolveConsent error at', step, err);
+      const expired = err?.code === 'permission-denied' && linkData?.expiresAt?.toMillis && linkData.expiresAt.toMillis() <= Date.now();
+      if (expired){
+        state.linkError = '這個連結碼已超過 10 分鐘過期，請重新按「產生 6 位數連結碼」。';
+        state.activeLinkCode = null; store.del('medibite-active-code');
+      }else{
+        state.linkError = `確認連結失敗（${step}），請再重新產生連結碼試一次。`;
+      }
       toast('同意失敗：' + (err?.code || '請再試一次'));
+    }finally{
+      state.resolvingConsent = false;
     }
     renderElderShell();
   }
@@ -2331,8 +2386,8 @@ window.CareEngine = (() => {
             <b>藥袋照片和食物照片絕對不會傳出去</b>，您也可以隨時取消。
           </div>
           <div class="e-grid" style="margin-bottom:0">
-            <button class="e-btn pri" id="eApproveBind">✓ 同意他照顧我</button>
-            <button class="e-btn red" id="eRejectBind">✕ 不同意</button>
+            <button class="e-btn pri" id="eApproveBind" ${state.resolvingConsent ? 'disabled' : ''}>${state.resolvingConsent ? '正在確認連結，請稍候…' : '✓ 同意他照顧我'}</button>
+            <button class="e-btn red" id="eRejectBind" ${state.resolvingConsent ? 'disabled' : ''}>✕ 不同意</button>
           </div>
         </div>`;
     }
@@ -2431,7 +2486,7 @@ window.CareEngine = (() => {
     }else if (state.elderScreen === 'link'){
       let codeHtml = '';
       if (state.activeLinkCode){
-        const remSec = Math.max(0, Math.floor((state.activeLinkCode.expiresAtMs - Date.now()) / 1000));
+        const remSec = Math.max(0, Math.floor((state.activeLinkCode.expiresAtMs - getSyncedNowMs()) / 1000));
         const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
         const ss = String(remSec % 60).padStart(2, '0');
         const spaced = state.activeLinkCode.code.slice(0, 3) + ' ' + state.activeLinkCode.code.slice(3);
@@ -3007,7 +3062,7 @@ window.CareEngine = (() => {
   // 連結碼倒數計時器每秒更新
   state.countdownTimer = setInterval(() => {
     if (state.activeLinkCode && state.elderScreen === 'link' && $('#eCodeTimer')){
-      const rem = Math.max(0, Math.floor((state.activeLinkCode.expiresAtMs - Date.now()) / 1000));
+      const rem = Math.max(0, Math.floor((state.activeLinkCode.expiresAtMs - getSyncedNowMs()) / 1000));
       if (rem <= 0){ state.activeLinkCode = null; store.del('medibite-active-code'); renderElderShell(); return; }
       $('#eCodeTimer').textContent = `剩餘時間：${String(Math.floor(rem / 60)).padStart(2,'0')} 分 ${String(rem % 60).padStart(2,'0')} 秒（只限用一次）`;
     }
