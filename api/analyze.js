@@ -101,7 +101,7 @@ module.exports = async (req, res) => {
 
   // GET：給前端「自動判斷模式」用的健康檢查
   if (req.method === 'GET') {
-    return res.status(200).json({ ok: true, service: 'MediBite', hasKey: !!process.env.GEMINI_API_KEY });
+    return res.status(200).json({ ok: true, service: 'MediBite', hasKey: !!process.env.GEMINI_API_KEY, tts: true });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: '只接受 POST' });
 

@@ -912,6 +912,7 @@ let settings = Object.assign({ mode:'auto', model:'gemini-4-hydrogen' }, store.g
 let localKey = store.get('medibite-key', '');
 let effMode = 'demo';          // 實際使用中的模式：server / key / demo
 let serverOK = false;
+let ttsServerOK = /vercel\.app$/i.test(location.hostname || '');
 
 async function detectServer(){
   try{
@@ -919,7 +920,8 @@ async function detectServer(){
     const r = await fetch('api/analyze', { signal: ctrl.signal, cache:'no-store' });
     const j = await r.json();
     serverOK = !!(j && j.ok && j.hasKey);
-  }catch{ serverOK = false; }
+    ttsServerOK = !!(j && j.ok && j.tts);
+  }catch{ serverOK = false; ttsServerOK = false; }
 }
 function decideMode(){
   if (settings.mode === 'server') effMode = 'server';
@@ -1307,8 +1309,11 @@ $('#btnPng').onclick = async () => {
 };
 $('#cardClose').onclick = () => $('#cardModal').classList.remove('on');
 
-// 語音朗讀（zh-TW，針對 iOS Safari / Android Chrome / Firefox 跨系統優化）
-let _audioUnlocked = false, _voicesCache = [];
+// 語音朗讀（zh-TW：優先用雲端 MP3＋Media AudioSession 解決 iPhone 靜音模式與 iOS WebKit 無聲，離線時退回瀏覽器語音）
+const _SILENT_WAV = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+let _voicesCache = [], _speakSeq = 0, _ttsAbort = null, _ttsSource = null, _ttsBridge = null;
+const _ttsCache = new Map();
+
 function refreshVoices(){
   try{
     if ('speechSynthesis' in window && speechSynthesis.getVoices){
@@ -1321,76 +1326,193 @@ if ('speechSynthesis' in window){
   refreshVoices();
   try{ speechSynthesis.addEventListener?.('voiceschanged', refreshVoices); }catch{}
 }
+function isIOSDevice(){
+  return /iPad|iPhone|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function setPlaybackAudioSession(){
+  try{ if ('audioSession' in navigator && navigator.audioSession) navigator.audioSession.type = 'playback'; }catch{}
+}
 function unlockIOSAudio(){
-  if (_audioUnlocked) return;
-  _audioUnlocked = true;
+  setPlaybackAudioSession();
   try{
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    const ac = new AC();
-    if (ac.state === 'suspended') ac.resume().catch(() => {});
-    const buf = ac.createBuffer(1, 1, 22050);
-    const src = ac.createBufferSource();
-    src.buffer = buf; src.connect(ac.destination); src.start(0);
+    if (AC){
+      if (!window.__mbAC || window.__mbAC.state === 'closed') window.__mbAC = new AC();
+      const ac = window.__mbAC;
+      if (ac.state === 'suspended' || ac.state === 'interrupted') ac.resume().catch(() => {});
+      const buf = ac.createBuffer(1, 1, 22050);
+      const src = ac.createBufferSource();
+      src.buffer = buf; src.connect(ac.destination); src.start(0);
+    }
+  }catch{}
+  try{
+    if (isIOSDevice()){
+      if (!_ttsBridge){
+        _ttsBridge = new Audio();
+        _ttsBridge.playsInline = true;
+        _ttsBridge.setAttribute('playsinline', '');
+      }
+      _ttsBridge.onended = null;
+      _ttsBridge.onerror = null;
+      _ttsBridge.src = _SILENT_WAV;
+      _ttsBridge.playbackRate = 1;
+      const p = _ttsBridge.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
   }catch{}
 }
-function speakZhTW(text, btn){
-  if (!('speechSynthesis' in window)){ toast('這個瀏覽器不支援語音朗讀'); return; }
-  unlockIOSAudio();
+function restoreSpeakBtn(){
+  if (window.__mbSpeakPrev?.btn){
+    try{ window.__mbSpeakPrev.btn.innerHTML = window.__mbSpeakPrev.origHtml; }catch{}
+  }
+  window.__mbSpeakPrev = null;
+}
+function stopAllSpeech(){
+  _speakSeq++;
+  try{ _ttsAbort?.abort(); }catch{}
+  _ttsAbort = null;
+  try{ _ttsSource?.stop(); }catch{}
+  _ttsSource = null;
+  try{ if (_ttsBridge){ _ttsBridge.onended = null; _ttsBridge.onerror = null; _ttsBridge.pause(); } }catch{}
+  try{
+    if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)){
+      speechSynthesis.cancel();
+    }
+  }catch{}
+  restoreSpeakBtn();
+  return _speakSeq;
+}
+function speakWebSpeech(cleanText, btn, seq, isFallback = false){
+  if (!('speechSynthesis' in window)){
+    if (seq === _speakSeq) restoreSpeakBtn();
+    toast('這個瀏覽器不支援語音朗讀');
+    return;
+  }
+  setPlaybackAudioSession();
   refreshVoices();
+  const isIOS = isIOSDevice();
   let hadActive = false;
   try{
     if (speechSynthesis.paused) speechSynthesis.resume();
     hadActive = !!(speechSynthesis.speaking || speechSynthesis.pending);
     if (hadActive) speechSynthesis.cancel();
   }catch{}
-  if (window.__mbSpeakPrev?.btn && window.__mbSpeakPrev.btn !== btn){
-    try{ window.__mbSpeakPrev.btn.innerHTML = window.__mbSpeakPrev.origHtml; }catch{}
-  }
-  const origHtml = (window.__mbSpeakPrev?.btn === btn && window.__mbSpeakPrev.origHtml) || (btn ? btn.innerHTML : '');
-  window.__mbSpeakPrev = btn ? { btn, origHtml } : null;
 
-  const u = new SpeechSynthesisUtterance(text);
-  window.__mbUtterance = u; // 保留參照避免 iOS/Android/Chrome GC 中途回收導致沒聲音
+  const u = new SpeechSynthesisUtterance(cleanText);
+  window.__mbUtterance = u; // 保留參照避免 iOS/Android/Chrome GC 中途回收
   u.lang = 'zh-TW'; u.rate = 0.85; u.volume = 1; u.pitch = 1;
   const voices = _voicesCache.length ? _voicesCache : (speechSynthesis.getVoices ? speechSynthesis.getVoices() : []);
   const zhRe = /^(zh[-_](TW|Hant)|cmn[-_]Hant[-_]TW)/i;
-  const localTw = voices.find(v => zhRe.test(v.lang) && v.localService) || voices.find(v => zhRe.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
-  if (localTw) u.voice = localTw;
+  const localTw = voices.find(v => zhRe.test(v.lang) && v.localService && !/eloquence/i.test(v.voiceURI || ''))
+    || voices.find(v => zhRe.test(v.lang) && !/eloquence/i.test(v.voiceURI || ''))
+    || voices.find(v => /^zh/i.test(v.lang) && !/eloquence/i.test(v.voiceURI || ''));
+  // iOS 17/18/26 若強制指定可能未下載或損壞的 localService 語音易靜默失敗，改由系統依 zh-TW 自動挑選
+  if (!isIOS && localTw) u.voice = localTw;
 
-  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let started = false;
   u.onstart = () => {
-    if (window.__mbUtterance !== u) return;
+    if (seq !== _speakSeq || window.__mbUtterance !== u) return;
     started = true;
     if (btn) btn.textContent = '🔊 正在唸給您聽…';
   };
   u.onend = () => {
-    if (window.__mbUtterance !== u) return;
-    if (btn && origHtml) btn.innerHTML = origHtml;
-    window.__mbSpeakPrev = null;
+    if (seq !== _speakSeq || window.__mbUtterance !== u) return;
+    restoreSpeakBtn();
   };
   u.onerror = ev => {
     const code = ev?.error || '';
-    if (code === 'interrupted' || code === 'canceled' || window.__mbUtterance !== u) return;
-    if (btn && origHtml) btn.innerHTML = origHtml;
-    window.__mbSpeakPrev = null;
+    if (code === 'interrupted' || code === 'canceled' || seq !== _speakSeq || window.__mbUtterance !== u) return;
+    restoreSpeakBtn();
     toast(isIOS
-      ? '語音播放受阻，請關閉左側「靜音開關」並調高媒體音量'
+      ? '語音播放受阻，請關閉靜音開關並調高媒體音量（建議用 Chrome／Safari 開啟）'
       : '無法播放語音，請確認手機未靜音且已調高「媒體音量」');
   };
-  if (isIOS){
+  if (isIOS && !isFallback){
     setTimeout(() => {
-      if (!started && window.__mbUtterance === u){
-        toast('若手機沒聲音，請確認關閉左側「靜音開關」並調高媒體音量');
+      if (!started && seq === _speakSeq && window.__mbUtterance === u){
+        toast('若手機沒聲音，請關閉靜音模式並調高媒體音量');
       }
     }, 950);
   }
-  if (hadActive){
-    setTimeout(() => { if (window.__mbUtterance === u) speechSynthesis.speak(u); }, 45);
+  if (hadActive && !isIOS){
+    setTimeout(() => { if (seq === _speakSeq && window.__mbUtterance === u) speechSynthesis.speak(u); }, 45);
   }else{
     speechSynthesis.speak(u);
   }
+}
+function speakZhTW(text, btn){
+  const cleanText = String(text || '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!cleanText) return;
+  const mySeq = stopAllSpeech();
+  const origHtml = btn ? btn.innerHTML : '';
+  window.__mbSpeakPrev = btn ? { btn, origHtml } : null;
+
+  const useServerTts = ttsServerOK || !!window.__FORCE_CLOUD_TTS;
+  if (!useServerTts){
+    speakWebSpeech(cleanText, btn, mySeq, false);
+    return;
+  }
+
+  // 同步於點擊手勢內解鎖 Media AudioSession ＋ AudioContext（可穿透 iPhone 靜音鍵並相容 iOS 26 Safari）
+  unlockIOSAudio();
+  const ac = window.__mbAC;
+  if (!ac){
+    speakWebSpeech(cleanText, btn, mySeq, false);
+    return;
+  }
+  if (btn) btn.textContent = '🔊 正在準備語音…';
+  const ctrl = new AbortController();
+  _ttsAbort = ctrl;
+  const tOut = setTimeout(() => ctrl.abort(), 8500);
+
+  (async () => {
+    try{
+      let decoded = _ttsCache.get(cleanText);
+      let rawBytes = null;
+      if (!decoded){
+        const r = await fetch('api/tts?text=' + encodeURIComponent(cleanText), { signal: ctrl.signal, cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        rawBytes = await r.arrayBuffer();
+        try{
+          decoded = await ac.decodeAudioData(rawBytes.slice(0));
+          if (_ttsCache.size >= 12) _ttsCache.delete(_ttsCache.keys().next().value);
+          _ttsCache.set(cleanText, decoded);
+        }catch{ decoded = null; }
+      }
+      if (mySeq !== _speakSeq) return;
+      if (decoded){
+        if (ac.state !== 'running') await ac.resume().catch(() => {});
+        const src = ac.createBufferSource();
+        src.buffer = decoded;
+        src.playbackRate.value = 0.92;
+        src.connect(ac.destination);
+        _ttsSource = src;
+        if (btn) btn.textContent = '🔊 正在唸給您聽…';
+        src.onended = () => {
+          if (mySeq === _speakSeq){
+            _ttsSource = null;
+            restoreSpeakBtn();
+          }
+        };
+        src.start(0);
+      }else if (rawBytes && _ttsBridge){
+        const blobUrl = URL.createObjectURL(new Blob([rawBytes], { type: 'audio/mpeg' }));
+        _ttsBridge.onended = () => { try{ URL.revokeObjectURL(blobUrl); }catch{} if (mySeq === _speakSeq) restoreSpeakBtn(); };
+        _ttsBridge.onerror = () => { try{ URL.revokeObjectURL(blobUrl); }catch{} };
+        _ttsBridge.src = blobUrl;
+        _ttsBridge.playbackRate = 0.92;
+        if (btn) btn.textContent = '🔊 正在唸給您聽…';
+        await _ttsBridge.play();
+      }else{
+        throw new Error('音訊解碼失敗');
+      }
+    }catch(e){
+      if (e?.name === 'AbortError' || mySeq !== _speakSeq) return;
+      speakWebSpeech(cleanText, btn, mySeq, true);
+    }finally{
+      clearTimeout(tOut);
+    }
+  })();
 }
 $('#btnSpeak').onclick = () => {
   const meds = getMeds();
@@ -3284,10 +3406,14 @@ window.CareEngine = (() => {
 /* =============================================================
    12. 啟動
    ============================================================= */
+['touchstart','pointerdown','click'].forEach(ev => {
+  window.addEventListener(ev, setPlaybackAudioSession, { once: true, passive: true });
+});
 (async () => {
+  const srvPromise = detectServer();
   await CareEngine.init();
   decideMode();
-  await detectServer();
+  await srvPromise;
   decideMode();
 })();
 </script>
