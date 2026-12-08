@@ -1,0 +1,19 @@
+{
+  "name": "藥食守門員｜長輩用藥小幫手",
+  "short_name": "吃藥幫手",
+  "description": "超大字、只有四個大按鈕的長輩用藥與飲食確認小幫手。",
+  "start_url": "/?role=elder",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F6F2",
+  "theme_color": "#1E5638",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

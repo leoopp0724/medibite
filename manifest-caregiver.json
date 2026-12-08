@@ -1,0 +1,18 @@
+{
+  "name": "藥食守門員｜家人照顧版",
+  "short_name": "家人顧藥",
+  "description": "藥袋去識別建檔、飲食與保健品掃雷、自訂與遠端長輩用藥提醒儀表板。",
+  "start_url": "/?role=caregiver",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#3B7A57",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
