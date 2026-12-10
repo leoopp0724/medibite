@@ -74,21 +74,25 @@ header.top{background:var(--card);border-bottom:1px solid var(--line);position:s
 
 /* 分頁 */
 .tabs{display:flex;gap:8px;margin:22px 0 16px;flex-wrap:wrap}
-.tab{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);cursor:pointer;font-size:18px;font-weight:600;color:var(--ink2)}
-.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tab{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);cursor:pointer;font-size:18px;font-weight:600;color:var(--ink2);transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 14px rgba(59,122,87,.22)}
 .tab .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:14px}
-.panel{display:none}.panel.on{display:block}
+.panel{display:none}.panel.on{display:block;animation:cgFadeSlide .28s cubic-bezier(.22,1,.36,1)}
+@keyframes cgFadeSlide{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 /* 卡片與按鈕 */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px;transition:box-shadow .22s ease,transform .22s ease}
+.card:hover{box-shadow:0 6px 20px rgba(42,46,43,.05)}
 .card h2{font-size:23px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 .card h2 .tag{font-size:13px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:99px;padding:2px 10px}
 .card .sub{color:var(--ink2);margin:0 0 16px;font-size:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;font-weight:600;transition:transform .14s cubic-bezier(.22,1,.36,1),border-color .18s,background-color .18s,box-shadow .18s}
+.btn:active:not(:disabled){transform:scale(.96)}
 .btn:hover{border-color:var(--green);color:var(--green)}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
-.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn.pri:hover{filter:brightness(1.07);color:#fff;box-shadow:0 4px 12px rgba(59,122,87,.24)}
 .btn.danger{background:var(--card);border-color:var(--red);color:var(--red)}
 .btn.danger.solid{background:var(--red);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
@@ -167,9 +171,11 @@ input[type=range]{accent-color:var(--green);width:150px}
 .qsheet ol{margin:0 0 12px;padding-left:24px}
 .qsheet li{margin-bottom:6px}
 
-/* 載入中 */
-.loading{display:none;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--green-bg);margin-top:14px}
-.loading.on{display:flex}
+/* 載入中（搭 Nano Banana 小熊偵探動畫） */
+.loading{display:none;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:linear-gradient(120deg,#EAF2EC 0%,#F6FAF7 60%,#EAF2EC 100%);background-size:200% 100%;border:1px solid #C6DCCB;margin-top:14px}
+.loading.on{display:flex;animation:cgShimmer 1.6s ease-in-out infinite}
+@keyframes cgShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.loading .scan-bear{width:54px;height:54px;flex:none;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(30,86,56,.16))}
 .spin{width:24px;height:24px;border-radius:50%;border:3px solid #C6DCCB;border-top-color:var(--green);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{background:var(--red-bg);color:var(--red);border-radius:10px;padding:10px 14px;margin-top:12px;display:none}
@@ -178,7 +184,9 @@ input[type=range]{accent-color:var(--green);width:150px}
 /* 對話框 */
 .modal{position:fixed;inset:0;background:rgba(42,46,43,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:max(16px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal.on{display:flex}
-.dialog{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:22px;max-height:88dvh;overflow:auto;margin:auto 0}
+.dialog{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:22px;max-height:88dvh;overflow:auto;margin:auto 0;box-shadow:0 18px 46px rgba(0,0,0,.18)}
+.modal.on .dialog{animation:cgModalPop .28s cubic-bezier(.34,1.35,.64,1)}
+@keyframes cgModalPop{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .dialog h3{margin:0 0 10px;font-size:21px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
 .opt input{margin-top:6px;accent-color:var(--green)}
@@ -266,21 +274,27 @@ body.demo-split .hero{display:none}
 /* 首次開啟角色選擇全螢幕覆蓋層（使用 flex-start + margin:auto 0 避免 iPhone 上緣被裁切） */
 .role-screen{display:none;position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
 .role-screen.on{display:flex;align-items:flex-start;justify-content:center}
-.role-box{max-width:660px;width:100%;margin:auto 0;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.08)}
-.role-box h1{margin:8px 0 8px;font-size:30px;color:#141815;line-height:1.25}
-.role-box p{font-size:18px;color:var(--ink2);margin:0 0 18px}
-.role-choices{display:grid;gap:14px;margin-bottom:16px}
-.role-btn{min-height:80px;padding:15px 18px;border-radius:18px;border:2px solid #2A2E2B;background:#fff;color:#141815;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;font-size:24px;font-weight:800;line-height:1.3}
+.role-box{max-width:660px;width:100%;margin:auto 0;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.08)}
+.role-box h1{margin:6px 0 6px;font-size:29px;color:#141815;line-height:1.25}
+.role-box p{font-size:17px;color:var(--ink2);margin:0 0 14px}
+.role-choices{display:grid;gap:11px;margin-bottom:14px}
+.role-btn{min-height:74px;padding:12px 16px;border-radius:18px;border:2px solid #2A2E2B;background:#fff;color:#141815;cursor:pointer;text-align:left;display:flex;flex-direction:row;align-items:center;gap:12px;font-size:22px;font-weight:800;line-height:1.3;transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .18s}
+.role-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.role-btn:active{transform:scale(.98)}
+.role-btn .role-txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.role-btn .role-art{width:54px;height:54px;flex:none;object-fit:contain;border-radius:12px}
 .role-btn.elder-pick{background:#1E5638;color:#fff;border-color:#154029}
-.role-btn small{font-size:16px;font-weight:500;opacity:.92;line-height:1.35}
+.role-btn.kid-pick{background:linear-gradient(135deg,#FFF6E5 0%,#FFE7C2 100%);border-color:#D97706;color:#6E3802}
+.role-btn small{font-size:15px;font-weight:500;opacity:.92;line-height:1.35}
 @media (max-width:540px){
-  .role-box{padding:18px 14px;border-radius:18px}
-  .role-box img{width:46px !important;height:46px !important}
-  .role-box h1{font-size:23px;margin:4px 0 6px}
-  .role-box p{font-size:15px;margin-bottom:12px}
-  .role-choices{gap:10px;margin-bottom:12px}
-  .role-btn{min-height:68px;padding:12px 14px;font-size:19px}
-  .role-btn small{font-size:14px}
+  .role-box{padding:16px 13px;border-radius:18px}
+  .role-box img.role-logo{width:42px !important;height:42px !important}
+  .role-btn .role-art{width:42px !important;height:42px !important}
+  .role-box h1{font-size:22px;margin:4px 0}
+  .role-box p{font-size:14.5px;margin-bottom:10px}
+  .role-choices{gap:8px;margin-bottom:10px}
+  .role-btn{min-height:60px;padding:10px 12px;font-size:18px;gap:10px}
+  .role-btn small{font-size:13.5px}
 }
 
 /* 長輩模式介面（高對比、全繁中、字體 >= 24px、按鈕 >= 72px） */
@@ -400,6 +414,79 @@ body.demo-split .hero{display:none}
 .extra-rem-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .extra-rem-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
 .cross-warn{background:var(--red-bg);border:2px solid #D98C84;border-radius:12px;padding:12px 14px;margin-top:12px;color:#741810;font-size:15.5px}
+
+/* 家人版微動畫＋Nano Banana 慶祝浮層 */
+.slot-chk{transition:transform .16s cubic-bezier(.34,1.56,.64,1),background-color .22s,box-shadow .22s}
+.slot-chk:active{transform:scale(.96)}
+.slot-chk.done{animation:cgCheckPop .36s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 12px rgba(59,122,87,.2)}
+@keyframes cgCheckPop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+.elder-dash-card{transition:transform .18s ease,box-shadow .2s ease}
+.elder-dash-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(42,46,43,.07)}
+.cg-emblem-pill{display:inline-flex;align-items:center;gap:10px;background:#F5FAF6;border:1.5px solid #B7D3C0;border-radius:99px;padding:5px 14px 5px 8px;margin-bottom:12px;font-size:14.5px;font-weight:700;color:#1E5638}
+.cg-emblem-pill img{width:34px;height:34px;object-fit:contain;animation:cgFloatSlow 3.6s ease-in-out infinite}
+@keyframes cgFloatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.care-anim-pop{position:fixed;right:20px;bottom:max(24px,env(safe-area-inset-bottom));z-index:115;pointer-events:none;background:#fff;border:2px solid #3B7A57;border-radius:20px;padding:12px 16px;box-shadow:0 14px 34px rgba(30,86,56,.22);display:none;align-items:center;gap:12px;max-width:340px}
+.care-anim-pop.on{display:flex;animation:cgBadgeIn .35s cubic-bezier(.34,1.56,.64,1)}
+.care-anim-pop img{width:64px;height:64px;flex:none;object-fit:contain}
+@keyframes cgBadgeIn{0%{opacity:0;transform:translateY(22px) scale(.84)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* 小朋友兒童動畫模式（?role=kid，搭配 Nano Banana 3D 繪本動畫） */
+body.role-kid header.top,
+body.role-kid #btnSettings,
+body.role-kid .notice,
+body.role-kid footer.main-footer,
+body.role-kid #caregiverShell,
+body.role-kid #elderShell{display:none !important}
+body.role-caregiver #kidShell,
+body.role-elder #kidShell{display:none !important}
+body.role-kid{background:linear-gradient(180deg,#FFF8EC 0%,#FFF3DC 100%)}
+.kid-shell{display:none;max-width:760px;margin:0 auto;padding:16px;font-size:19px;line-height:1.55;color:#4B2A0A;overflow-x:hidden}
+body.role-kid #kidShell{display:block;animation:cgFadeSlide .32s cubic-bezier(.22,1,.36,1)}
+body.demo-kid #kidShell{display:block}
+body.demo-kid #elderShell,
+body.demo-kid #caregiverShell,
+body.demo-kid header.top,
+body.demo-kid .notice,
+body.demo-kid footer.main-footer{display:none !important}
+.k-hero-card{background:linear-gradient(135deg,#FFFDF7 0%,#FFEFCF 100%);border:3px solid #E69A32;border-radius:26px;padding:18px;margin-bottom:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 10px 26px rgba(217,119,6,.14)}
+.k-hero-bear{width:128px;height:128px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 12px rgba(122,50,0,.15))}
+.k-star-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #E69A32;border-radius:99px;padding:6px 14px;font-weight:900;color:#9A4D00;font-size:18px;box-shadow:0 4px 10px rgba(217,119,6,.12)}
+.k-star-pill img{width:28px;height:28px;object-fit:contain}
+.k-slot-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.k-slot-chip{flex:1;min-width:96px;min-height:48px;border:2px solid #EBC791;background:#FFFDF8;border-radius:16px;padding:8px 10px;font-weight:800;font-size:16px;cursor:pointer;color:#6E3802;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .16s cubic-bezier(.34,1.56,.64,1),background .18s}
+.k-slot-chip:active{transform:scale(.95)}
+.k-slot-chip.active{background:#F59E0B;border-color:#B45309;color:#fff;box-shadow:0 6px 14px rgba(217,119,6,.26)}
+.k-slot-chip.done{background:#DDF3E4;border-color:#1E5638;color:#123822}
+.k-slot-chip.done.active{background:#1E5638;color:#fff}
+.k-quest-card{background:#FFFDF9;border:3px solid #E69A32;border-radius:26px;padding:22px 18px;text-align:center;margin-bottom:16px;box-shadow:0 12px 28px rgba(180,83,9,.1);animation:kRevealPop .36s cubic-bezier(.34,1.35,.64,1)}
+@keyframes kRevealPop{0%{opacity:0;transform:scale(.94) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.k-box-stage{width:190px;height:190px;margin:0 auto 10px;display:grid;place-items:center;cursor:pointer}
+.k-box-stage img{width:100%;height:100%;object-fit:contain;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.k-box-stage:active img{transform:scale(.93)}
+.k-med-list{display:grid;gap:10px;text-align:left;margin:14px 0}
+.k-med-item{background:#FFF8EB;border:2px solid #F3D19C;border-radius:18px;padding:12px 14px;animation:cgFadeSlide .32s cubic-bezier(.22,1,.36,1)}
+.k-med-item b{font-size:20px;color:#4B2A0A;display:block}
+.k-big-btn{width:100%;min-height:64px;padding:14px 18px;border-radius:20px;border:3px solid #B45309;background:linear-gradient(180deg,#FBBF24 0%,#F59E0B 100%);color:#451A03;font-weight:900;font-size:21px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 #B45309;transition:transform .12s,box-shadow .12s}
+.k-big-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #B45309}
+.k-big-btn.green{border-color:#133B26;background:linear-gradient(180deg,#4ADE80 0%,#22C55E 100%);color:#052E16;box-shadow:0 6px 0 #15803D}
+.k-big-btn.green:active{box-shadow:0 3px 0 #15803D}
+.k-big-btn.soft{border-color:#D6D3CB;background:#fff;color:#4B2A0A;box-shadow:0 4px 0 #C4C0B7;font-size:18px;min-height:54px}
+.k-badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:10px}
+.k-badge-card{border:2px solid #F3D19C;background:#FFFDF9;border-radius:18px;padding:12px 10px;text-align:center;transition:transform .2s}
+.k-badge-card.locked{opacity:.48;filter:grayscale(.85);border-style:dashed}
+.k-badge-card.unlocked{border-color:#E69A32;background:linear-gradient(180deg,#FFFBF2 0%,#FFF1D6 100%);box-shadow:0 6px 14px rgba(217,119,6,.12)}
+.k-badge-card img{width:68px;height:68px;object-fit:contain;margin-bottom:4px}
+.kid-celebrate-modal .dialog{text-align:center;border:4px solid #F59E0B;background:linear-gradient(180deg,#FFFDF7 0%,#FFF3D1 100%);border-radius:28px;max-width:440px}
+.kid-celebrate-img{width:230px;height:230px;object-fit:contain;margin:0 auto 6px;display:block}
+.kid-dash-card{background:linear-gradient(135deg,#FFFDF7 0%,#FFF4DF 100%);border:2px solid #F0BE73;border-radius:16px;padding:16px;margin-top:14px}
+@media (max-width:520px){
+  .k-hero-card{justify-content:center;text-align:center}
+  .k-hero-bear{width:104px;height:104px}
+  .care-anim-pop{left:14px;right:14px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .panel.on,.modal.on .dialog,.slot-chk.done,.care-anim-pop.on,.k-quest-card,.k-med-item,.cg-emblem-pill img{animation:none !important;transition:none !important}
+}
 </style>
 </head>
 <body>
@@ -432,28 +519,42 @@ body.demo-split .hero{display:none}
 <!-- ================= 首次開啟角色選擇 ================= -->
 <div class="role-screen" id="roleScreen" role="dialog" aria-modal="true" aria-labelledby="roleTitle">
   <div class="role-box">
-    <img src="assets/logo.png" alt="" style="width:64px;height:64px;border-radius:14px">
+    <img class="role-logo" src="assets/logo.png" alt="" style="width:56px;height:56px;border-radius:14px">
     <h1 id="roleTitle">請問這支手機給誰用？</h1>
     <p>我們會依照選擇顯示最適合的畫面，之後也能依安全方式切換。</p>
     <div class="role-choices">
       <button class="role-btn elder-pick" id="pickElder">
-        <span>👴 我是長輩（簡單版）</span>
-        <small>超大字體、只有四個大按鍵、可唸給你聽</small>
+        <div class="role-txt">
+          <span>👴 我是長輩（簡單版）</span>
+          <small>超大字體、只有四個大按鍵、可唸給你聽</small>
+        </div>
       </button>
       <button class="role-btn" id="pickCaregiver">
-        <span>👨‍👩‍👧 我是家人／一般使用者</span>
-        <small>替自己或長輩拍藥袋建檔、看每日打卡與飲食提醒</small>
+        <img class="role-art" src="assets/cg-emblem.png" alt="">
+        <div class="role-txt">
+          <span>👨‍👩‍👧 我是家人／一般使用者</span>
+          <small>替自己或長輩／孩子拍藥袋建檔、看打卡與動態提醒</small>
+        </div>
+      </button>
+      <button class="role-btn kid-pick" id="pickKid">
+        <img class="role-art" src="assets/kid-thumb.png" alt="">
+        <div class="role-txt">
+          <span>🧒 我是小朋友（動畫任務版）</span>
+          <small>打開小熊魔法寶箱、吃完藥領星星與可愛獎勵徽章</small>
+        </div>
       </button>
       <button class="role-btn" id="pickDemoFamily" style="border-color:var(--amber);background:var(--amber-bg);color:#5C2D00">
-        <span>🏠 一鍵開啟示範家庭（免登入雙端同步看）</span>
-        <small>上台 Demo 專用：同畫面左右同時展示「王奶奶長輩端 × 照顧者儀表板」</small>
+        <div class="role-txt">
+          <span>🏠 一鍵開啟示範家庭（免登入雙端同步看）</span>
+          <small>同畫面展示長輩端 × 照顧者儀表板，也能一鍵體驗兒童動畫版</small>
+        </div>
       </button>
     </div>
-    <div style="margin:12px 0 10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center">
-      <button class="btn sm" id="btnRolePwaGuide" style="border-color:#A9CBB5;color:#1E5638">📲 加入手機桌面捷徑（分開設定長輩版／家人版）</button>
+    <div style="margin:10px 0 8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center">
+      <button class="btn sm" id="btnRolePwaGuide" style="border-color:#A9CBB5;color:#1E5638">📲 加入手機桌面捷徑（長輩／家人／兒童分開設定）</button>
     </div>
-    <p style="font-size:14.5px;color:var(--ink2);margin:0 0 10px">免註冊、訪客與匿名模式皆可直接於手機／平板／電腦使用。</p>
-    <p style="font-size:15px;color:#7A4A05;margin:0;background:var(--amber-bg);padding:10px 12px;border-radius:10px">
+    <p style="font-size:14.5px;color:var(--ink2);margin:0 0 8px">免註冊、訪客與匿名模式皆可直接於手機／平板／電腦使用。</p>
+    <p style="font-size:14.5px;color:#7A4A05;margin:0;background:var(--amber-bg);padding:9px 12px;border-radius:10px">
       <b>醫療定位聲明：</b>本系統僅供藥袋資料整理與已知藥食風險提醒，無法取代醫師診斷與藥師諮詢；切勿自行停藥。
     </p>
   </div>
@@ -467,6 +568,7 @@ body.demo-split .hero{display:none}
       <button class="btn active" data-dlayout="split">左右分割同步看</button>
       <button class="btn" data-dlayout="elder">只看長輩端</button>
       <button class="btn" data-dlayout="caregiver">只看照顧者端</button>
+      <button class="btn" data-dlayout="kid">🧒 看兒童動畫版</button>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <label style="font-size:14px">模擬時間：
@@ -510,36 +612,43 @@ body.demo-split .hero{display:none}
   <!-- ================= 長輩簡單版獨立介面 ================= -->
   <section id="elderShell" class="elder-shell" aria-label="長輩簡單版"></section>
 
+  <!-- ================= 小朋友兒童動畫版獨立介面 ================= -->
+  <section id="kidShell" class="kid-shell" aria-label="兒童吃藥動畫小幫手"></section>
+
   <!-- ================= 一般／照顧者介面 ================= -->
   <main id="caregiverShell" class="wrap">
 
   <!-- ================= Hero ================= -->
   <section class="hero">
     <div>
+      <div class="cg-emblem-pill"><img src="assets/cg-emblem.png" alt=""><span>全家健康守護盾 · 家人 × 長輩 × 兒童分開守護</span></div>
       <h1>拍一下藥袋，<br>全家吃飯更安心</h1>
-      <p>把長輩與自己的西藥、中藥、保健食品分別建檔成大字用藥表；外出吃飯、買飲料前，拍一下成分或菜單，立即比對藥食風險。</p>
+      <p>把長輩、孩子與自己的西藥、中藥、保健食品分別建檔成大字用藥表；外出吃飯、買飲料前，拍一下成分或菜單，立即比對藥食風險。</p>
       <div class="lines">
         <div><b>防線 1</b>｜個資先塗黑才送出</div>
         <div><b>防線 2</b>｜AI 自動判斷分類與注意事項</div>
         <div><b>防線 3</b>｜AI 只讀字，不判安全</div>
         <div><b>防線 4</b>｜規則庫確定性比對亮燈</div>
       </div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn sm" id="btnHeroKidMode" style="border-color:#E69A32;background:#FFF7E8;color:#7A3200">🧒 打開小朋友兒童動畫版</button>
+      </div>
     </div>
     <img src="assets/hero.jpg" alt="一家人圍坐餐桌，桌上有藥盒、白開水與蔬果">
   </section>
 
-  <!-- ================= 目前操作對象分離切換（我的用藥 vs 長輩用藥） ================= -->
+  <!-- ================= 目前操作對象分離切換（我的用藥 vs 長輩／小孩用藥） ================= -->
   <div class="target-bar is-self" id="targetBanner">
     <div class="target-mode-btns">
       <button type="button" class="btn sm pri" id="btnTargetSelf">👤 我自己的藥表＆提醒</button>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <b style="font-size:15px">切換管理對象：</b>
-        <select id="activeTargetSel" aria-label="選擇藥袋建檔與檢視對象（本人與長輩分開儲存與提醒）">
+        <select id="activeTargetSel" aria-label="選擇藥袋建檔與檢視對象（本人、長輩與兒童分開儲存與提醒）">
           <option value="self">我自己（個人獨立藥表與提醒）</option>
         </select>
       </div>
     </div>
-    <span class="hint" id="targetSyncNote" style="margin:0">目前編修「我自己」的西藥、中藥與保健品；與長輩的用藥清單、提醒時間完全分開！</span>
+    <span class="hint" id="targetSyncNote" style="margin:0">目前編修「我自己」的西藥、中藥與保健品；與長輩及小朋友的用藥清單、提醒時間完全分開！</span>
   </div>
 
   <!-- ================= 分頁 ================= -->
@@ -574,7 +683,7 @@ body.demo-split .hero{display:none}
         <div class="row" style="margin-top:14px">
           <button class="btn pri" id="btnSendMed"><svg class="i"><use href="#i-check"/></svg>確認已去識別化，送出辨識</button>
         </div>
-        <div class="loading" id="medLoading"><div class="spin"></div><span>AI 正在讀取藥袋文字…<span class="wait"></span></span></div>
+        <div class="loading" id="medLoading"><img class="scan-bear" src="assets/cg-ai-scan.webp" alt=""><span>小熊偵探 × AI 正在讀取藥袋文字…<span class="wait"></span></span></div>
         <div class="err" id="medErr"></div>
       </div>
     </div>
@@ -754,7 +863,7 @@ body.demo-split .hero{display:none}
         </div>
       </div>
 
-      <div class="loading" id="foodLoading"><div class="spin"></div><span>AI 正在讀取成分並翻譯…<span class="wait"></span></span></div>
+      <div class="loading" id="foodLoading"><img class="scan-bear" src="assets/cg-ai-scan.webp" alt=""><span>小熊偵探 × AI 正在讀取成分並翻譯…<span class="wait"></span></span></div>
       <div class="err" id="foodErr"></div>
     </div>
 
@@ -781,8 +890,8 @@ body.demo-split .hero{display:none}
     </div>
 
     <div class="card">
-      <h2>📲 加到手機桌面／主畫面（長輩版與家人版分開捷徑）</h2>
-      <p class="sub">建議分別將「長輩簡單版」釘選到長輩手機桌面、「家人照顧版」釘選到照顧者手機／電腦桌面，打開即用且免重新選角色。</p>
+      <h2>📲 加到手機桌面／主畫面（長輩版、家人版與兒童版分開捷徑）</h2>
+      <p class="sub">建議分別將「長輩簡單版」「家人照顧版」「小朋友動畫版」釘選到對應裝置桌面，打開即用且免重新選角色。</p>
       <div class="pwa-grid">
         <div class="pwa-card">
           <div>
@@ -800,6 +909,15 @@ body.demo-split .hero{display:none}
           </div>
           <div class="row">
             <button class="btn sm" type="button" data-open-pwa="caregiver">設定家人版加到主畫面</button>
+          </div>
+        </div>
+        <div class="pwa-card" style="border-color:#F0BE73;background:#FFFDF7">
+          <div>
+            <b>🧒 小朋友動畫版獨立捷徑（小熊寶箱）</b>
+            <div class="hint">專屬網址：<code>?role=kid</code>（點開禮物盒動畫、集星星領獎勵徽章）</div>
+          </div>
+          <div class="row">
+            <button class="btn sm" type="button" data-open-pwa="kid" style="border-color:#E69A32;color:#7A3200">設定兒童版加到主畫面</button>
           </div>
         </div>
       </div>
@@ -835,6 +953,7 @@ body.demo-split .hero{display:none}
       <div id="elderDashList">
         <div class="empty">目前還沒有已綁定的長輩。請長輩在「家人連結」產生 6 位數連結碼，或按上方「載入示範家庭」搶先體驗。</div>
       </div>
+      <div id="kidDashWrap"></div>
     </div>
   </section>
   </main>
@@ -1019,6 +1138,14 @@ body.demo-split .hero{display:none}
           <button class="btn sm" id="btnPwaCopyCg">複製家人版網址</button>
         </div>
       </div>
+      <div class="pwa-card" style="border-color:#E69A32;background:#FFFDF7">
+        <b>🧒 小朋友兒童動畫版桌面捷徑（<code>?role=kid</code>）</b>
+        <div class="hint" id="pwaKidDesc">打開即進入小熊寶箱任務、完成吃藥慶祝動畫與星星徽章收集，父母可遠端提醒與控管。</div>
+        <div class="row">
+          <button class="btn sm pri" id="btnPwaSwitchKid" style="background:#D97706;border-color:#D97706">切到兒童版並安裝／加入主畫面</button>
+          <button class="btn sm" id="btnPwaCopyKid">複製兒童版網址</button>
+        </div>
+      </div>
     </div>
     <div class="consent-box" id="pwaInstallSteps" style="margin-top:12px"></div>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
@@ -1041,7 +1168,7 @@ body.demo-split .hero{display:none}
 <!-- 自製重設 4 位數密碼框（不使用 prompt()，避免 LINE／Android WebView 被擋） -->
 <div class="modal" id="pinResetModal" role="dialog" aria-modal="true" aria-labelledby="pinResetTitle">
   <div class="dialog">
-    <h3 id="pinResetTitle">重設長輩端 4 位數切換密碼</h3>
+    <h3 id="pinResetTitle">重設切換密碼（4 位數字）</h3>
     <p id="pinResetMsg" class="hint" style="margin-top:0"></p>
     <label class="field"><span>新 4 位數密碼</span><input id="pinResetInput" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="請輸入 4 個數字，例如 1234"></label>
     <div class="row" style="justify-content:flex-end;margin-top:10px">
@@ -1061,6 +1188,29 @@ body.demo-split .hero{display:none}
 </div>
 <div class="toast" id="toast"></div>
 
+<!-- 家人版 Nano Banana 動態完成／核對浮層（不擋操作點擊） -->
+<div class="care-anim-pop" id="careAnimPop" aria-live="polite">
+  <img id="careAnimImg" src="assets/cg-check-pop.webp" alt="">
+  <div>
+    <b id="careAnimTitle" style="display:block;font-size:17px;color:#1E5638">已完成！</b>
+    <span id="careAnimSub" style="font-size:14px;color:var(--ink2)">健康守護進度已更新</span>
+  </div>
+</div>
+
+<!-- 兒童版完成吃藥 Nano Banana 慶祝動畫視窗 -->
+<div class="modal kid-celebrate-modal" id="kidCelebrateModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <img class="kid-celebrate-img" id="kCelImg" src="assets/kid-celebrate.webp" alt="小熊歡呼慶祝">
+    <h2 id="kCelTitle" style="margin:4px 0 6px;font-size:28px;color:#9A4D00">太棒了！完成健康任務 ⭐</h2>
+    <p id="kCelSub" style="margin:0 0 14px;font-size:18px;color:#5C2D00;font-weight:700">獲得 1 顆閃亮星星，爸爸媽媽也收到好消息囉！</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF7E2;border:2px solid #F3D19C;border-radius:16px;padding:10px 14px;margin-bottom:14px">
+      <img src="assets/kid-medal.png" alt="" style="width:48px;height:48px;object-fit:contain">
+      <div style="text-align:left"><b id="kCelStarCount" style="display:block;color:#7A3200;font-size:18px">累計收集：1 顆星星</b><span id="kCelBadgeMsg" style="font-size:14px;color:#8D4B06">繼續保持準時吃藥的勇氣！</span></div>
+    </div>
+    <button type="button" class="k-big-btn green" id="kBtnCelebrateDone">🎉 開心收下星星！</button>
+  </div>
+</div>
+
 <script>
 /* =============================================================
    0. 共用工具
@@ -1077,6 +1227,18 @@ const store = {
   del(k){ try{ localStorage.removeItem(k); }catch{} }
 };
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+function showCarePop(title, sub = '', img = 'assets/cg-check-pop.webp'){
+  const pop = $('#careAnimPop');
+  if (!pop) return;
+  if ($('#careAnimImg')) $('#careAnimImg').src = img;
+  if ($('#careAnimTitle')) $('#careAnimTitle').textContent = title || '已完成！';
+  if ($('#careAnimSub')) $('#careAnimSub').textContent = sub || '進度已同步更新';
+  pop.classList.remove('on');
+  void pop.offsetWidth;
+  pop.classList.add('on');
+  clearTimeout(showCarePop.t);
+  showCarePop.t = setTimeout(() => pop.classList.remove('on'), 2600);
+}
 // 自製確認框（回傳 Promise<boolean>）
 function ask(title, msg, yes = '確定', danger = false){
   return new Promise(res => {
@@ -1762,7 +1924,9 @@ $('#btnSaveMeds').onclick = async () => {
   const ok = window.CareEngine ? await CareEngine.saveActiveMeds(saved) : store.set('medibite-meds', saved);
   if (!ok){ toast('無法儲存資料，請確認瀏覽器儲存權限或網路連線'); return; }
   draft = []; $('#reviewCard').style.display = 'none'; $('#maskBox').classList.remove('on');
-  toast(window.CareEngine ? CareEngine.getSavedToast() : '已存到這台裝置');
+  const msg = window.CareEngine ? CareEngine.getSavedToast() : '已存到這台裝置';
+  toast(msg);
+  showCarePop('✓ 藥物清單已建檔完成', msg);
   showTab('sched');
 };
 
@@ -1859,7 +2023,9 @@ $('#meSave').onclick = async () => {
   if (!ok){ toast('無法儲存藥物，請檢查權限或連線'); return; }
   $('#medEditModal').classList.remove('on');
   renderSchedule();
-  toast(window.CareEngine ? CareEngine.getSavedToast() : '已儲存');
+  const msg = window.CareEngine ? CareEngine.getSavedToast() : '已儲存';
+  toast(msg);
+  showCarePop('✓ 已更新用藥項目', item.name);
 };
 $('#btnDirectAddMed').onclick = () => openMedEditModal(null);
 $('#btnJumpManualMed').onclick = () => openMedEditModal(null);
@@ -1951,8 +2117,8 @@ $('#medList').addEventListener('click', async e => {
   renderSchedule();
 });
 $('#btnWipe').onclick = async () => {
-  if (!await ask('一鍵清空所有個人資料', '會同時刪除這台裝置上所有藥物紀錄、自訂過敏食物、提醒時間、緊急醫療卡、體質設定、本機 Key，以及雲端長輩資料與所有家人綁定，無法復原。', '全部清空', true)) return;
-  ['medibite-meds','medibite-self-meds','medibite-self-checkins','medibite-self-emergency','medibite-conds','medibite-custom-allergies','medibite-self-reminders','medibite-key','medibite-checkins','medibite-emergency','medibite-shares','medibite-role','medibite-elder-name','medibite-demo-family','medibite-demo-state','medibite-active-code','medibite-selected-target','medibite-fb-config'].forEach(k => store.del(k));
+  if (!await ask('一鍵清空所有個人資料', '會同時刪除這台裝置上所有藥物紀錄、兒童任務與星星紀錄、自訂過敏食物、提醒時間、緊急醫療卡、體質設定、本機 Key，以及雲端資料與所有家人綁定，無法復原。', '全部清空', true)) return;
+  ['medibite-meds','medibite-self-meds','medibite-self-checkins','medibite-self-emergency','medibite-conds','medibite-custom-allergies','medibite-self-reminders','medibite-kid-profile','medibite-kid-checkins','medibite-kid-stars','medibite-kid-reminders','medibite-key','medibite-checkins','medibite-emergency','medibite-shares','medibite-role','medibite-elder-name','medibite-demo-family','medibite-demo-state','medibite-active-code','medibite-selected-target','medibite-fb-config'].forEach(k => store.del(k));
   localKey = ''; $$('#conds input').forEach(c => c.checked = false);
   if (typeof renderCustomAllergies === 'function') renderCustomAllergies();
   if (window.CareEngine) await CareEngine.wipeCloudAndReset();
@@ -2613,14 +2779,18 @@ window.CareEngine = (() => {
   }
 
   // ---- 狀態模型 ----
+  const KID_ID = 'kid-child';
   const state = {
-    role: store.get('medibite-role', ''),        // 'elder' | 'caregiver' | ''
+    role: store.get('medibite-role', ''),        // 'elder' | 'caregiver' | 'kid' | ''
     demoFamily: !!store.get(DEMO_FLAG, false),
-    demoLayout: 'split',                          // 'split' | 'elder' | 'caregiver'
+    demoLayout: 'split',                          // 'split' | 'elder' | 'caregiver' | 'kid'
     demoClock: '',
     elderScreen: 'home',                          // 'home' | 'meds' | 'food' | 'card' | 'link'
     elderFoodState: null,                         // { level, foodName, medNames, ruleTitle, plainMsg, shared }
-    selectedTarget: store.get('medibite-selected-target', 'self'), // 'self' | elderId
+    kidSelectedSlotKey: '',
+    kidOpenedSlots: {},                           // { [slotKey]: true } when child taps treasure box open
+    kidFoodState: null,
+    selectedTarget: store.get('medibite-selected-target', 'self'), // 'self' | elderId | KID_ID
     fb: null,                                     // { app, auth, db, fs, authFns, user }
     user: null,
     myUserDoc: { eldersICareFor: [] },
@@ -2755,8 +2925,201 @@ window.CareEngine = (() => {
         'demo-elder-wang': [],
         'demo-elder-lee': []
       },
+      kidDemo: {
+        id: KID_ID,
+        displayName: '王小寶',
+        meds: [
+          { name:'草莓維他命C小軟糖', generic:'vitamin c', category:'SUPP_MINERAL', categoryLabel:'兒童營養｜維他命C', timing:['早飯後','其他時段'], dose:'每次 1 顆，咬碎配白開水', note:'每天最多 1 顆，不是糖果喔！', confidence:'high' },
+          { name:'小兒止咳溫和糖漿', generic:'antitussive', category:'OTHER', categoryLabel:'兒童用藥｜止咳藥水', timing:['晚飯後','睡前'], dose:'每次 5 毫升（用量杯量好）', note:'使用前輕輕搖勻，喝完配溫開水', confidence:'high' }
+        ],
+        emergencyCard: {
+          name: '王小寶',
+          blood: 'O 型',
+          drugAllergies: '無已知藥物過敏',
+          allergies: '奇異果',
+          heightCm: '115',
+          weightKg: '21',
+          birthDate: String(new Date().getFullYear() - 6),
+          ageInput: '',
+          ageBaseYear: '',
+          extraMeds: '',
+          condition: '輕微換季過敏',
+          notes: '需用溫開水送服',
+          contactName: '王小明（爸爸）',
+          contactPhone: '0912-345-678'
+        },
+        checkins: { [todayKey()]: {} },
+        stars: 2,
+        pinHash
+      },
       linkCodes: {}
     };
+  }
+
+  function defaultKidStarterProfile(){
+    return {
+      id: KID_ID,
+      displayName: '小寶',
+      meds: [
+        { name:'小熊維他命C錠', generic:'vitamin c', category:'SUPP_MINERAL', categoryLabel:'兒童保健｜維他命C', timing:['早飯後','其他時段'], dose:'每次 1 顆（溫開水配服）', note:'一天最多 1 顆，不可以多吃喔', confidence:'high' },
+        { name:'兒童咳嗽藥水', generic:'antitussive', category:'OTHER', categoryLabel:'兒童用藥｜止咳糖漿', timing:['午飯後','晚飯後','睡前'], dose:'每次 5 毫升（依爸爸媽媽量好刻度）', note:'喝完記得多喝溫白開水', confidence:'high' }
+      ],
+      emergencyCard: {
+        name: '小寶',
+        blood: '',
+        drugAllergies: '',
+        allergies: '',
+        heightCm: '',
+        weightKg: '',
+        birthDate: '',
+        ageInput: '6',
+        ageBaseYear: String(getNow().getFullYear()),
+        extraMeds: '',
+        condition: '',
+        notes: '請依大人指示用量服用',
+        contactName: '爸爸／媽媽',
+        contactPhone: ''
+      },
+      stars: 0,
+      pinHash: ''
+    };
+  }
+
+  function getKidSideRecord(){
+    if (isDemoFamily()){
+      const ds = getDemoState();
+      if (ds?.kidDemo) return ds.kidDemo;
+    }
+    const stored = store.get('medibite-kid-profile', null);
+    if (stored && typeof stored === 'object') return stored;
+    return defaultKidStarterProfile();
+  }
+
+  function saveKidSideRecord(nextRec){
+    if (isDemoFamily()){
+      const ds = getDemoState();
+      if (ds){
+        ds.kidDemo = nextRec;
+        saveDemoState(ds);
+        return true;
+      }
+    }
+    store.set('medibite-kid-profile', nextRec);
+    refreshAllViews();
+    return true;
+  }
+
+  function getKidSideCheckins(){
+    const tk = todayKey();
+    if (isDemoFamily()){
+      const ds = getDemoState();
+      return ds?.kidDemo?.checkins?.[tk] || {};
+    }
+    const all = store.get('medibite-kid-checkins', {});
+    return all[tk] || {};
+  }
+
+  function getKidStars(){
+    const rec = getKidSideRecord();
+    if (isDemoFamily()) return Number(rec?.stars) || 0;
+    const st = store.get('medibite-kid-stars', null);
+    return st && typeof st.total === 'number' ? st.total : (Number(rec?.stars) || 0);
+  }
+
+  function playKidSparkleSound(type = 'open'){
+    try{
+      setPlaybackAudioSession();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window.__mbAC || window.__mbAC.state === 'closed') window.__mbAC = new AC();
+      const ac = window.__mbAC;
+      if (ac.state !== 'running') ac.resume().catch(() => {});
+      const t0 = ac.currentTime;
+      const notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 783.99, 987.77];
+      notes.forEach((freq, idx) => {
+        const osc = ac.createOscillator(), gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const start = t0 + idx * 0.11;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.22, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.start(start); osc.stop(start + 0.35);
+      });
+    }catch{}
+  }
+
+  async function markKidCheckin(slotKey, slotLabel = ''){
+    const tk = todayKey();
+    const now = getNow();
+    const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const existing = getKidSideCheckins();
+    if (existing[slotKey]) return { alreadyDone: true, time: existing[slotKey], stars: getKidStars() };
+
+    let nextStars = getKidStars() + 1;
+    const rec = getKidSideRecord();
+    if (isDemoFamily()){
+      const ds = getDemoState();
+      if (!ds.kidDemo) ds.kidDemo = defaultKidStarterProfile();
+      if (!ds.kidDemo.checkins) ds.kidDemo.checkins = {};
+      if (!ds.kidDemo.checkins[tk]) ds.kidDemo.checkins[tk] = {};
+      ds.kidDemo.checkins[tk][slotKey] = hhmm;
+      ds.kidDemo.stars = nextStars;
+      saveDemoState(ds);
+    }else{
+      const all = store.get('medibite-kid-checkins', {});
+      if (!all[tk]) all[tk] = {};
+      all[tk][slotKey] = hhmm;
+      store.set('medibite-kid-checkins', all);
+      store.set('medibite-kid-stars', { total: nextStars, lastAt: Date.now() });
+      const savedProf = Object.assign({}, rec, { stars: nextStars });
+      store.set('medibite-kid-profile', savedProf);
+      refreshAllViews();
+    }
+    playKidSparkleSound('win');
+    await requestMobileNotifyPerm();
+    await sendMobileNotification(
+      `⭐ ${rec.displayName || '小寶'}完成吃藥任務！`,
+      `已於 ${hhmm} 完成「${slotLabel || slotKey}」吃藥，目前累計 ${nextStars} 顆健康星星！`,
+      '/?role=caregiver',
+      `medibite-kid-done-${tk}-${slotKey}`
+    );
+    return { alreadyDone: false, time: hhmm, stars: nextStars };
+  }
+
+  async function dispatchCaregiverKidNudge(){
+    const rec = getKidSideRecord();
+    const curSlot = getCurrentSlot();
+    const nudge = {
+      id: 'kn-' + Date.now(),
+      atMs: Date.now(),
+      fromName: isDemoFamily() ? (getDemoState()?.caregiverName || '爸爸媽媽') : '爸爸媽媽',
+      slotKey: curSlot.key,
+      slotLabel: curSlot.label,
+      message: `小熊傳來提醒：快去打開「${curSlot.label}」魔法寶箱吃藥領星星囉！`
+    };
+    const next = Object.assign({}, rec);
+    next.emergencyCard = Object.assign({}, next.emergencyCard || defaultEmergencyCard(rec.displayName), { _nudge: nudge });
+    saveKidSideRecord(next);
+    await requestMobileNotifyPerm();
+    await sendMobileNotification(
+      `🧸 ${rec.displayName} 的吃藥寶箱提醒！`,
+      nudge.message,
+      '/?role=kid',
+      'medibite-kid-nudge-' + nudge.id
+    );
+    showCarePop('🧸 已發送小熊提醒給寶貝', `通知「${rec.displayName}」打開 ${curSlot.label} 寶箱！`, 'assets/kid-welcome.webp');
+    toast(`🧸 已發送「${curSlot.label}」寶箱提醒給 ${rec.displayName}！`);
+  }
+
+  function ackKidNudge(){
+    const rec = getKidSideRecord();
+    const nudge = rec?.emergencyCard?._nudge;
+    if (!nudge) return;
+    const next = Object.assign({}, rec);
+    next.emergencyCard = Object.assign({}, next.emergencyCard, { _nudge: Object.assign({}, nudge, { ackAtMs: Date.now() }) });
+    saveKidSideRecord(next);
   }
 
   function getDemoState(){ return store.get(DEMO_KEY, null); }
@@ -2898,14 +3261,16 @@ window.CareEngine = (() => {
   function updatePwaContext(role){
     if (!role) return;
     const isEl = role === 'elder';
+    const isKid = role === 'kid';
     const man = $('#appManifest');
     if (man){
-      const want = isEl ? 'manifest-elder.json' : 'manifest-caregiver.json';
+      const want = isEl ? 'manifest-elder.json' : isKid ? 'manifest-kid.json' : 'manifest-caregiver.json';
       if (man.getAttribute('href') !== want) man.setAttribute('href', want);
     }
     const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-    if (appleTitle) appleTitle.setAttribute('content', isEl ? '吃藥幫手' : '藥食守門員');
-    if (!isDemoFamily()) document.title = isEl ? '長輩吃藥幫手｜藥食守門員' : '家人照顧管理｜藥食守門員';
+    if (appleTitle) appleTitle.setAttribute('content', isKid ? '吃藥小幫手' : isEl ? '吃藥幫手' : '藥食守門員');
+    if ($('#themeColorMeta')) $('#themeColorMeta').setAttribute('content', isKid ? '#E67E22' : '#3B7A57');
+    if (!isDemoFamily()) document.title = isKid ? '小熊吃藥小幫手｜兒童動畫版' : isEl ? '長輩吃藥幫手｜藥食守門員' : '家人照顧管理｜藥食守門員';
     if (location.protocol !== 'file:' && !isDemoFamily() && !new URLSearchParams(location.search).has('demo')){
       try{
         const u = new URL(location.href);
@@ -2920,19 +3285,23 @@ window.CareEngine = (() => {
   // ---- 角色與版面切換 ----
   function applyLayout(){
     const body = document.body;
-    body.classList.remove('role-elder', 'role-caregiver', 'demo-active', 'demo-split');
+    body.classList.remove('role-elder', 'role-caregiver', 'role-kid', 'demo-active', 'demo-split', 'demo-kid');
     if (isDemoFamily()){
       body.classList.add('demo-active');
       if (state.demoLayout === 'split'){
         body.classList.add('demo-split');
       }else if (state.demoLayout === 'elder'){
         body.classList.add('role-elder');
+      }else if (state.demoLayout === 'kid'){
+        body.classList.add('demo-kid');
+        body.classList.add('role-kid');
       }else{
         body.classList.add('role-caregiver');
       }
       $$('[data-dlayout]').forEach(b => b.classList.toggle('active', b.dataset.dlayout === state.demoLayout));
     }else{
-      body.classList.add(state.role === 'elder' ? 'role-elder' : 'role-caregiver');
+      const rCls = state.role === 'elder' ? 'role-elder' : state.role === 'kid' ? 'role-kid' : 'role-caregiver';
+      body.classList.add(rCls);
       if (state.role) updatePwaContext(state.role);
     }
     const cb = $('#cloudBadge');
@@ -2948,8 +3317,9 @@ window.CareEngine = (() => {
   function setRole(role){
     state.role = role;
     store.set('medibite-role', role);
-    if (role === 'elder' && isDemoFamily() && state.demoLayout === 'caregiver') state.demoLayout = 'elder';
-    if (role === 'caregiver' && isDemoFamily() && state.demoLayout === 'elder') state.demoLayout = 'caregiver';
+    if (role === 'elder' && isDemoFamily() && (state.demoLayout === 'caregiver' || state.demoLayout === 'kid')) state.demoLayout = 'elder';
+    if (role === 'kid' && isDemoFamily()) state.demoLayout = 'kid';
+    if (role === 'caregiver' && isDemoFamily() && (state.demoLayout === 'elder' || state.demoLayout === 'kid')) state.demoLayout = 'caregiver';
     updatePwaContext(role);
     applyLayout();
     refreshAllViews();
@@ -3019,6 +3389,7 @@ window.CareEngine = (() => {
   }
 
   function getActiveMeds(){
+    if (state.selectedTarget === KID_ID) return getKidSideRecord()?.meds || [];
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match) return match.doc.meds || [];
@@ -3028,6 +3399,10 @@ window.CareEngine = (() => {
   }
 
   async function saveActiveMeds(meds){
+    if (state.selectedTarget === KID_ID){
+      const cur = getKidSideRecord();
+      return saveKidSideRecord(Object.assign({}, cur, { meds }));
+    }
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const targetId = state.selectedTarget;
       if (isDemoFamily()){
@@ -3056,6 +3431,11 @@ window.CareEngine = (() => {
 
   async function syncCondsToCloud(combinedConds){
     const clean = Array.isArray(combinedConds) ? [...new Set(combinedConds)].slice(0, 20) : [];
+    if (state.selectedTarget === KID_ID){
+      const cur = getKidSideRecord();
+      saveKidSideRecord(Object.assign({}, cur, { conds: clean }));
+      return;
+    }
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const tid = state.selectedTarget;
       if (isDemoFamily()){
@@ -3076,6 +3456,10 @@ window.CareEngine = (() => {
   }
 
   function getActiveRemoteConds(){
+    if (state.selectedTarget === KID_ID){
+      const kid = getKidSideRecord();
+      return Array.isArray(kid?.conds) ? kid.conds : [];
+    }
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match && Array.isArray(match.doc.conds)) return match.doc.conds;
@@ -3085,6 +3469,10 @@ window.CareEngine = (() => {
   }
 
   function getSavedToast(){
+    if (state.selectedTarget === KID_ID){
+      const kr = getKidSideRecord();
+      return `已儲存並同步到小朋友「${kr.displayName}」的寶箱任務清單`;
+    }
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match) return `已儲存並同步到「${match.doc.displayName}」的長輩清單`;
@@ -3093,6 +3481,10 @@ window.CareEngine = (() => {
   }
 
   function getActiveEmergencyCard(){
+    if (state.selectedTarget === KID_ID){
+      const kr = getKidSideRecord();
+      return Object.assign(defaultEmergencyCard(kr.displayName), kr.emergencyCard || {});
+    }
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       if (match) return Object.assign(defaultEmergencyCard(match.doc.displayName), match.doc.emergencyCard || {});
@@ -3125,9 +3517,19 @@ window.CareEngine = (() => {
     $('#emContactPhone').value = c.contactPhone || '';
   }
 
-  // 共用緊急醫療卡儲存（自動保留 _reminders 與 _nudge，嚴格區分自己 vs 長輩）
+  // 共用緊急醫療卡儲存（自動保留 _reminders 與 _nudge，嚴格區分自己 vs 長輩 vs 兒童）
   async function saveEmergencyCardObject(rawFields, targetId = state.selectedTarget || 'self'){
     const fieldsWithMetaCheck = Object.assign({}, rawFields);
+    if (targetId === KID_ID){
+      const kr = getKidSideRecord();
+      const prev = kr.emergencyCard || {};
+      if (String(prev.ageInput || '') === String(fieldsWithMetaCheck.ageInput || '') && prev.ageBaseYear){
+        fieldsWithMetaCheck.ageBaseYear = prev.ageBaseYear;
+      }
+      const merged = Object.assign({}, prev, stripEmergencyMeta(fieldsWithMetaCheck));
+      saveKidSideRecord(Object.assign({}, kr, { displayName: merged.name, emergencyCard: merged }));
+      return merged;
+    }
     if (targetId && targetId !== 'self'){
       if (isDemoFamily()){
         const ds = getDemoState();
@@ -3180,6 +3582,11 @@ window.CareEngine = (() => {
   }
 
   async function saveElderEmergencyMeta(targetId, metaPatch){
+    if (targetId === KID_ID){
+      const kr = getKidSideRecord();
+      const merged = Object.assign({}, kr.emergencyCard || defaultEmergencyCard(kr.displayName), metaPatch);
+      return saveKidSideRecord(Object.assign({}, kr, { emergencyCard: merged }));
+    }
     if (targetId && targetId !== 'self'){
       if (isDemoFamily()){
         const ds = getDemoState();
@@ -3235,11 +3642,25 @@ window.CareEngine = (() => {
       contactName: $('#emContactName').value.trim(),
       contactPhone: $('#emContactPhone').value.trim()
     }, state.selectedTarget || 'self');
-    if (card) toast(`已儲存並同步「${card.name}」的緊急醫療卡`);
+    if (card){
+      toast(`已儲存並同步「${card.name}」的緊急醫療卡`);
+      showCarePop('🛡️ 緊急醫療卡已更新', `已同步至「${card.name}」資料`);
+    }
   }
 
-  // ---- 自己端大字藥表檢視狀態與勾選「已吃完」（與長輩端獨立分開） ----
+  // ---- 自己端大字藥表檢視狀態與勾選「已吃完」（與長輩／兒童端獨立分開） ----
   function getScheduleViewMeta(){
+    if (state.selectedTarget === KID_ID){
+      const kr = getKidSideRecord();
+      return {
+        isRemote: true,
+        isKid: true,
+        targetId: KID_ID,
+        targetName: kr.displayName || '小寶',
+        checkins: getKidSideCheckins(),
+        reminders: getElderReminders(kr)
+      };
+    }
     if (state.selectedTarget && state.selectedTarget !== 'self'){
       const match = getBoundEldersList().find(x => x.id === state.selectedTarget);
       return {
@@ -3287,7 +3708,11 @@ window.CareEngine = (() => {
       store.set('medibite-checkins', all);
       refreshAllViews();
     }
-    if (!removing && $('#selfReminderBanner')) $('#selfReminderBanner').classList.remove('on');
+    if (!removing){
+      if ($('#selfReminderBanner')) $('#selfReminderBanner').classList.remove('on');
+      playGentleChime();
+      showCarePop('☑ 完成這個時段吃藥！', `已記錄於 ${hhmm}，健康守護持續累積中`);
+    }
     toast(removing ? '已取消這個時段的服藥勾選' : `☑ 已勾選在 ${hhmm} 吃完這時段藥物`);
   }
 
@@ -4099,13 +4524,21 @@ window.CareEngine = (() => {
     renderRmExtrasList();
   });
 
-  function openCaregiverReminderModal(elderId){
-    const match = getBoundEldersList().find(x => x.id === elderId);
-    if (!match) return;
-    _remTargetId = elderId;
-    const rem = getElderReminders(match.doc);
-    $('#remModalTitle').textContent = `設定「${match.doc.displayName}」的吃藥提醒`;
-    $('#remModalSub').textContent = '設定早中晚睡前及其他時段；到點時會發送手機通知並播放提示音，超過 60 分鐘未打卡自動紅燈置頂。';
+  function openCaregiverReminderModal(targetId){
+    let doc = null;
+    if (targetId === KID_ID){
+      doc = getKidSideRecord();
+    }else{
+      const match = getBoundEldersList().find(x => x.id === targetId);
+      doc = match?.doc || null;
+    }
+    if (!doc) return;
+    _remTargetId = targetId;
+    const rem = getElderReminders(doc);
+    $('#remModalTitle').textContent = `設定「${doc.displayName}」的吃藥提醒`;
+    $('#remModalSub').textContent = targetId === KID_ID
+      ? '設定寶貝早中晚睡前與自訂時間；到點時會傳送手機通知並提示打開小熊寶箱！'
+      : '設定早中晚睡前及其他時段；到點時會發送手機通知並播放提示音，超過 60 分鐘未打卡自動紅燈置頂。';
     $('#rmEnabled').checked = !!rem.enabled;
     $('#rmMorning').value = rem.times.morning;
     $('#rmNoon').value = rem.times.noon;
@@ -4117,8 +4550,12 @@ window.CareEngine = (() => {
     $('#rmCustomMsg').value = rem.customMsg || '';
     $('#reminderModal').classList.add('on');
   }
-  async function dispatchCaregiverNudge(elderId, customMsgOverride = null){
-    const match = getBoundEldersList().find(x => x.id === elderId);
+  async function dispatchCaregiverNudge(targetId, customMsgOverride = null){
+    if (targetId === KID_ID){
+      await dispatchCaregiverKidNudge();
+      return;
+    }
+    const match = getBoundEldersList().find(x => x.id === targetId);
     if (!match) return;
     const curSlot = getCurrentSlot();
     const rem = getElderReminders(match.doc);
@@ -4135,7 +4572,7 @@ window.CareEngine = (() => {
       slotLabel: curSlot.label,
       message: msg.slice(0, 120)
     };
-    const ok = await saveElderEmergencyMeta(elderId, { _nudge: nudge });
+    const ok = await saveElderEmergencyMeta(targetId, { _nudge: nudge });
     if (ok){
       await requestMobileNotifyPerm();
       const sentMobile = await sendMobileNotification(
@@ -4144,6 +4581,7 @@ window.CareEngine = (() => {
         '/?role=elder',
         'medibite-nudge-' + nudge.id
       );
+      showCarePop('🔔 已發送吃藥提醒', `已通知「${match.doc.displayName}」吃 ${curSlot.label} 的藥`);
       toast(`🔔 已送出「${curSlot.label}吃藥提醒」給 ${match.doc.displayName}！${sentMobile ? '（已發送手機通知）' : ''}`);
     }else toast('提醒發送失敗，請確認網路連線');
   }
@@ -4685,6 +5123,264 @@ window.CareEngine = (() => {
     }
   }
 
+  // ---- 小朋友兒童動畫版（Nano Banana 3D 繪本角色＋開箱／完成慶祝動畫＋集星星徽章） ----
+  const KID_BADGE_MILESTONES = [
+    { need: 1, title: '勇敢第一步', desc: '獲得第 1 顆星星', img: 'assets/kid-medal.png' },
+    { need: 3, title: '健康小尖兵', desc: '累計 3 顆星星', img: 'assets/kid-medal.png' },
+    { need: 7, title: '元氣小超人', desc: '累計 7 顆星星', img: 'assets/kid-medal.png' },
+    { need: 14, title: '守護小隊長', desc: '累計 14 顆星星', img: 'assets/kid-thumb.png' }
+  ];
+
+  function openKidCelebrateModal(slotLabel, starsCount){
+    if ($('#kCelImg')) $('#kCelImg').src = `assets/kid-celebrate.webp?v=${Date.now()}`;
+    if ($('#kCelTitle')) $('#kCelTitle').textContent = `太棒了！${slotLabel}任務完成 ⭐`;
+    if ($('#kCelSub')) $('#kCelSub').textContent = '小熊給你拍拍手！獲得 1 顆閃亮星星，爸爸媽媽也收到好消息囉！';
+    if ($('#kCelStarCount')) $('#kCelStarCount').textContent = `目前累計：${starsCount} 顆健康星星`;
+    const unlockedCount = KID_BADGE_MILESTONES.filter(b => starsCount >= b.need).length;
+    if ($('#kCelBadgeMsg')) $('#kCelBadgeMsg').textContent = `已點亮 ${unlockedCount} / ${KID_BADGE_MILESTONES.length} 枚獎勵徽章！`;
+    $('#kidCelebrateModal')?.classList.add('on');
+  }
+  if ($('#kBtnCelebrateDone')) $('#kBtnCelebrateDone').onclick = () => $('#kidCelebrateModal')?.classList.remove('on');
+  if ($('#kidCelebrateModal')) $('#kidCelebrateModal').onclick = e => { if (e.target.id === 'kidCelebrateModal') $('#kidCelebrateModal').classList.remove('on'); };
+
+  async function runKidFoodCheck(imgSrc){
+    const rec = getKidSideRecord();
+    state.kidFoodState = { loading: true, src: imgSrc };
+    renderKidShell();
+    try{
+      const dataUrl = await toB64(imgSrc, 820);
+      const data = await analyze('food', dataUrl, '');
+      const items = normalizeScannedItems(data);
+      const hits = runRules(items, rec.meds || [], getCombinedConds());
+      const worst = hits.some(h => h.rule.level === 'red') ? 'red' : hits.length ? 'yellow' : 'green';
+      const firstName = items[0]?.name || '這份食物';
+      const plainMsg = worst === 'red'
+        ? `小熊提醒先別吃「${firstName}」喔！${hits[0].rule.advice}`
+        : worst === 'yellow'
+          ? `小熊提醒「${firstName}」要注意一下，先問爸爸媽媽可不可以吃～`
+          : `太好了！「${firstName}」看過沒問題，可以安心吃喔！`;
+      state.kidFoodState = { loading: false, level: worst === 'yellow' ? 'amber' : worst, plainMsg };
+    }catch(e){
+      state.kidFoodState = { loading: false, level: 'amber', plainMsg: '小熊剛剛沒看清楚，可以請爸爸媽媽幫忙看成分表喔！' };
+    }
+    renderKidShell();
+  }
+
+  function renderKidShell(){
+    const root = $('#kidShell');
+    if (!root) return;
+    const rec = getKidSideRecord();
+    const meds = rec.meds || [];
+    const checkins = getKidSideCheckins();
+    const stars = getKidStars();
+    const rem = getElderReminders(rec);
+    const allSlots = meds.some(m => (m.timing || []).includes('其他時段')) ? [...SLOTS, OTHER_SLOT] : SLOTS;
+    const activeKey = state.kidSelectedSlotKey && allSlots.some(s => s.key === state.kidSelectedSlotKey)
+      ? state.kidSelectedSlotKey : getCurrentSlot().key;
+    const curSlot = allSlots.find(s => s.key === activeKey) || getCurrentSlot();
+    const curList = slotMeds(curSlot, meds);
+    const doneTime = checkins[curSlot.key];
+    const opened = !!state.kidOpenedSlots[curSlot.key];
+    const nudge = rec?.emergencyCard?._nudge;
+    const hasActiveNudge = !!(nudge && nudge.atMs && (!nudge.ackAtMs || nudge.atMs > nudge.ackAtMs) && (Date.now() - nudge.atMs < 12 * 3600 * 1000));
+
+    const slotEmoji = { morning:'☀️', noon:'🌤️', evening:'🌙', bed:'🛌', other:'✨' };
+    const slotTabsHtml = allSlots.map(s => {
+      const sDone = !!checkins[s.key];
+      const sMeds = slotMeds(s, meds);
+      return `<button type="button" class="k-slot-chip ${s.key === curSlot.key ? 'active' : ''} ${sDone ? 'done' : ''}" data-kslot="${esc(s.key)}">
+        <span>${slotEmoji[s.key] || '💊'} ${esc(s.label)}</span>
+        <span style="font-size:13px;opacity:.9">${sDone ? '⭐ 完成' : sMeds.length ? `${sMeds.length} 種任務` : '休息中'}</span>
+      </button>`;
+    }).join('');
+
+    let questHtml = '';
+    if (!curList.length){
+      questHtml = `
+        <div class="k-quest-card" style="border-color:#C6DCCB;background:#F7FBF8">
+          <img src="assets/kid-welcome.webp" alt="小熊休息中" style="width:150px;height:150px;object-fit:contain">
+          <h2 style="margin:6px 0;color:#1E5638">${esc(curSlot.label)}不用吃藥喔！</h2>
+          <p style="margin:0 0 12px;color:#2E4A39">記得多喝溫開水、多吃蔬果，照顧好身體就是最棒的小超人！</p>
+        </div>`;
+    }else if (doneTime){
+      questHtml = `
+        <div class="k-quest-card" style="border-color:#22C55E;background:linear-gradient(180deg,#F3FDF6 0%,#E2F9EA 100%)">
+          <img src="assets/kid-medal.png" alt="完成勳章" style="width:150px;height:150px;object-fit:contain">
+          <h2 style="margin:6px 0;color:#14532D">太厲害！${esc(curSlot.label)}已完成 ⭐</h2>
+          <p style="margin:0 0 8px;color:#166534;font-weight:700">已經在 ${esc(doneTime)} 領取閃亮星星囉！</p>
+          <p style="margin:0;font-size:15.5px;color:#1D4F33">為了保護身體安全，同一個時段只能領一次星星喔！下次吃藥時間再來打開魔法寶箱～</p>
+        </div>`;
+    }else if (!opened){
+      questHtml = `
+        <div class="k-quest-card">
+          <div class="k-box-stage" id="kBoxStage" title="點開魔法寶箱！">
+            <img src="assets/kid-gift-idle.webp" alt="魔法吃藥寶箱">
+          </div>
+          <h2 style="margin:4px 0 6px;color:#7A3200">🎁 ${esc(curSlot.label)}的魔法寶箱送到囉！</h2>
+          <p style="margin:0 0 14px;color:#6E3802">裡面藏著 ${curList.length} 個健康小任務，快點開來看看是什麼吧！</p>
+          <button type="button" class="k-big-btn" id="kBtnOpenQuest">🎁 點開魔法寶箱！</button>
+        </div>`;
+    }else{
+      questHtml = `
+        <div class="k-quest-card" style="border-color:#D97706">
+          <div class="k-box-stage" style="cursor:default">
+            <img src="assets/kid-box-open.webp" alt="魔法寶箱已打開">
+          </div>
+          <h2 style="margin:4px 0 6px;color:#7A3200">✨ 打開啦！${esc(curSlot.label)}任務清單</h2>
+          <p style="margin:0 0 10px;color:#6E3802">請爸爸媽媽幫忙確認份量後，配溫白開水乖乖吃完喔！</p>
+          <div class="k-med-list">
+            ${curList.map(m => `
+              <div class="k-med-item">
+                <b>💊 ${esc(shortName(m.name))}</b>
+                <div style="color:#7A4A05;font-weight:700;margin-top:2px">份量：${esc(m.dose || '請爸爸媽媽協助量好')}</div>
+                ${m.note ? `<div style="font-size:15px;color:#8D4B06;margin-top:4px">💡 小提醒：${esc(m.note)}</div>` : ''}
+              </div>`).join('')}
+          </div>
+          <button type="button" class="k-big-btn green" id="kBtnCompleteQuest">⭐ 我乖乖吃完藥了！（領取獎勵星星）</button>
+        </div>`;
+    }
+
+    const badgesHtml = KID_BADGE_MILESTONES.map(b => {
+      const ok = stars >= b.need;
+      return `<div class="k-badge-card ${ok ? 'unlocked' : 'locked'}">
+        <img src="${b.img}" alt="${esc(b.title)}">
+        <b style="display:block;color:#7A3200;font-size:16px">${esc(b.title)}</b>
+        <div style="font-size:13.5px;color:#6E3802">${ok ? '✓ 已解鎖獲得' : `還差 ${b.need - stars} 顆星`}</div>
+      </div>`;
+    }).join('');
+
+    const kf = state.kidFoodState;
+    let foodCardHtml = '';
+    if (kf?.loading){
+      foodCardHtml = `<div style="display:flex;align-items:center;gap:12px;background:#F5FAF6;border:2px solid #A9CBB5;border-radius:16px;padding:12px;margin-top:10px">
+        <img src="assets/cg-ai-scan.webp" alt="" style="width:68px;height:68px;object-fit:contain">
+        <b>小熊偵探正在幫你檢查食物能不能吃喔…</b>
+      </div>`;
+    }else if (kf){
+      const iconSt = kf.level === 'red' ? '🛑' : kf.level === 'amber' ? '⚠️' : '🟢';
+      foodCardHtml = `<div style="background:#FFF;border:2px solid #E69A32;border-radius:16px;padding:14px;margin-top:10px;font-weight:700;color:#4B2A0A">${iconSt} ${esc(kf.plainMsg)}</div>`;
+    }
+
+    const nudgeBanner = hasActiveNudge ? `
+      <div style="background:linear-gradient(135deg,#FFF4DB 0%,#FFE6B3 100%);border:3px solid #D97706;border-radius:20px;padding:14px 16px;margin-bottom:14px;animation:kRevealPop .35s ease">
+        <div style="font-weight:900;font-size:20px;color:#7A3200">🔔 ${esc(nudge.fromName || '爸爸媽媽')}傳來小熊提醒！</div>
+        <div style="margin:6px 0 10px;font-weight:700;color:#5C2D00">${esc(nudge.message)}</div>
+        <button type="button" class="k-big-btn" id="kBtnAckNudge" style="min-height:50px;font-size:18px">✓ 知道囉，馬上開寶箱！</button>
+      </div>` : '';
+
+    const speechKid = doneTime
+      ? `${rec.displayName}好棒！${curSlot.label}的藥已經吃過了，目前一共有${stars}顆健康星星。`
+      : curList.length
+        ? `哈囉${rec.displayName}，現在是${curSlot.label}時間，快點開小熊寶箱吃藥領星星吧！`
+        : `${rec.displayName}你好，${curSlot.label}不用吃藥，記得多喝白開水喔。`;
+
+    root.innerHTML = `
+      <div class="k-hero-card">
+        <img class="k-hero-bear" src="assets/kid-welcome.webp" alt="小熊藥藥精靈">
+        <div style="flex:1;min-width:210px">
+          <div style="font-size:25px;font-weight:900;color:#6E3802;line-height:1.25">哈囉 ${esc(rec.displayName)}！一起打敗細菌大魔王！</div>
+          <div style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="k-star-pill"><img src="assets/kid-medal.png" alt="">我的星星：${stars} 顆</span>
+            <button type="button" class="btn sm" id="kBtnSpeak" style="background:#fff;border-color:#E69A32;color:#7A3200">🔊 小熊唸給我聽</button>
+            <button type="button" class="btn sm" id="kBtnPwaInstall" style="background:#fff;border-color:#A9CBB5;color:#1E5638">📲 加到桌面</button>
+          </div>
+        </div>
+      </div>
+      ${nudgeBanner}
+      <div class="k-slot-bar">${slotTabsHtml}</div>
+      ${questHtml}
+      <div class="k-quest-card" style="text-align:left;border-color:#F3D19C">
+        <h3 style="margin:0 0 6px;color:#7A3200">🏆 我的獎勵徽章牆</h3>
+        <div style="font-size:15px;color:#8D4B06">每次準時吃藥集滿星星就能解鎖小熊閃亮勳章喔！</div>
+        <div class="k-badge-grid">${badgesHtml}</div>
+      </div>
+      <div class="k-quest-card" style="text-align:left;border-color:#A9CBB5;background:#FAFDFB">
+        <h3 style="margin:0 0 6px;color:#1E5638">🍎 點心或飲料能不能吃？讓小熊偵探看看！</h3>
+        <div class="row">
+          <label class="k-big-btn soft" for="kFoodFile" style="width:auto;flex:1">📷 拍照問小熊</label>
+          <input type="file" id="kFoodFile" accept="image/*" style="display:none">
+          ${effMode === 'demo' ? '<button type="button" class="k-big-btn soft" id="kFoodDemoSample" style="width:auto">試看範例飲料</button>' : ''}
+        </div>
+        ${foodCardHtml}
+      </div>
+      <div class="e-switch-wrap">
+        <button class="e-hold-btn" id="kHoldSwitch">
+          <div class="e-hold-fill" id="kHoldFill"></div>
+          <span class="e-hold-txt" id="kHoldTxt">大人請按住不放 3 秒：切回家人管理畫面</span>
+        </button>
+      </div>`;
+
+    bindKidEvents(speechKid, curSlot, stars);
+  }
+
+  let _kidHoldRaf = null;
+  function bindKidEvents(speechKid, curSlot, stars){
+    const root = $('#kidShell');
+    if (!root) return;
+    if ($('#kBtnSpeak')) $('#kBtnSpeak').onclick = () => { requestMobileNotifyPerm(); speakText(speechKid, $('#kBtnSpeak')); };
+    if ($('#kBtnPwaInstall')) $('#kBtnPwaInstall').onclick = () => triggerAutoPwaInstall('kid');
+    if ($('#kBtnAckNudge')) $('#kBtnAckNudge').onclick = () => { ackKidNudge(); playKidSparkleSound('open'); renderKidShell(); };
+    root.querySelectorAll('[data-kslot]').forEach(b => b.onclick = () => {
+      state.kidSelectedSlotKey = b.dataset.kslot;
+      renderKidShell();
+    });
+    const doOpen = () => {
+      playKidSparkleSound('open');
+      state.kidOpenedSlots[curSlot.key] = true;
+      renderKidShell();
+    };
+    if ($('#kBtnOpenQuest')) $('#kBtnOpenQuest').onclick = doOpen;
+    if ($('#kBoxStage')) $('#kBoxStage').onclick = doOpen;
+    if ($('#kBtnCompleteQuest')) $('#kBtnCompleteQuest').onclick = async () => {
+      const res = await markKidCheckin(curSlot.key, curSlot.label);
+      if (res && !res.alreadyDone){
+        openKidCelebrateModal(curSlot.label, res.stars);
+      }
+      renderKidShell();
+    };
+    if ($('#kFoodFile')) $('#kFoodFile').onchange = e => {
+      const f = e.target.files[0]; if (f) runKidFoodCheck(URL.createObjectURL(f));
+      e.target.value = '';
+    };
+    if ($('#kFoodDemoSample')) $('#kFoodDemoSample').onclick = () => runKidFoodCheck('assets/demo-tea.jpg');
+
+    const holdBtn = $('#kHoldSwitch'), fill = $('#kHoldFill'), txt = $('#kHoldTxt');
+    if (holdBtn){
+      holdBtn.oncontextmenu = e => e.preventDefault();
+      let holding = false;
+      const resetHold = () => {
+        holding = false;
+        if (_kidHoldRaf) cancelAnimationFrame(_kidHoldRaf);
+        _kidHoldRaf = null;
+        if (fill) fill.style.width = '0%';
+        if (txt) txt.textContent = '大人請按住不放 3 秒：切回家人管理畫面';
+      };
+      holdBtn.onpointerdown = e => {
+        e.preventDefault();
+        resetHold();
+        holding = true;
+        try{ if (e.pointerId != null) holdBtn.setPointerCapture(e.pointerId); }catch{}
+        const t0 = performance.now();
+        const step = now => {
+          if (!holding) return;
+          const pct = Math.min(100, ((now - t0) / 3000) * 100);
+          fill.style.width = pct + '%';
+          const left = Math.max(0, Math.ceil((3000 - (now - t0)) / 1000));
+          txt.textContent = pct >= 100 ? '放開後輸入 4 位數密碼…' : `請繼續按住…（剩 ${left} 秒）`;
+          if (pct >= 100){
+            resetHold();
+            openPinUnlockModal();
+            return;
+          }
+          _kidHoldRaf = requestAnimationFrame(step);
+        };
+        _kidHoldRaf = requestAnimationFrame(step);
+      };
+      ['pointerup', 'pointercancel'].forEach(ev => holdBtn.addEventListener(ev, resetHold));
+      holdBtn.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') resetHold(); });
+    }
+  }
+
   // ---- 通用 PIN 驗證彈窗（支援切回家人模式／取消連結／編輯長輩醫療卡） ----
   let pinBuf = '';
   let _pinOnSuccess = null;
@@ -4696,14 +5392,14 @@ window.CareEngine = (() => {
     pinBuf = '';
     renderPinDots();
     $('#pinErr').textContent = '';
-    const rec = getElderSideRecord();
+    const rec = (state.role === 'kid' || state.demoLayout === 'kid') ? getKidSideRecord() : getElderSideRecord();
     const hasPin = !!(rec && rec.pinHash);
     _pinOnSuccess = typeof onSuccess === 'function' ? onSuccess : () => { setRole('caregiver'); toast('密碼正確，已切回家人／一般模式'); };
     if ($('#pinTitle')) $('#pinTitle').textContent = title;
     $('#pinUnboundBypass').style.display = (!hasPin && allowBypass) ? '' : 'none';
     $('#pinSub').textContent = sub || (hasPin
       ? (isDemoFamily() ? '請輸入照顧者設定的 4 位數密碼（示範家庭預設密碼為 1234）' : '為避免誤觸操作，請照顧者輸入 4 位數密碼。')
-      : '目前尚未綁定家人、未設定密碼；若剛才誤選長輩模式，可按下方按鈕直接切回。');
+      : '目前尚未綁定家人、未設定密碼；若剛才誤選長輩或兒童模式，可按下方按鈕直接切回。');
     $('#pinModal').classList.add('on');
   }
   function openPinUnlockModal(){
@@ -4715,7 +5411,7 @@ window.CareEngine = (() => {
   }
   async function trySubmitPin(){
     if (pinBuf.length < 4) return;
-    const rec = getElderSideRecord();
+    const rec = (state.role === 'kid' || state.demoLayout === 'kid') ? getKidSideRecord() : getElderSideRecord();
     const enteredHash = await sha256Hex(pinBuf);
     if (rec && rec.pinHash && enteredHash === rec.pinHash){
       $('#pinModal').classList.remove('on');
@@ -4787,27 +5483,32 @@ window.CareEngine = (() => {
     const sel = $('#activeTargetSel');
     if (!sel) return;
     const elders = getBoundEldersList();
-    const opts = [`<option value="self">我自己（${isElderCloudBound() ? '個人同步中' : '僅本人本機／不混入長輩'}）</option>`]
-      .concat(elders.map(e => `<option value="${esc(e.id)}">長輩：${esc(e.doc.displayName)}（會即時同步給長輩）</option>`));
+    const kidRec = getKidSideRecord();
+    const opts = [`<option value="self">我自己（${isElderCloudBound() ? '個人同步中' : '僅本人本機／不混入他人'}）</option>`]
+      .concat(elders.map(e => `<option value="${esc(e.id)}">長輩：${esc(e.doc.displayName)}（會即時同步給長輩）</option>`))
+      .concat([`<option value="${KID_ID}">小朋友：${esc(kidRec.displayName || '小寶')}（兒童動畫版即時同步）</option>`]);
     sel.innerHTML = opts.join('');
-    if (!elders.some(e => e.id === state.selectedTarget)) state.selectedTarget = 'self';
+    if (state.selectedTarget !== KID_ID && !elders.some(e => e.id === state.selectedTarget)) state.selectedTarget = 'self';
     sel.value = state.selectedTarget;
-    const isElder = state.selectedTarget !== 'self';
-    const targetName = elders.find(e => e.id === state.selectedTarget)?.doc?.displayName;
+    const isSelf = state.selectedTarget === 'self';
+    const isKidTarget = state.selectedTarget === KID_ID;
+    const targetName = isKidTarget ? (kidRec.displayName || '小寶') : elders.find(e => e.id === state.selectedTarget)?.doc?.displayName;
     const banner = $('#targetBanner');
     if (banner){
-      banner.classList.toggle('is-elder', isElder);
-      banner.classList.toggle('is-self', !isElder);
+      banner.classList.toggle('is-elder', !isSelf);
+      banner.classList.toggle('is-self', isSelf);
     }
     if ($('#btnTargetSelf')){
-      $('#btnTargetSelf').classList.toggle('pri', !isElder);
+      $('#btnTargetSelf').classList.toggle('pri', isSelf);
     }
     if ($('#schedTabLabel')){
-      $('#schedTabLabel').textContent = isElder ? `${targetName || '長輩'}的大字藥表` : '我的大字藥表';
+      $('#schedTabLabel').textContent = !isSelf ? `${targetName || (isKidTarget ? '寶貝' : '長輩')}的藥表` : '我的大字藥表';
     }
-    $('#targetSyncNote').textContent = targetName
-      ? `正在幫長輩「${targetName}」建檔藥品／保健品／提醒（與您自己的用藥完全分開），儲存後長輩手機立即更新！`
-      : (isElderCloudBound() ? '目前管理您自己的藥品、類別與提醒，與家中其他長輩完全分開不混淆。' : '目前管理您自己的藥品與吃藥提醒，完全獨立保存於本人資料，不會與長輩端混淆。');
+    $('#targetSyncNote').textContent = isKidTarget
+      ? `正在幫寶貝「${targetName}」建檔藥物／營養品與提醒，儲存後兒童動畫版寶箱會立刻更新！`
+      : targetName
+        ? `正在幫長輩「${targetName}」建檔藥品／保健品／提醒（與您自己的用藥完全分開），儲存後長輩手機立即更新！`
+        : (isElderCloudBound() ? '目前管理您自己的藥品、類別與提醒，與家中其他長輩與孩子完全分開不混淆。' : '目前管理您自己的藥品與吃藥提醒，完全獨立保存於本人資料，不會與長輩或孩子混淆。');
   }
   if ($('#btnTargetSelf')) $('#btnTargetSelf').onclick = () => {
     state.selectedTarget = 'self';
@@ -4859,63 +5560,118 @@ window.CareEngine = (() => {
 
     if (!evaluated.length){
       listEl.innerHTML = '<div class="empty">目前還沒有已綁定的長輩。請長輩到「家人連結」產生 6 位數代碼，或在上方點「載入示範家庭」。</div>';
-      return;
+    }else{
+      listEl.innerHTML = evaluated.map(item => {
+        const { id, doc: d, shares, evalResult } = item;
+        const isOverdue = evalResult.overdueCount > 0;
+        const redSlots = evalResult.slots.filter(s => s.status === 'red').map(s => s.slot.label).join('、');
+        const rem = getElderReminders(d);
+        const nudge = d.emergencyCard?._nudge;
+        let nudgeStatusHtml = '';
+        if (nudge && nudge.atMs && (Date.now() - nudge.atMs < 24 * 3600 * 1000)){
+          const nd = new Date(nudge.atMs);
+          const nh = `${String(nd.getHours()).padStart(2,'0')}:${String(nd.getMinutes()).padStart(2,'0')}`;
+          const acked = nudge.ackAtMs && nudge.ackAtMs >= nudge.atMs;
+          nudgeStatusHtml = `<div class="hint" style="margin:6px 0 0;color:${acked ? 'var(--green)' : '#7A4A05'};font-weight:700">${acked ? `✓ 已收到長輩確認（${nh} 發送的提醒）` : `🔔 已於 ${nh} 發送手機通知提醒吃藥，等待長輩確認`}</div>`;
+        }
+        const sharesHtml = (shares || []).slice(0, 4).map(sh => {
+          const lightColor = sh.level === 'red' ? 'red' : sh.level === 'amber' ? 'yellow' : 'green';
+          const label = sh.level === 'red' ? '紅燈' : sh.level === 'amber' ? '黃燈' : '綠燈';
+          return `<div class="share-item">
+            <span class="light ${lightColor}" style="margin-top:5px"></span>
+            <div><b>${esc(label)}｜${esc(sh.foodName)}</b><div class="hint" style="margin:2px 0 0">${esc(sh.summary)}${sh.timeLabel ? ' · ' + esc(sh.timeLabel) : ''}</div></div>
+          </div>`;
+        }).join('');
+
+        return `
+          <article class="elder-dash-card ${isOverdue ? 'overdue' : ''}" data-elder-id="${esc(id)}">
+            ${isOverdue ? `<div class="overdue-banner">${icon('alert')}<span>逾時警訊（已置頂）：「${esc(d.displayName)}」的【${esc(redSlots)}】已超過設定時間 60 分鐘未打卡！</span></div>` : ''}
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <h3 style="margin:0;font-size:21px">${esc(d.displayName)}</h3>
+                <div class="hint" style="margin:2px 0 0">目前用藥 ${d.meds?.length || 0} 種 · 手機提醒${rem.enabled ? '已開啟' : '已暫停'}${d.emergencyCard?.contactPhone ? ' · 緊急聯絡 ' + esc(d.emergencyCard.contactPhone) : ''}</div>
+              </div>
+              <div class="row">
+                <button class="btn sm pri" data-care-meds="${esc(id)}">替他建檔藥袋</button>
+                <button class="btn sm" data-care-card="${esc(id)}">緊急醫療卡（可編輯）</button>
+                <button class="btn sm" data-care-rem="${esc(id)}">⏰ 設定提醒（含其他時段）</button>
+                <button class="btn sm" style="border-color:var(--amber);background:var(--amber-bg);color:#7A4A05" data-care-nudge="${esc(id)}">🔔 點此提醒吃藥（手機通知）</button>
+                <button class="btn sm" data-care-pin="${esc(id)}">重設密碼</button>
+                <button class="btn sm danger" data-care-unlink="${esc(id)}">解除綁定</button>
+              </div>
+            </div>
+            ${nudgeStatusHtml}
+            <div class="slot-pills">
+              ${evalResult.slots.map(st => `
+                <div class="slot-pill ${st.status}" data-slot-status="${esc(st.slot.key)}:${esc(st.status)}">
+                  <b>${esc(st.slot.label)} <span style="font-weight:500;font-size:12px;opacity:.75">${esc(st.dueStr)}</span></b>
+                  <div style="font-size:14px">${esc(st.text)}</div>
+                </div>`).join('')}
+            </div>
+            <div style="margin-top:8px">
+              <b style="font-size:15px">最近的飲食掃雷分享（不含照片）：</b>
+              ${sharesHtml || '<div class="hint" style="margin:4px 0 0">長輩尚未分享掃雷結果。</div>'}
+            </div>
+          </article>`;
+      }).join('');
     }
 
-    listEl.innerHTML = evaluated.map(item => {
-      const { id, doc: d, shares, evalResult } = item;
-      const isOverdue = evalResult.overdueCount > 0;
-      const redSlots = evalResult.slots.filter(s => s.status === 'red').map(s => s.slot.label).join('、');
-      const rem = getElderReminders(d);
-      const nudge = d.emergencyCard?._nudge;
-      let nudgeStatusHtml = '';
-      if (nudge && nudge.atMs && (Date.now() - nudge.atMs < 24 * 3600 * 1000)){
-        const nd = new Date(nudge.atMs);
-        const nh = `${String(nd.getHours()).padStart(2,'0')}:${String(nd.getMinutes()).padStart(2,'0')}`;
-        const acked = nudge.ackAtMs && nudge.ackAtMs >= nudge.atMs;
-        nudgeStatusHtml = `<div class="hint" style="margin:6px 0 0;color:${acked ? 'var(--green)' : '#7A4A05'};font-weight:700">${acked ? `✓ 已收到長輩確認（${nh} 發送的提醒）` : `🔔 已於 ${nh} 發送手機通知提醒吃藥，等待長輩確認`}</div>`;
-      }
-      const sharesHtml = (shares || []).slice(0, 4).map(sh => {
-        const lightColor = sh.level === 'red' ? 'red' : sh.level === 'amber' ? 'yellow' : 'green';
-        const label = sh.level === 'red' ? '紅燈' : sh.level === 'amber' ? '黃燈' : '綠燈';
-        return `<div class="share-item">
-          <span class="light ${lightColor}" style="margin-top:5px"></span>
-          <div><b>${esc(label)}｜${esc(sh.foodName)}</b><div class="hint" style="margin:2px 0 0">${esc(sh.summary)}${sh.timeLabel ? ' · ' + esc(sh.timeLabel) : ''}</div></div>
-        </div>`;
-      }).join('');
-
-      return `
-        <article class="elder-dash-card ${isOverdue ? 'overdue' : ''}" data-elder-id="${esc(id)}">
-          ${isOverdue ? `<div class="overdue-banner">${icon('alert')}<span>逾時警訊（已置頂）：「${esc(d.displayName)}」的【${esc(redSlots)}】已超過設定時間 60 分鐘未打卡！</span></div>` : ''}
+    const kidWrap = $('#kidDashWrap');
+    if (kidWrap){
+      const kr = getKidSideRecord();
+      const kCheckins = getKidSideCheckins();
+      const kEval = evaluateElderDay(kr, kCheckins, now);
+      const stars = getKidStars();
+      kidWrap.innerHTML = `
+        <article class="kid-dash-card" data-kid-dash="true">
           <div class="row" style="justify-content:space-between">
-            <div>
-              <h3 style="margin:0;font-size:21px">${esc(d.displayName)}</h3>
-              <div class="hint" style="margin:2px 0 0">目前用藥 ${d.meds?.length || 0} 種 · 手機提醒${rem.enabled ? '已開啟' : '已暫停'}${d.emergencyCard?.contactPhone ? ' · 緊急聯絡 ' + esc(d.emergencyCard.contactPhone) : ''}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <img src="assets/kid-thumb.png" alt="" style="width:52px;height:52px;object-fit:contain">
+              <div>
+                <h3 style="margin:0;font-size:20px;color:#7A3200">🧒 小朋友｜${esc(kr.displayName || '小寶')} <span style="font-size:15px;color:#B45309">⭐ ${stars} 顆星星</span></h3>
+                <div class="hint" style="margin:2px 0 0">兒童動畫寶箱任務 ${kr.meds?.length || 0} 種 · 父母與孩子共用守護</div>
+              </div>
             </div>
             <div class="row">
-              <button class="btn sm pri" data-care-meds="${esc(id)}">替他建檔藥袋</button>
-              <button class="btn sm" data-care-card="${esc(id)}">緊急醫療卡（可編輯）</button>
-              <button class="btn sm" data-care-rem="${esc(id)}">⏰ 設定提醒（含其他時段）</button>
-              <button class="btn sm" style="border-color:var(--amber);background:var(--amber-bg);color:#7A4A05" data-care-nudge="${esc(id)}">🔔 點此提醒吃藥（手機通知）</button>
-              <button class="btn sm" data-care-pin="${esc(id)}">重設密碼</button>
-              <button class="btn sm danger" data-care-unlink="${esc(id)}">解除綁定</button>
+              <button class="btn sm pri" data-kid-meds="1" style="background:#D97706;border-color:#D97706">替寶貝建檔藥物</button>
+              <button class="btn sm" data-kid-rem="1">⏰ 設定寶貝提醒</button>
+              <button class="btn sm" data-kid-nudge="1" style="border-color:var(--amber);background:#FFFDF5;color:#7A4A05">🧸 發送小熊提醒</button>
+              <button class="btn sm" data-kid-preview="1" style="border-color:#E69A32;color:#7A3200">🧒 打開兒童動畫版</button>
             </div>
           </div>
-          ${nudgeStatusHtml}
           <div class="slot-pills">
-            ${evalResult.slots.map(st => `
-              <div class="slot-pill ${st.status}" data-slot-status="${esc(st.slot.key)}:${esc(st.status)}">
+            ${kEval.slots.map(st => `
+              <div class="slot-pill ${st.status}">
                 <b>${esc(st.slot.label)} <span style="font-weight:500;font-size:12px;opacity:.75">${esc(st.dueStr)}</span></b>
                 <div style="font-size:14px">${esc(st.text)}</div>
               </div>`).join('')}
           </div>
-          <div style="margin-top:8px">
-            <b style="font-size:15px">最近的飲食掃雷分享（不含照片）：</b>
-            ${sharesHtml || '<div class="hint" style="margin:4px 0 0">長輩尚未分享掃雷結果。</div>'}
-          </div>
         </article>`;
-    }).join('');
+    }
   }
+
+  if ($('#kidDashWrap')) $('#kidDashWrap').addEventListener('click', e => {
+    if (e.target.closest('[data-kid-meds]')){
+      state.selectedTarget = KID_ID;
+      store.set('medibite-selected-target', KID_ID);
+      refreshAllViews();
+      showTab('meds');
+      toast('已切換為替寶貝建檔，完成後會同步到兒童魔法寶箱');
+      return;
+    }
+    if (e.target.closest('[data-kid-rem]')){
+      openCaregiverReminderModal(KID_ID);
+      return;
+    }
+    if (e.target.closest('[data-kid-nudge]')){
+      dispatchCaregiverKidNudge();
+      return;
+    }
+    if (e.target.closest('[data-kid-preview]')){
+      if (isDemoFamily()){ state.demoLayout = 'kid'; applyLayout(); refreshAllViews(); }
+      else setRole('kid');
+    }
+  });
 
   $('#elderDashList').addEventListener('click', e => {
     const bMeds = e.target.closest('[data-care-meds]');
@@ -5210,6 +5966,7 @@ window.CareEngine = (() => {
     fillEmergencyForm();
     renderFamilyTab();
     renderElderShell();
+    renderKidShell();
   }
 
   // ---- 自助吃藥提醒與行事曆（Tab 2）按鈕事件 ----
@@ -5309,10 +6066,10 @@ window.CareEngine = (() => {
     const isIOS = isIOSDevice();
     const isAndroid = /Android/i.test(navigator.userAgent || '');
     const stepsHtml = isIOS
-      ? '<b>iPhone／iPad（Safari）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>先按下方「切到長輩版／家人版」，讓網址列帶有 <code>?role=elder</code>（長輩）或 <code>?role=caregiver</code>（家人）。</li><li>點擊 Safari 底部工具列的 <b>分享按鈕（方框＋向上箭頭）</b>。</li><li>往下滑選擇 <b>「加入主畫面」</b> → 右上角按「新增」，桌面圖示即獨立可用且免登入！</li></ol>'
+      ? '<b>iPhone／iPad（Safari）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>先按下方「切到長輩版／家人版／兒童版」，讓網址列帶有對應的 <code>?role=elder</code>、<code>?role=caregiver</code> 或 <code>?role=kid</code>。</li><li>點擊 Safari 底部工具列的 <b>分享按鈕（方框＋向上箭頭）</b>。</li><li>往下滑選擇 <b>「加入主畫面」</b> → 右上角按「新增」，桌面圖示即獨立可用且免登入！</li></ol>'
       : isAndroid
-        ? '<b>Android（Chrome／Edge）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>點上方 <b>「自動加到目前裝置主畫面」</b> 會直接叫出系統安裝視窗。</li><li>若系統未跳出彈窗，點右上角 <b>「⋮」選單</b> → 選擇 <b>「加到主畫面」</b> 或 <b>「安裝應用程式」</b>。</li><li>長輩與家人可分別釘選成獨立捷徑，打開即免註冊訪客使用。</li></ol>'
-        : '<b>電腦（Chrome／Edge）或雙機設定步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>點上方 <b>「自動加到目前裝置主畫面」</b>，或按瀏覽器網址列右側「安裝」圖示即可釘選為獨立視窗。</li><li>若要替長輩或家人手機安裝，直接按下方<b>「複製長輩版／家人版網址」</b>傳到 LINE，打開即自動切換對應捷徑設定。</li></ol>';
+        ? '<b>Android（Chrome／Edge）加入步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>點上方 <b>「自動加到目前裝置主畫面」</b> 會直接叫出系統安裝視窗。</li><li>若系統未跳出彈窗，點右上角 <b>「⋮」選單</b> → 選擇 <b>「加到主畫面」</b> 或 <b>「安裝應用程式」</b>。</li><li>長輩、家人與兒童版可分別釘選成獨立捷徑，打開即免註冊訪客使用。</li></ol>'
+        : '<b>電腦（Chrome／Edge）或雙機設定步驟：</b><ol style="margin:6px 0 0;padding-left:20px"><li>點上方 <b>「自動加到目前裝置主畫面」</b>，或按瀏覽器網址列右側「安裝」圖示即可釘選為獨立視窗。</li><li>若要替長輩、家人或小朋友手機安裝，直接按下方<b>「複製專屬網址」</b>傳到 LINE，打開即自動切換對應捷徑設定。</li></ol>';
     if ($('#pwaInstallSteps')) $('#pwaInstallSteps').innerHTML = stepsHtml;
     if ($('#pwaAutoStatus')){
       $('#pwaAutoStatus').textContent = _deferredPwaPrompt
@@ -5320,6 +6077,7 @@ window.CareEngine = (() => {
         : '點擊上方按鈕可自動嘗試呼叫安裝視窗；若瀏覽器尚未提供一鍵彈窗，請依下方圖解一步加入桌面。';
     }
     if (focusRole === 'elder' && $('#pwaElderDesc')) $('#pwaElderDesc').innerHTML = '<b style="color:#1E5638">👉 建議點左邊按鈕切換為長輩入口，再點瀏覽器「加入主畫面」。</b>';
+    if (focusRole === 'kid' && $('#pwaKidDesc')) $('#pwaKidDesc').innerHTML = '<b style="color:#9A4D00">👉 建議點左邊按鈕切換為兒童版入口，再點瀏覽器「加入主畫面」。</b>';
     $('#pwaModal')?.classList.add('on');
   }
   if ($('#btnPwaGuide')) $('#btnPwaGuide').onclick = () => triggerAutoPwaInstall('');
@@ -5341,19 +6099,34 @@ window.CareEngine = (() => {
     toast('已切至家人照顧專屬入口（?role=caregiver），準備加入主畫面！');
     if (_deferredPwaPrompt) await triggerAutoPwaInstall('caregiver');
   };
+  if ($('#btnPwaSwitchKid')) $('#btnPwaSwitchKid').onclick = async () => {
+    if (isDemoFamily()) stopDemoFamily();
+    setRole('kid');
+    $('#pwaModal')?.classList.remove('on');
+    toast('已切至小朋友動畫專屬入口（?role=kid），準備加入主畫面！');
+    if (_deferredPwaPrompt) await triggerAutoPwaInstall('kid');
+  };
   if ($('#btnPwaCopyElder')) $('#btnPwaCopyElder').onclick = () => copyPwaUrl('elder', '長輩簡單版');
   if ($('#btnPwaCopyCg')) $('#btnPwaCopyCg').onclick = () => copyPwaUrl('caregiver', '家人照顧版');
+  if ($('#btnPwaCopyKid')) $('#btnPwaCopyKid').onclick = () => copyPwaUrl('kid', '小朋友兒童動畫版');
   if ($('#btnNativePwaInstall')) $('#btnNativePwaInstall').onclick = async () => {
-    await triggerAutoPwaInstall(state.role === 'elder' ? 'elder' : 'caregiver');
+    const r = state.role === 'elder' ? 'elder' : state.role === 'kid' ? 'kid' : 'caregiver';
+    await triggerAutoPwaInstall(r);
   };
 
   $('#pickElder').onclick = () => setRole('elder');
   $('#pickCaregiver').onclick = () => setRole('caregiver');
+  if ($('#pickKid')) $('#pickKid').onclick = () => setRole('kid');
   $('#pickDemoFamily').onclick = () => startDemoFamily('split');
   $('#btnSwitchToElder').onclick = () => {
     if (isDemoFamily()){
       state.demoLayout = 'elder'; applyLayout(); refreshAllViews();
     }else setRole('elder');
+  };
+  if ($('#btnHeroKidMode')) $('#btnHeroKidMode').onclick = () => {
+    if (isDemoFamily()){
+      state.demoLayout = 'kid'; applyLayout(); refreshAllViews();
+    }else setRole('kid');
   };
 
   // 連結碼倒數計時器每秒更新
@@ -5374,7 +6147,7 @@ window.CareEngine = (() => {
       const paramRole = params.get('role');
       if (params.get('demo') === '1'){
         if (!getDemoState()) store.set(DEMO_KEY, await buildInitialDemoState());
-        const l = ['split','elder','caregiver'].includes(params.get('layout')) ? params.get('layout') : 'split';
+        const l = ['split','elder','caregiver','kid'].includes(params.get('layout')) ? params.get('layout') : 'split';
         const tm = params.get('time') || '';
         if (/^\d{2}:\d{2}$/.test(tm)){
           state.demoClock = tm;
@@ -5382,7 +6155,7 @@ window.CareEngine = (() => {
         }
         await startDemoFamily(l);
       }else{
-        if (paramRole === 'elder' || paramRole === 'caregiver'){
+        if (paramRole === 'elder' || paramRole === 'caregiver' || paramRole === 'kid'){
           state.role = paramRole;
           store.set('medibite-role', paramRole);
         }
@@ -5404,6 +6177,7 @@ window.CareEngine = (() => {
     fillEmergencyForm,
     renderFamilyTab,
     renderElderShell,
+    renderKidShell,
     wipeCloudAndReset,
     getScheduleViewMeta,
     toggleSelfCheckin,

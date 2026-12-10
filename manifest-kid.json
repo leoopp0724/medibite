@@ -1,0 +1,28 @@
+{
+  "id": "/?role=kid",
+  "name": "小熊吃藥小幫手 MediBite — 兒童動畫版",
+  "short_name": "吃藥小幫手",
+  "description": "小朋友專屬的互動吃藥任務、點開禮物盒動畫與星星徽章收集，與家人即時同步。",
+  "start_url": "/?role=kid",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9ED",
+  "theme_color": "#E67E22",
+  "lang": "zh-Hant-TW",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icon-kid-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-kid-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
