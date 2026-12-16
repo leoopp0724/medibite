@@ -487,6 +487,26 @@ body.demo-kid footer.main-footer{display:none !important}
 @media (prefers-reduced-motion:reduce){
   .panel.on,.modal.on .dialog,.slot-chk.done,.care-anim-pop.on,.k-quest-card,.k-med-item,.cg-emblem-pill img{animation:none !important;transition:none !important}
 }
+
+/* 角色教學影片全螢幕播放覆蓋層 */
+.tut-overlay{display:none;position:fixed;inset:0;z-index:200;background:#000;flex-direction:column;overscroll-behavior:contain}
+.tut-overlay.on{display:flex}
+.tut-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#000;border-bottom:1px solid rgba(255,255,255,.12)}
+.tut-title{display:inline-flex;align-items:center;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:99px;padding:8px 16px;font-size:17px;font-weight:800;line-height:1.3;white-space:nowrap}
+.tut-skip{min-height:52px;padding:10px 24px;border-radius:99px;border:2px solid #fff;background:#1E2420;color:#fff;font-size:19px;font-weight:900;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.45);transition:background .14s,color .14s,transform .12s}
+.tut-skip:hover{background:#fff;color:#111}
+.tut-skip:active{transform:scale(.96)}
+.tut-stage{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:#000;padding-bottom:env(safe-area-inset-bottom)}
+.tut-video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000;display:block;outline:none}
+.tut-play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;min-height:70px;padding:16px 30px;border-radius:99px;border:3px solid #fff;background:rgba(30,86,56,.96);color:#fff;font-size:22px;font-weight:900;line-height:1.25;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;max-width:calc(100vw - 32px);box-shadow:0 12px 32px rgba(0,0,0,.65);transition:transform .12s,background .14s}
+.tut-play-btn:hover{background:#256A45}
+.tut-play-btn:active{transform:translate(-50%,-50%) scale(.96)}
+@media (max-width:540px){
+  .tut-topbar{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:8px}
+  .tut-title{padding:6px 12px;font-size:14.5px}
+  .tut-skip{min-height:46px;padding:8px 16px;font-size:16.5px}
+  .tut-play-btn{min-height:62px;padding:14px 22px;font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -1208,6 +1228,18 @@ body.demo-kid footer.main-footer{display:none !important}
       <div style="text-align:left"><b id="kCelStarCount" style="display:block;color:#7A3200;font-size:18px">累計收集：1 顆星星</b><span id="kCelBadgeMsg" style="font-size:14px;color:#8D4B06">繼續保持準時吃藥的勇氣！</span></div>
     </div>
     <button type="button" class="k-big-btn green" id="kBtnCelebrateDone">🎉 開心收下星星！</button>
+  </div>
+</div>
+
+<!-- 角色教學影片全螢幕播放覆蓋層 -->
+<div class="tut-overlay" id="tutorialOverlay" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="tut-topbar">
+    <div class="tut-title" id="tutTitle">使用教學</div>
+    <button type="button" class="tut-skip" id="tutSkipBtn">略過教學 ✕</button>
+  </div>
+  <div class="tut-stage">
+    <video class="tut-video" id="tutVideo" playsinline webkit-playsinline controls preload="auto"></video>
+    <button type="button" class="tut-play-btn" id="tutPlayBtn" style="display:none">▶ 點我播放教學</button>
   </div>
 </div>
 
@@ -6114,9 +6146,120 @@ window.CareEngine = (() => {
     await triggerAutoPwaInstall(r);
   };
 
-  $('#pickElder').onclick = () => setRole('elder');
-  $('#pickCaregiver').onclick = () => setRole('caregiver');
-  if ($('#pickKid')) $('#pickKid').onclick = () => setRole('kid');
+  // ---- 角色教學影片全螢幕播放（依裝置選 desktop/mobile、阻擋自動播放時顯示手動播放鈕、?role= 網址每身分僅自動跳一次） ----
+  const TUTORIAL_ROLES = {
+    elder: '長輩版使用教學',
+    caregiver: '家人版使用教學',
+    kid: '兒童版使用教學'
+  };
+  const TUTORIAL_SEEN_PREFIX = 'medibite-tutorial-seen-';
+  let _tutAttemptId = 0;
+
+  function isTutorialMobileDevice(){
+    const ua = navigator.userAgent || '';
+    const isIphone = /iPhone|iPod/i.test(ua);
+    const isAndroidPhone = /Android/i.test(ua) && /Mobile/i.test(ua);
+    const isNarrowViewport = window.innerWidth <= 767 || (window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+    return isIphone || isAndroidPhone || isNarrowViewport;
+  }
+
+  function getTutorialVideoSrc(role){
+    return `assets/tutorial/${role}-${isTutorialMobileDevice() ? 'mobile' : 'desktop'}.mp4`;
+  }
+
+  function hasSeenUrlTutorial(role){
+    return !!store.get(`${TUTORIAL_SEEN_PREFIX}${role}`, false);
+  }
+
+  function markUrlTutorialSeen(role){
+    store.set(`${TUTORIAL_SEEN_PREFIX}${role}`, true);
+  }
+
+  function closeTutorialVideo(){
+    _tutAttemptId++;
+    const overlay = $('#tutorialOverlay');
+    const v = $('#tutVideo');
+    const playBtn = $('#tutPlayBtn');
+    if (playBtn) playBtn.style.display = 'none';
+    if (v){
+      try{ v.pause(); }catch{}
+      try{
+        v.removeAttribute('src');
+        v.load();
+      }catch{}
+    }
+    if (overlay) overlay.classList.remove('on');
+  }
+
+  function attemptTutorialPlay(v, playBtn, attemptId){
+    const overlay = $('#tutorialOverlay');
+    if (!v) return;
+    setPlaybackAudioSession();
+    v.muted = false;
+    v.defaultMuted = false;
+    v.volume = 1;
+    try{
+      const p = v.play();
+      if (p && typeof p.then === 'function'){
+        p.then(() => {
+          if (_tutAttemptId !== attemptId || !overlay?.classList.contains('on')) return;
+          if (playBtn) playBtn.style.display = v.paused ? 'inline-flex' : 'none';
+        }).catch(() => {
+          if (_tutAttemptId !== attemptId || !overlay?.classList.contains('on')) return;
+          if (playBtn) playBtn.style.display = 'inline-flex';
+        });
+      }else if (v.paused && playBtn){
+        playBtn.style.display = 'inline-flex';
+      }
+    }catch{
+      if (playBtn) playBtn.style.display = 'inline-flex';
+    }
+  }
+
+  function openTutorialVideo(role){
+    const title = TUTORIAL_ROLES[role];
+    const overlay = $('#tutorialOverlay');
+    const v = $('#tutVideo');
+    const titleEl = $('#tutTitle');
+    const playBtn = $('#tutPlayBtn');
+    if (!title || !overlay || !v) return;
+    if (titleEl) titleEl.textContent = title;
+    if (playBtn) playBtn.style.display = 'none';
+    const src = getTutorialVideoSrc(role);
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.muted = false;
+    v.defaultMuted = false;
+    v.volume = 1;
+    v.src = src;
+    try{ v.currentTime = 0; }catch{}
+    overlay.classList.add('on');
+    attemptTutorialPlay(v, playBtn, ++_tutAttemptId);
+  }
+
+  if ($('#tutSkipBtn')) $('#tutSkipBtn').onclick = () => closeTutorialVideo();
+  if ($('#tutPlayBtn')) $('#tutPlayBtn').onclick = () => {
+    const v = $('#tutVideo');
+    const playBtn = $('#tutPlayBtn');
+    if (!v) return;
+    if (playBtn) playBtn.style.display = 'none';
+    attemptTutorialPlay(v, playBtn, ++_tutAttemptId);
+  };
+  if ($('#tutVideo')){
+    $('#tutVideo').addEventListener('ended', () => closeTutorialVideo());
+    $('#tutVideo').addEventListener('play', () => { if ($('#tutPlayBtn')) $('#tutPlayBtn').style.display = 'none'; });
+    $('#tutVideo').addEventListener('playing', () => { if ($('#tutPlayBtn')) $('#tutPlayBtn').style.display = 'none'; });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#tutorialOverlay')?.classList.contains('on')){
+      e.preventDefault();
+      closeTutorialVideo();
+    }
+  });
+
+  $('#pickElder').onclick = () => { setRole('elder'); openTutorialVideo('elder'); };
+  $('#pickCaregiver').onclick = () => { setRole('caregiver'); openTutorialVideo('caregiver'); };
+  if ($('#pickKid')) $('#pickKid').onclick = () => { setRole('kid'); openTutorialVideo('kid'); };
   $('#pickDemoFamily').onclick = () => startDemoFamily('split');
   $('#btnSwitchToElder').onclick = () => {
     if (isDemoFamily()){
@@ -6145,6 +6288,7 @@ window.CareEngine = (() => {
       }
       const params = new URLSearchParams(location.search);
       const paramRole = params.get('role');
+      let autoTutorialRole = '';
       if (params.get('demo') === '1'){
         if (!getDemoState()) store.set(DEMO_KEY, await buildInitialDemoState());
         const l = ['split','elder','caregiver','kid'].includes(params.get('layout')) ? params.get('layout') : 'split';
@@ -6158,8 +6302,15 @@ window.CareEngine = (() => {
         if (paramRole === 'elder' || paramRole === 'caregiver' || paramRole === 'kid'){
           state.role = paramRole;
           store.set('medibite-role', paramRole);
+          if (!isDemoFamily() && !hasSeenUrlTutorial(paramRole)){
+            autoTutorialRole = paramRole;
+          }
         }
         applyLayout();
+        if (autoTutorialRole){
+          markUrlTutorialSeen(autoTutorialRole);
+          openTutorialVideo(autoTutorialRole);
+        }
       }
       await initFirebase();
       if (isDemoFamily() && !getDemoState()) store.set(DEMO_KEY, await buildInitialDemoState());
